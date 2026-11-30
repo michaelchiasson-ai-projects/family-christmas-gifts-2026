@@ -3,34 +3,1974 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family Christmas Gifts 2026</title>
+<title>Catan Opening Trainer</title>
+<meta name="theme-color" content="#2a1c12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-    font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #1b3229;
-    background: radial-gradient(ellipse at 50% 20%, #1f5a37 0%, #10263a 70%); }
-  .card { background: #fbfcfa; border-radius: 16px; max-width: 520px; width: 100%; padding: 34px 30px 26px; box-shadow: 0 14px 40px rgba(0,0,0,0.45); position: relative; overflow: hidden; }
-  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: repeating-linear-gradient(-45deg, #b3261e 0 10px, #fbfcfa 10px 20px, #1f5a37 20px 30px, #fbfcfa 30px 40px); }
-  h1 { font-family: "Palatino Linotype", Georgia, serif; color: #9b2226; margin: 0 0 4px; font-size: 30px; line-height: 1.15; }
-  p { margin: 0 0 20px; color: #3d5449; }
-  a.gift { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #eaf2ed; color: #1b3229; text-decoration: none; margin-bottom: 10px; }
-  a.gift:hover { background: #dcebe2; }
-  .icon { width: 40px; height: 40px; flex: none; }
-  .t { font-weight: 700; color: #1f5a37; }
-  .s { font-size: 14px; color: #5d7168; }
-  .soon { opacity: 0.55; pointer-events: none; }
-  .sig { margin-top: 18px; font-family: "Palatino Linotype", Georgia, serif; font-style: italic; color: #9b2226; text-align: right; }
+:root {
+  --wood: #2a1c12; --wood2: #3a2718; --paper: #fbfcfa; --paper2: #eaf2ed; --ink: #1b3229; --muted: #5d7168; --berry: #9b2226; --pine: #1f5a37;
+  --gold: #c99a2e; --gold2: #ffd447; --line: #cfe0d6; --red: #c0392b; --green: #2e7d4f;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: #10263a; }
+body {
+  font-family: var(--sans); color: var(--ink); min-height: 100vh;
+  background: transparent;
+}
+#bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+#bg > svg, .bg-top { position: absolute; left: 0; top: 0; }
+.bg-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(14,34,50,0.42) 0%, rgba(10,24,36,0.78) 75%); }
+header {
+  display: flex; align-items: center; gap: 24px; padding: 12px 24px; color: var(--paper);
+  border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(8,20,31,0.82); backdrop-filter: blur(6px); flex-wrap: wrap; position: relative; z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { width: 34px; height: 34px; }
+.brand h1 { font-family: var(--serif); font-size: 22px; margin: 0; letter-spacing: 0.3px; font-weight: 600; }
+.brand .sub { font-size: 12px; opacity: 0.65; }
+nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.tab { background: none; border: 0; color: var(--paper); opacity: 0.7; padding: 8px 14px; border-radius: 8px; font: 500 14px var(--sans); cursor: pointer; }
+.tab:hover { opacity: 1; background: rgba(255,255,255,0.06); }
+.tab.on { opacity: 1; background: rgba(255,212,71,0.14); color: var(--gold2); }
+main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 470px); gap: 22px; align-items: start; }
+@media (max-width: 960px) { .play { grid-template-columns: 1fr; } .board-box { position: static; } }
+.board-box { position: sticky; top: 12px; }
+.board { width: 100%; height: auto; max-height: calc(100vh - 110px); display: block; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--paper); border-radius: 12px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+.round-head { color: var(--paper); padding: 8px 12px; background: rgba(8,20,31,0.7); border-radius: 10px; }
+.rh-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; opacity: 0.9; flex-wrap: wrap; }
+.tally { color: var(--gold2); font-weight: 600; }
+.dots { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.dot.cur { background: var(--gold2); }
+.dot.win { background: #5fbf7f; } .dot.loss { background: #d0645a; }
+.scenario-title { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--berry); }
+.scenario-desc { margin: 6px 0 0; line-height: 1.45; font-size: 14.5px; }
+.seat-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; border: 1.5px solid #1b130c; }
+.instr { margin: 0 0 8px; font-size: 15px; line-height: 1.45; }
+.picked { font-size: 13.5px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.btn { font: 600 14px var(--sans); border-radius: 9px; padding: 9px 14px; cursor: pointer; border: 1.5px solid transparent; }
+.btn.primary { background: var(--pine); color: #fff; }
+.btn.primary:hover { background: #267046; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { background: var(--paper2); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.sm { padding: 6px 10px; font-size: 13px; }
+.btn.big { padding: 12px 22px; font-size: 16px; }
+.muted { color: var(--muted); } .small { font-size: 12.5px; } .center { text-align: center; }
+.thinking { margin: 10px 0 0; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 4px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* board pieces */
+.tile-icon { font-size: 15px; pointer-events: none; }
+.num { font: 700 17px var(--serif); fill: #33241a; pointer-events: none; }
+.num.hot { fill: #b3261e; }
+.port-text { font: 700 11px var(--sans); fill: #33241a; pointer-events: none; }
+.port-icon { font-size: 10px; pointer-events: none; }
+.house-label { font: 700 10px var(--sans); fill: #fff; pointer-events: none; }
+.house-label.dark { fill: #1b130c; }
+.heat-rank { font: 700 9px var(--sans); fill: #fff; pointer-events: none; }
+.spot { fill: rgba(255,255,255,0.88); stroke: #1b130c; stroke-width: 1.5; cursor: pointer; transition: r 0.1s; }
+.spot:hover { r: 12; fill: #fff6c9; stroke-width: 2.5; }
+.edge-pick { stroke: rgba(255,244,200,0.55); stroke-width: 12; stroke-linecap: round; cursor: pointer; }
+.edge-pick:hover { stroke: #fff2b0; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+.best-halo { animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { stroke-width: 13; } }
+
+/* view switcher */
+.viewbar { display: flex; gap: 4px; justify-content: center; margin: 0 auto 8px; background: rgba(8,20,31,0.8); border-radius: 12px; padding: 4px; width: fit-content; flex-wrap: wrap; }
+.vbtn { border: 0; background: transparent; color: var(--paper); font: 600 14px var(--sans); padding: 8px 14px; border-radius: 9px; cursor: pointer; }
+.vbtn:hover { background: rgba(255,255,255,0.08); }
+.vbtn.on { background: var(--gold2); color: #2a1c12; }
+.viewcap { text-align: center; color: var(--paper); font-size: 13px; margin-top: 6px; background: rgba(8,20,31,0.7); border-radius: 8px; padding: 6px 10px; }
+.bars { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+.bar { display: grid; grid-template-columns: 190px 1fr 44px; gap: 8px; align-items: center; }
+.bt { background: var(--paper2); border-radius: 4px; height: 10px; overflow: hidden; }
+.bt i { display: block; height: 100%; background: var(--pine); border-radius: 4px; }
+.bt i.neg { background: #c0574b; }
+.bv { text-align: right; font-variant-numeric: tabular-nums; }
+ul.why.plain { list-style: none; padding-left: 0; }
+.explain h4.first { margin-top: 0; }
+
+/* results */
+.score-row { display: flex; gap: 12px; }
+.score-big { flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: var(--paper2); border-top: 4px solid var(--c, var(--gold)); }
+.score-big.rival { --c: #8fa39a; }
+.score-big .n { font: 700 38px var(--serif); line-height: 1.05; color: var(--ink); }
+.score-big .l { font-size: 12.5px; color: var(--muted); }
+.score-sub { text-align: center; margin-top: 8px; font-size: 13.5px; }
+.legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.legend i { display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.legend .ring { width: 13px; height: 13px; border-radius: 50%; border: 3px solid #111; box-shadow: 0 0 0 2px #fff; }
+.legend .ghosthouse { width: 12px; height: 12px; border: 2px dashed #8b7d6b; }
+.legend .tgt { width: 11px; height: 11px; border-radius: 50%; border: 2px dashed #111; background: rgba(255,255,255,0.6); }
+.explain h4 { font-family: var(--serif); font-size: 16px; margin: 16px 0 6px; color: var(--pine); }
+.explain h4:first-of-type { margin-top: 12px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; line-height: 1.6; }
+.compare .lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 2px; }
+.lbl.gold { color: #111111; }
+.tok { display: inline-block; min-width: 20px; text-align: center; font-weight: 700; background: #f6edd7; color: #33241a; border-radius: 10px; padding: 0 4px; border: 1px solid var(--line); font-size: 12.5px; }
+.tok.hot { color: #b3261e; }
+.port-tag { font-size: 11.5px; background: #e3eef5; color: #24506b; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+ul.why { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+ul.why li { margin: 4px 0; }
+.chip { display: inline-block; font: 700 10.5px var(--sans); color: var(--berry); background: #fbe3e1; border-radius: 5px; padding: 1px 5px; text-decoration: none; vertical-align: 1px; }
+.chip:hover { background: #f6c9c5; }
+details.table { margin-top: 14px; font-size: 13.5px; }
+details.table summary { cursor: pointer; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+td:nth-child(n+2), th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+tr.tot td { font-weight: 700; border-bottom: 0; }
+
+/* setup & summary */
+.setup { max-width: 860px; margin: 10px auto; background: var(--paper); border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); position: relative; overflow: hidden; }
+.setup h2, .doc h2 { font-family: var(--serif); margin: 0 0 6px; font-size: 28px; color: var(--berry); }
+.setup::before, .doc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: repeating-linear-gradient(-45deg, #b3261e 0 10px, #fbfcfa 10px 20px, #1f5a37 20px 30px, #fbfcfa 30px 40px); }
+.setup h3, .doc h3 { font-family: var(--serif); margin: 22px 0 8px; font-size: 18px; color: var(--pine); }
+.lead { font-size: 15.5px; line-height: 1.5; color: #2f4a3e; }
+.rivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 700px) { .rivals { grid-template-columns: 1fr; } }
+.rival-card { text-align: left; background: var(--paper2); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; font: inherit; color: inherit; }
+.rival-card.on { border-color: var(--berry); background: #fff; box-shadow: 0 2px 10px rgba(155,34,38,0.15); }
+.rn { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
+.rb { font-size: 13px; line-height: 1.4; margin-top: 4px; color: #3d5449; }
+.rbest { font-size: 12px; margin-top: 8px; color: var(--green); font-weight: 600; }
+.seg { display: inline-flex; gap: 4px; background: var(--paper2); border-radius: 10px; padding: 3px; flex-wrap: wrap; }
+.segb { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font: 600 14px var(--sans); cursor: pointer; color: var(--ink); }
+.segb.sm { padding: 6px 10px; font-size: 13px; }
+.segb.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.setup > .btn.big { margin-top: 20px; }
+.final { display: flex; justify-content: center; align-items: center; gap: 30px; margin: 18px 0 6px; text-align: center; }
+.final .n { font: 700 54px var(--serif); color: var(--pine); }
+.final .l { color: var(--muted); }
+.final .vs { font-family: var(--serif); font-style: italic; color: var(--muted); }
+table.sum td:nth-child(2), table.sum td:nth-child(3), table.sum th:nth-child(2), table.sum th:nth-child(3) { text-align: left; }
+table.sum td.w { color: var(--green); font-weight: 700; }
+
+/* practice bar */
+.pbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; color: var(--paper); background: rgba(8,20,31,0.75); padding: 10px 12px; border-radius: 12px; }
+.pbar label { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.pbar select { font: 14px var(--sans); padding: 5px 8px; border-radius: 8px; border: 0; }
+.pbar .btn.ghost { color: var(--paper); border-color: rgba(255,255,255,0.25); }
+.pbar .btn.ghost:hover { background: rgba(255,255,255,0.08); }
+.pbar .seg { background: rgba(255,255,255,0.08); }
+.pbar .segb { color: var(--paper); }
+.pbar .segb.on { color: var(--ink); }
+.codebox { background: var(--paper); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+.codebox.hidden { display: none; }
+.codebox textarea { width: 100%; font: 13px ui-monospace, Consolas, monospace; border-radius: 8px; border: 1px solid var(--line); padding: 8px; background: #fff; }
+.err { color: var(--red); font-size: 13px; margin: 6px 0 0; }
+
+/* docs */
+.doc { max-width: 880px; margin: 0 auto; background: var(--paper); border-radius: 16px; padding: 30px 34px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); line-height: 1.55; font-size: 15px; position: relative; overflow: hidden; }
+.doc h2 { margin-top: 26px; } .doc h2:first-child { margin-top: 0; }
+.doc ul, .doc ol { padding-left: 22px; } .doc li { margin: 5px 0; }
+.tenets { display: flex; flex-direction: column; gap: 10px; }
+.tenet { display: flex; gap: 14px; background: var(--paper2); border-radius: 12px; padding: 12px 14px; transition: box-shadow 0.3s; }
+.tenet.flash { box-shadow: 0 0 0 3px var(--gold2); }
+.tid { font: 700 15px var(--serif); background: var(--pine); color: var(--gold2); border-radius: 8px; padding: 6px 8px; height: fit-content; min-width: 42px; text-align: center; }
+.tid.inline { display: inline-block; margin-bottom: 6px; }
+.tt { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
+.tenet p, .modal-box p { margin: 5px 0; }
+.model { font-size: 14px; }
+.srcs { font-size: 12.5px; color: var(--muted); }
+.srcs a, .doc a { color: var(--pine); }
+pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2); padding: 10px; border-radius: 8px; color: var(--ink); }
+.note { background: #fdf1f0; border-left: 4px solid var(--berry); padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; }
+.note-h { font-family: var(--serif); font-weight: 700; margin-bottom: 4px; color: var(--berry); }
+.note p { margin: 0; font-style: italic; }
+.prompt { position: relative; background: #143326; color: #eef6f0; border-radius: 10px; padding: 42px 16px 14px; margin: 10px 0; }
+.prompt pre { margin: 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+.prompt.small pre { font-size: 12.5px; }
+.prompt .copy { position: absolute; top: 8px; right: 8px; color: #eef6f0; border-color: rgba(255,255,255,0.3); background: #143326; }
+.steps li { margin: 8px 0; }
+.ideas { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.idea { background: var(--paper2); border-radius: 12px; padding: 14px 16px; }
+.it { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
+.idea p { margin: 4px 0 6px; }
+
+.modal { position: fixed; inset: 0; background: rgba(6,18,14,0.6); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.modal-box { background: var(--paper); border-radius: 14px; padding: 18px 20px; max-width: 520px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); line-height: 1.5; font-size: 14.5px; }
+.modal-box .btn { margin-top: 10px; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Merry Christmas!</h1>
-    <p>A few small apps, built with AI, one for each of you.</p>
-    <a class="gift" href="Dad's%20Gift%20-%20Catan%20Starting%20Position%20Game/">
-      <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e7bf45" stroke="#1f5a37" stroke-width="2"/><path d="M12,28 L12,19 L20,12 L28,19 L28,28 Z" fill="#c0392b" stroke="#1b130c" stroke-width="2" stroke-linejoin="round"/></svg>
-      <div><div class="t">Dad: Catan Opening Trainer</div><div class="s">Find the best starting settlements and roads</div></div>
-    </a>
-    <div class="sig">Love, Michael</div>
+<div id="bg" aria-hidden="true"></div>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e7bf45" stroke="#f1e3c2" stroke-width="2"/><path d="M12,28 L12,19 L20,12 L28,19 L28,28 Z" fill="#c0392b" stroke="#1b130c" stroke-width="2" stroke-linejoin="round"/></svg>
+    <div><h1>Catan Opening Trainer</h1><div class="sub">Three-player setup, one placement at a time</div></div>
   </div>
+  <nav>
+    <button class="tab on" data-tab="match">Match</button>
+    <button class="tab" data-tab="practice">Practice</button>
+    <button class="tab" data-tab="how">How it thinks</button>
+    <button class="tab" data-tab="about">About this gift</button>
+  </nav>
+</header>
+<main id="main"></main>
+<script id="engine-src">/* Catan Opening Trainer: engine
+   Board generation, placement rules, the evaluation model (tenets T1-T11)
+   and the simulation of the remaining picks. Works in the browser and in Node. */
+(function (root) {
+  'use strict';
+
+  // ---------- Seeded randomness ----------
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  // ---------- Constants ----------
+  const RES = ['wood', 'brick', 'sheep', 'wheat', 'ore'];
+  const RES_LABEL = ['Wood', 'Brick', 'Sheep', 'Wheat', 'Ore'];
+  const RES_LETTER = ['L', 'B', 'S', 'G', 'O']; // Lumber, Brick, Sheep, Grain, Ore
+  const WOOD = 0, BRICK = 1, SHEEP = 2, WHEAT = 3, ORE = 4, DESERT = -1;
+  const TILE_COUNTS = [4, 3, 4, 4, 3];
+  const NUMBERS = [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+  const PIPS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
+  const TOTAL_PIPS = 58;
+  const PORT_ANY = 5;
+  const PORT_SLOTS = [0, 3, 7, 10, 13, 17, 20, 23, 27]; // positions on the 30-edge coastline
+
+  // Snake draft for 3 players: seats 0,1,2 then 2,1,0
+  const ORDER = [0, 1, 2, 2, 1, 0];
+  const SEAT_NAMES = ['Red', 'Blue', 'Orange'];
+  const SEAT_LABEL = ['1st / 6th', '2nd / 5th', '3rd / 4th'];
+
+  const SCENARIO_TYPES = {
+    p1: { id: 'p1', seat: 0, userPicks: [0], title: 'Seat 1/6, first pick', short: '1st overall pick' },
+    p2: { id: 'p2', seat: 1, userPicks: [1], title: 'Seat 2/5, first pick', short: '2nd overall pick' },
+    p5: { id: 'p5', seat: 1, userPicks: [4], title: 'Seat 2/5, second pick', short: '5th overall pick' },
+    p6: { id: 'p6', seat: 0, userPicks: [5], title: 'Seat 1/6, second pick', short: '6th overall pick' },
+    p34: { id: 'p34', seat: 2, userPicks: [2, 3], title: 'Seat 3/4, double pick', short: '3rd and 4th overall picks' }
+  };
+  const TYPE_IDS = ['p1', 'p2', 'p34', 'p5', 'p6'];
+  const TYPE_SEED = { p1: 0, p5: 1, p6: 2, p34: 3, p2: 4 };
+
+  // ---------- Model weights (each traced to a tenet) ----------
+  const W = {
+    // T2: resource value. Softened halfway toward 1.0 from boardgameanalysis.com's
+    // spend-based values (wheat 1.350, ore 1.329, brick/wood 0.781, sheep 0.760)
+    res: [0.89, 0.89, 0.88, 1.175, 1.165],
+    // T3: scarcity multiplier = sqrt(expected pips / actual pips), clamped
+    scarMin: 0.8, scarMax: 1.3,
+    // T4: variety
+    varietyPer: 1.2, allFive: 1.5,
+    // T5: complementary production
+    balWoodBrick: 0.15, balOreWheat: 0.10, oreWheatRatio: 1.5,
+    // T6: number spread (penalty per pip of a repeated number)
+    dup: 0.35, dupComplement: 0.4,
+    // T7: robber exposure
+    robberShare: 0.6, robber: 1.0,
+    // T8: ports
+    port21: 0.4, port21PerPip: 0.22, port31: 0.8, port31PerPip: 0.03,
+    // T9: starting hand (round-two settlement only)
+    handWoodBrick: 1.0, handPerType: 0.25,
+    // T10: expansion
+    expansion: 0.3, contest: 0.5,
+    // T11: denial
+    denial: 0.15,
+    // Simulation
+    sims: 40, simsPair: 20, botTemp: 0.8, botTop: 6, pairShortlist: 22
+  };
+
+  // ---------- Geometry (fixed for every board) ----------
+  const SQ3 = Math.sqrt(3);
+  const GEO = (function buildGeometry() {
+    const hexes = [];
+    for (let r = -2; r <= 2; r++) {
+      for (let q = -2; q <= 2; q++) {
+        if (Math.abs(q + r) <= 2) hexes.push({ q: q, r: r, x: SQ3 * (q + r / 2), y: 1.5 * r });
+      }
+    }
+    const vKey = new Map(); const verts = [];
+    const hexCorners = [];
+    hexes.forEach(function (h) {
+      const ids = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = Math.PI / 180 * (60 * i - 90);
+        const x = h.x + Math.cos(ang), y = h.y + Math.sin(ang);
+        const k = Math.round(x * 1000) + ',' + Math.round(y * 1000);
+        let id = vKey.get(k);
+        if (id === undefined) { id = verts.length; vKey.set(k, id); verts.push({ x: x, y: y }); }
+        ids.push(id);
+      }
+      hexCorners.push(ids);
+    });
+    const eKey = new Map(); const edges = []; const edgeHexCount = [];
+    hexCorners.forEach(function (ids) {
+      for (let i = 0; i < 6; i++) {
+        const a = ids[i], b = ids[(i + 1) % 6];
+        const k = Math.min(a, b) + '-' + Math.max(a, b);
+        let id = eKey.get(k);
+        if (id === undefined) { id = edges.length; eKey.set(k, id); edges.push([a, b]); edgeHexCount.push(0); }
+        edgeHexCount[id]++;
+      }
+    });
+    const nV = verts.length;
+    const vHex = Array.from({ length: nV }, function () { return []; });
+    hexCorners.forEach(function (ids, h) { ids.forEach(function (v) { vHex[v].push(h); }); });
+    const vNbr = Array.from({ length: nV }, function () { return []; });
+    const vEdges = Array.from({ length: nV }, function () { return []; });
+    edges.forEach(function (e, i) {
+      vNbr[e[0]].push(e[1]); vNbr[e[1]].push(e[0]);
+      vEdges[e[0]].push(i); vEdges[e[1]].push(i);
+    });
+    // hex adjacency
+    const hexNbr = hexes.map(function (h) {
+      return hexes.map(function (o, j) { return j; }).filter(function (j) {
+        const o = hexes[j]; const dq = o.q - h.q, dr = o.r - h.r;
+        return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) === 2;
+      });
+    });
+    // coastline, clockwise from the top-left
+    const coast = [];
+    edges.forEach(function (e, i) { if (edgeHexCount[i] === 1) coast.push(i); });
+    const start = -2 * Math.PI / 3;
+    coast.sort(function (a, b) {
+      function ang(i) {
+        const e = edges[i]; const mx = (verts[e[0]].x + verts[e[1]].x) / 2, my = (verts[e[0]].y + verts[e[1]].y) / 2;
+        return ((Math.atan2(my, mx) - start) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+      }
+      return ang(a) - ang(b);
+    });
+    const portEdges = PORT_SLOTS.map(function (s) { return coast[s]; });
+    return { hexes: hexes, verts: verts, edges: edges, hexCorners: hexCorners, vHex: vHex, vNbr: vNbr, vEdges: vEdges, hexNbr: hexNbr, coast: coast, portEdges: portEdges, nV: nV, nE: edges.length, nH: hexes.length };
+  })();
+
+  function edgeBetween(a, b) {
+    const es = GEO.vEdges[a];
+    for (let i = 0; i < es.length; i++) { const e = GEO.edges[es[i]]; if (e[0] === b || e[1] === b) return es[i]; }
+    return -1;
+  }
+  function otherEnd(e, v) { const ed = GEO.edges[e]; return ed[0] === v ? ed[1] : ed[0]; }
+
+  // ---------- Boards ----------
+  function finishBoard(hexRes, hexNum, portTypes, meta) {
+    const nH = GEO.nH;
+    const hexPips = hexNum.map(function (n) { return n ? PIPS[n] : 0; });
+    const resPips = [0, 0, 0, 0, 0];
+    for (let h = 0; h < nH; h++) if (hexRes[h] >= 0) resPips[hexRes[h]] += hexPips[h];
+    const scar = resPips.map(function (p, r) {
+      const expected = TILE_COUNTS[r] / 18 * TOTAL_PIPS;
+      if (p <= 0) return W.scarMax;
+      return Math.min(W.scarMax, Math.max(W.scarMin, Math.sqrt(expected / p)));
+    });
+    const expectedPips = TILE_COUNTS.map(function (c) { return c / 18 * TOTAL_PIPS; });
+    const rw = scar.map(function (s, r) { return s * W.res[r]; });
+    const vPort = new Int8Array(GEO.nV).fill(-1);
+    const ports = GEO.portEdges.map(function (e, i) {
+      const t = portTypes[i];
+      vPort[GEO.edges[e][0]] = t; vPort[GEO.edges[e][1]] = t;
+      return { edge: e, type: t, vertices: GEO.edges[e].slice() };
+    });
+    // per-vertex land hex lists
+    const vLand = GEO.vHex.map(function (hs) { return hs.filter(function (h) { return hexRes[h] >= 0; }); });
+    return Object.assign({ hexRes: hexRes, hexNum: hexNum, hexPips: hexPips, resPips: resPips, expectedPips: expectedPips, scar: scar, rw: rw, ports: ports, portTypes: portTypes, vPort: vPort, vLand: vLand }, meta);
+  }
+
+  function generateBoard(seed) {
+    const rng = mulberry32((seed * 9973 + 17) >>> 0);
+    const tiles = [];
+    TILE_COUNTS.forEach(function (c, r) { for (let i = 0; i < c; i++) tiles.push(r); });
+    tiles.push(DESERT);
+    shuffle(tiles, rng);
+    let hexNum;
+    for (let attempt = 0; attempt < 5000; attempt++) {
+      const nums = shuffle(NUMBERS.slice(), rng);
+      hexNum = []; let k = 0;
+      for (let h = 0; h < GEO.nH; h++) hexNum.push(tiles[h] === DESERT ? 0 : nums[k++]);
+      if (numbersOk(hexNum)) break;
+    }
+    const portTypes = shuffle([PORT_ANY, PORT_ANY, PORT_ANY, PORT_ANY, 0, 1, 2, 3, 4], rng);
+    return finishBoard(tiles, hexNum, portTypes, { seed: seed, custom: false });
+  }
+  function numbersOk(hexNum) {
+    for (let h = 0; h < GEO.nH; h++) {
+      if (hexNum[h] !== 6 && hexNum[h] !== 8) continue;
+      const nb = GEO.hexNbr[h];
+      for (let i = 0; i < nb.length; i++) { const n = hexNum[nb[i]]; if (n === 6 || n === 8) return false; }
+    }
+    return true;
+  }
+
+  // Board codes: "O10 S2 L9 ... | ? S ? ..." (tiles in reading order, then ports clockwise from top-left)
+  function boardToCode(b) {
+    const t = b.hexRes.map(function (r, h) { return r < 0 ? 'D' : RES_LETTER[r] + b.hexNum[h]; }).join(' ');
+    const p = b.portTypes.map(function (x) { return x === PORT_ANY ? '?' : RES_LETTER[x]; }).join(' ');
+    return t + ' | ' + p;
+  }
+  function boardFromCode(code) {
+    const parts = String(code).toUpperCase().split('|');
+    const toks = parts[0].trim().split(/[\s,]+/).filter(Boolean);
+    if (toks.length !== 19) throw new Error('Expected 19 tiles, found ' + toks.length + '.');
+    const hexRes = [], hexNum = []; const counts = [0, 0, 0, 0, 0]; let deserts = 0; const nums = [];
+    toks.forEach(function (tk) {
+      const m = tk.match(/^([LBSGOWD])(\d{0,2})$/);
+      if (!m) throw new Error('Could not read tile "' + tk + '".');
+      let letter = m[1]; if (letter === 'W') letter = 'L';
+      if (letter === 'D') { hexRes.push(DESERT); hexNum.push(0); deserts++; return; }
+      const r = RES_LETTER.indexOf(letter); const n = parseInt(m[2], 10);
+      if (!PIPS[n]) throw new Error('Tile "' + tk + '" needs a number from 2 to 12 (not 7).');
+      hexRes.push(r); hexNum.push(n); counts[r]++; nums.push(n);
+    });
+    if (deserts !== 1) throw new Error('Expected exactly one desert (D).');
+    let portTypes;
+    if (parts[1] && parts[1].trim()) {
+      const pt = parts[1].trim().split(/[\s,]+/).filter(Boolean);
+      if (pt.length !== 9) throw new Error('Expected 9 ports, found ' + pt.length + '.');
+      portTypes = pt.map(function (x) {
+        if (x === '?' || x === '3' || x === '3:1') return PORT_ANY;
+        if (x === 'W') x = 'L';
+        const r = RES_LETTER.indexOf(x); if (r < 0) throw new Error('Could not read port "' + x + '".');
+        return r;
+      });
+    } else {
+      portTypes = [PORT_ANY, 0, PORT_ANY, 1, PORT_ANY, 2, 3, PORT_ANY, 4];
+    }
+    const warn = [];
+    TILE_COUNTS.forEach(function (c, r) { if (counts[r] !== c) warn.push(RES_LABEL[r] + ': ' + counts[r] + ' tiles (standard is ' + c + ')'); });
+    if (nums.slice().sort(function (a, b) { return a - b; }).join() !== NUMBERS.join()) warn.push('Number tokens differ from the standard set');
+    return finishBoard(hexRes, hexNum, portTypes, { seed: null, custom: true, warnings: warn });
+  }
+
+  // ---------- State ----------
+  function emptyState() {
+    return { occ: new Int8Array(GEO.nV).fill(-1), setl: [[], [], []], roads: [], roadOcc: new Int8Array(GEO.nE).fill(-1) };
+  }
+  function cloneState(s) {
+    return { occ: s.occ.slice(), setl: s.setl.map(function (a) { return a.slice(); }), roads: s.roads.slice(), roadOcc: s.roadOcc.slice() };
+  }
+  function isLegal(s, v) {
+    if (s.occ[v] >= 0) return false;
+    const nb = GEO.vNbr[v];
+    for (let i = 0; i < nb.length; i++) if (s.occ[nb[i]] >= 0) return false;
+    return true;
+  }
+  function legalVertices(s) {
+    const out = [];
+    for (let v = 0; v < GEO.nV; v++) if (isLegal(s, v)) out.push(v);
+    return out;
+  }
+  function placeSettlement(s, owner, v, round) { s.occ[v] = owner; s.setl[owner].push({ v: v, round: round }); }
+  function placeRoad(s, owner, v, e) { s.roadOcc[e] = owner; s.roads.push({ e: e, owner: owner, from: v, to: otherEnd(e, v) }); }
+  function removeLastRoad(s) { const r = s.roads.pop(); s.roadOcc[r.e] = -1; return r; }
+  function freeEdges(s, v) { return GEO.vEdges[v].filter(function (e) { return s.roadOcc[e] < 0; }); }
+
+  // ---------- The evaluation model ----------
+  function prodOf(b, list) {
+    const prod = [0, 0, 0, 0, 0];
+    for (let i = 0; i < list.length; i++) {
+      const hs = b.vLand[list[i].v];
+      for (let j = 0; j < hs.length; j++) prod[b.hexRes[hs[j]]] += b.hexPips[hs[j]];
+    }
+    return prod;
+  }
+
+  // Core value of a set of settlements (T1-T9). Fills `parts` if given.
+  function coreValue(b, list, parts) {
+    const prod = [0, 0, 0, 0, 0];
+    let pips = 0;
+    const numCount = {}; const numRes = {}; const numHex = {};
+    let robber = 0, ports = 0, hand = 0;
+    for (let i = 0; i < list.length; i++) {
+      const hs = b.vLand[list[i].v];
+      let tot = 0, mx = 0;
+      for (let j = 0; j < hs.length; j++) {
+        const h = hs[j]; const p = b.hexPips[h]; const r = b.hexRes[h]; const n = b.hexNum[h];
+        prod[r] += p; pips += p; tot += p; if (p > mx) mx = p;
+        numCount[n] = (numCount[n] || 0) + 1;
+        (numRes[n] || (numRes[n] = [])).push(r);
+        (numHex[n] || (numHex[n] = [])).push(h);
+      }
+      if (tot > 0 && mx / tot >= W.robberShare) robber -= W.robber * Math.min(1, (mx / tot - W.robberShare) / (1 - W.robberShare) + 0.25);
+      if (list[i].round === 2) {
+        let hasW = false, hasB = false; const types = {};
+        for (let j = 0; j < hs.length; j++) { const r = b.hexRes[hs[j]]; types[r] = 1; if (r === WOOD) hasW = true; if (r === BRICK) hasB = true; }
+        hand += (hasW && hasB ? W.handWoodBrick : 0) + W.handPerType * Object.keys(types).length;
+      }
+    }
+    for (let i = 0; i < list.length; i++) {
+      const pt = b.vPort[list[i].v];
+      if (pt === PORT_ANY) ports += W.port31 + W.port31PerPip * pips;
+      else if (pt >= 0) ports += W.port21 + W.port21PerPip * prod[pt];
+    }
+    let resValue = 0, scarcity = 0, distinct = 0;
+    for (let r = 0; r < 5; r++) {
+      resValue += prod[r] * (W.res[r] - 1);
+      scarcity += prod[r] * W.res[r] * (b.scar[r] - 1);
+      if (prod[r] > 0) distinct++;
+    }
+    const variety = distinct * W.varietyPer + (distinct === 5 ? W.allFive : 0);
+    let balance = 0;
+    if (prod[WOOD] + prod[BRICK] > 0) balance -= W.balWoodBrick * Math.abs(prod[WOOD] - prod[BRICK]);
+    if (prod[ORE] + prod[WHEAT] > 0) balance -= W.balOreWheat * Math.abs(prod[ORE] - W.oreWheatRatio * prod[WHEAT]);
+    let numbers = 0;
+    for (const n in numCount) {
+      const k = numCount[n]; if (k < 2) continue;
+      const rs = numRes[n], hx = numHex[n];
+      let comp = false;
+      if (k === 2 && hx[0] !== hx[1]) {
+        const a = rs[0], c = rs[1];
+        comp = (a === WOOD && c === BRICK) || (a === BRICK && c === WOOD) || (a === ORE && c === WHEAT) || (a === WHEAT && c === ORE);
+      }
+      numbers -= W.dup * PIPS[n] * (k - 1) * (comp ? W.dupComplement : 1);
+    }
+    const total = pips + resValue + scarcity + variety + balance + numbers + robber + ports + hand;
+    if (parts) {
+      parts.pips = pips; parts.resValue = resValue; parts.scarcity = scarcity; parts.variety = variety;
+      parts.balance = balance; parts.numbers = numbers; parts.robber = robber; parts.ports = ports; parts.hand = hand;
+      parts.prod = prod; parts.distinct = distinct;
+    }
+    return total;
+  }
+
+  // Value of a future spot w for a player whose production is `prod` (used by T10)
+  function spotValue(b, w, prod) {
+    const hs = b.vLand[w]; let val = 0; const seen = {};
+    for (let j = 0; j < hs.length; j++) {
+      const r = b.hexRes[hs[j]]; val += b.hexPips[hs[j]] * b.rw[r];
+      if (prod[r] === 0 && !seen[r]) { val += W.varietyPer; seen[r] = 1; }
+    }
+    const pt = b.vPort[w];
+    if (pt === PORT_ANY) val += W.port31 * 0.5; else if (pt >= 0) val += (W.port21 + W.port21PerPip * prod[pt]) * 0.5;
+    return val;
+  }
+  function contestFactor(s, w, owner) {
+    const nb = GEO.vNbr[w];
+    for (let i = 0; i < s.roads.length; i++) {
+      const rd = s.roads[i]; if (rd.owner === owner) continue;
+      for (let j = 0; j < nb.length; j++) if (nb[j] === rd.to) return W.contest;
+    }
+    return 1;
+  }
+  // best target reachable by a road from v via edge e
+  function roadTarget(b, s, owner, v, e, prod, used) {
+    const far = otherEnd(e, v); const nb = GEO.vNbr[far];
+    let best = 0, bestW = -1, bestRaw = 0, contested = false;
+    for (let i = 0; i < nb.length; i++) {
+      const w = nb[i]; if (w === v || !isLegal(s, w) || (used && used[w])) continue;
+      const raw = spotValue(b, w, prod); const cf = contestFactor(s, w, owner); const val = raw * cf;
+      if (val > best) { best = val; bestW = w; bestRaw = raw; contested = cf < 1; }
+    }
+    return { value: best, target: bestW, raw: bestRaw, contested: contested };
+  }
+  function expansionValue(b, s, owner, prod, detail) {
+    const used = {}; let total = 0;
+    for (let i = 0; i < s.roads.length; i++) {
+      const rd = s.roads[i]; if (rd.owner !== owner) continue;
+      const t = roadTarget(b, s, owner, rd.from, rd.e, prod, used);
+      if (t.target >= 0) used[t.target] = 1;
+      total += W.expansion * t.value;
+      if (detail) detail.push({ e: rd.e, from: rd.from, target: t.target, value: W.expansion * t.value, contested: t.contested });
+    }
+    return total;
+  }
+  function positionValue(b, s, owner, parts) {
+    const list = s.setl[owner];
+    const core = coreValue(b, list, parts);
+    const prod = parts ? parts.prod : prodOf(b, list);
+    const det = parts ? [] : null;
+    const exp = expansionValue(b, s, owner, prod, det);
+    if (parts) { parts.expansion = exp; parts.roads = det; }
+    return core + exp;
+  }
+
+  // ---------- Bots ----------
+  // One-step value of settling at w (no lookahead), used by simulated opponents
+  function bestReach(b, s, owner, w, prod) {
+    let best = 0; const es = GEO.vEdges[w];
+    for (let i = 0; i < es.length; i++) { const t = roadTarget(b, s, owner, w, es[i], prod, null); if (t.value > best) best = t.value; }
+    return best;
+  }
+  function botOptions(b, s, owner, round, mode) {
+    const list = s.setl[owner];
+    const base = mode === 'full' ? coreValue(b, list) : 0;
+    const prod = prodOf(b, list);
+    const out = [];
+    for (let w = 0; w < GEO.nV; w++) {
+      if (!isLegal(s, w)) continue;
+      let val;
+      if (mode === 'pips') {
+        val = 0; const hs = b.vLand[w]; for (let j = 0; j < hs.length; j++) val += b.hexPips[hs[j]];
+      } else if (mode === 'pipsVariety') {
+        val = 0; const hs = b.vLand[w]; const seen = {};
+        for (let j = 0; j < hs.length; j++) { val += b.hexPips[hs[j]]; const r = b.hexRes[hs[j]]; if (prod[r] === 0 && !seen[r]) { val += W.varietyPer; seen[r] = 1; } }
+      } else {
+        list.push({ v: w, round: round });
+        val = coreValue(b, list) - base;
+        list.pop();
+        val += W.expansion * bestReach(b, s, owner, w, prod);
+      }
+      out.push({ v: w, val: val });
+    }
+    out.sort(function (x, y) { return y.val - x.val; });
+    return out;
+  }
+  function softmaxPick(opts, rng, temp, top) {
+    const n = Math.min(top, opts.length); if (n === 0) return null;
+    const m = opts[0].val; let sum = 0; const ws = [];
+    for (let i = 0; i < n; i++) { const x = Math.exp((opts[i].val - m) / temp); ws.push(x); sum += x; }
+    let u = rng() * sum;
+    for (let i = 0; i < n; i++) { u -= ws[i]; if (u <= 0) return opts[i]; }
+    return opts[n - 1];
+  }
+  function bestRoadFor(b, s, owner, v) {
+    const prod = prodOf(b, s.setl[owner]);
+    let best = -1, bestE = freeEdges(s, v)[0];
+    freeEdges(s, v).forEach(function (e) { const t = roadTarget(b, s, owner, v, e, prod, null); if (t.value > best) { best = t.value; bestE = e; } });
+    return bestE;
+  }
+  function botPlace(b, s, owner, round, rng, temp) {
+    const opts = botOptions(b, s, owner, round, 'full');
+    const pick = softmaxPick(opts, rng, temp, W.botTop);
+    placeSettlement(s, owner, pick.v, round);
+    placeRoad(s, owner, pick.v, bestRoadFor(b, s, owner, pick.v));
+    return pick.v;
+  }
+  // The user's own later pick inside a simulation: best full position value
+  function greedyPlace(b, s, owner, round) {
+    let best = -Infinity, bv = -1, be = -1;
+    const legal = legalVertices(s);
+    for (let i = 0; i < legal.length; i++) {
+      const v = legal[i];
+      placeSettlement(s, owner, v, round);
+      const es = freeEdges(s, v);
+      for (let j = 0; j < es.length; j++) {
+        placeRoad(s, owner, v, es[j]);
+        const val = positionValue(b, s, owner);
+        if (val > best) { best = val; bv = v; be = es[j]; }
+        removeLastRoad(s);
+      }
+      s.occ[v] = -1; s.setl[owner].pop();
+    }
+    placeSettlement(s, owner, bv, round); placeRoad(s, owner, bv, be);
+    return bv;
+  }
+
+  // ---------- Scenarios ----------
+  // `forced` (optional): vertices for the preset picks, in order, instead of bot choices
+  function makeScenario(board, typeId, seed, forced) {
+    const T = SCENARIO_TYPES[typeId];
+    const rng = mulberry32((seed * 7919 + TYPE_SEED[typeId] * 104729 + 3) >>> 0);
+    const s = emptyState();
+    const first = T.userPicks[0];
+    if (!forced && typeId === 'p2') forced = [p2Opener(board, seed, rng)];
+    const preset = [];
+    for (let i = 0; i < first; i++) {
+      const owner = ORDER[i]; const round = i < 3 ? 1 : 2;
+      let v;
+      if (forced && forced[i] != null && isLegal(s, forced[i])) {
+        v = forced[i]; placeSettlement(s, owner, v, round); placeRoad(s, owner, v, bestRoadFor(board, s, owner, v));
+      } else v = botPlace(board, s, owner, round, rng, 0.6);
+      preset.push({ pick: i, owner: owner, v: v });
+    }
+    return { board: board, type: typeId, seat: T.seat, userPicks: T.userPicks.slice(), state: s, preset: preset, seed: seed, simSeed: (seed * 131 + TYPE_SEED[typeId]) >>> 0 };
+  }
+
+  // Red's opener in a 2nd-overall-pick scenario. Usually Red takes the spot the model
+  // rates best for the 1st pick, so the 2nd pick is a fresh problem rather than a rerun.
+  // About one deal in five Red goes elsewhere, but only when that top spot is then NOT
+  // the best answer for seat 2 (board shape, Orange's double pick, etc.).
+  const P2_SHORTLIST = 12, P2_ALT_RATE = 0.2;
+  function shortlistBest(board, sc, owner, must) {
+    const list = botOptions(board, sc.state, owner, 1, 'full').slice(0, P2_SHORTLIST).map(function (o) { return o.v; });
+    if (must != null && list.indexOf(must) < 0 && isLegal(sc.state, must)) list.push(must);
+    return analyzeScenario(sc, list).cands;
+  }
+  function p2Opener(board, seed, rng) {
+    const ranked = shortlistBest(board, makeScenario(board, 'p1', seed), 0, null);
+    const top = ranked[0].verts[0];
+    if (rng() >= P2_ALT_RATE) return top;
+    for (let i = 1; i < Math.min(4, ranked.length); i++) {
+      const alt = ranked[i].verts[0];
+      const sc2 = makeScenario(board, 'p2', seed, [alt]);
+      if (!isLegal(sc2.state, top)) continue;
+      if (shortlistBest(board, sc2, 1, top)[0].verts[0] !== top) return alt;
+    }
+    return top;
+  }
+  function roundOf(pick) { return pick < 3 ? 1 : 2; }
+
+  // ---------- Analysis ----------
+  function zeroParts() { return { pips: 0, resValue: 0, scarcity: 0, variety: 0, balance: 0, numbers: 0, robber: 0, ports: 0, hand: 0, expansion: 0, denial: 0 }; }
+  const PART_KEYS = ['pips', 'resValue', 'scarcity', 'variety', 'balance', 'numbers', 'robber', 'ports', 'hand', 'expansion', 'denial'];
+  function addParts(acc, p, k) { PART_KEYS.forEach(function (key) { acc[key] += (p[key] || 0) * k; }); }
+
+  // denial (T11): how much this placement lowers the next opponent's best option
+  function denialValue(b, s, nextOwner, nextRound, before) {
+    if (nextOwner < 0) return 0;
+    const after = botOptions(b, s, nextOwner, nextRound, 'full');
+    const a = after.length ? after[0].val : 0;
+    return W.denial * Math.max(0, before - a);
+  }
+
+  // Evaluate one user action: list of {v} settlements (one or two), placed in user pick order.
+  // Returns per-road-combination values averaged over simulations.
+  function evalAction(sc, verts, opts) {
+    opts = opts || {};
+    const b = sc.board, seat = sc.seat;
+    const picks = sc.userPicks;
+    const lastPick = picks[picks.length - 1];
+    const remaining = []; for (let i = lastPick + 1; i < 6; i++) remaining.push(i);
+    const nSims = remaining.length === 0 ? 1 : (opts.sims || (verts.length > 1 ? W.simsPair : W.sims));
+    const log = opts.log ? { opp: {}, own: {}, targets: {} } : null;
+
+    // denial reference: next opponent's best option before the user's move
+    let nextOwner = -1, nextRound = 1;
+    for (let i = 0; i < remaining.length; i++) { if (ORDER[remaining[i]] !== seat) { nextOwner = ORDER[remaining[i]]; nextRound = roundOf(remaining[i]); break; } }
+
+    // road combinations
+    const base = cloneState(sc.state);
+    verts.forEach(function (v, i) { placeSettlement(base, seat, v, roundOf(picks[i])); });
+    const edgeSets = verts.map(function (v) { return freeEdges(base, v); });
+    const combos = [];
+    if (verts.length === 1) edgeSets[0].forEach(function (e) { combos.push([e]); });
+    else edgeSets[0].forEach(function (e1) { edgeSets[1].forEach(function (e2) { combos.push([e1, e2]); }); });
+    // provisional roads for the simulation: best by current state
+    const prov = cloneState(sc.state);
+    verts.forEach(function (v, i) { placeSettlement(prov, seat, v, roundOf(picks[i])); placeRoad(prov, seat, v, bestRoadFor(b, prov, seat, v)); });
+
+    let denial = 0;
+    if (nextOwner >= 0) {
+      const before = opts.denialBefore != null ? opts.denialBefore : (botOptions(b, sc.state, nextOwner, nextRound, 'full')[0] || { val: 0 }).val;
+      denial = denialValue(b, prov, nextOwner, nextRound, before);
+    }
+
+    const comboVal = combos.map(function () { return 0; });
+    const comboParts = combos.map(function () { return zeroParts(); });
+    const comboOpen = combos.map(function () { return verts.map(function () { return 0; }); });
+    const comboProd = combos.map(function () { return [0, 0, 0, 0, 0]; });
+    const comboDistinct = combos.map(function () { return 0; });
+    for (let k = 0; k < nSims; k++) {
+      const rng = mulberry32((sc.simSeed * 1000003 + k * 7777 + 1) >>> 0);
+      const s = cloneState(prov);
+      for (let i = 0; i < remaining.length; i++) {
+        const pk = remaining[i]; const owner = ORDER[pk];
+        let v;
+        if (owner === seat) v = greedyPlace(b, s, owner, roundOf(pk));
+        else v = botPlace(b, s, owner, roundOf(pk), rng, W.botTemp);
+        if (log) { const bag = owner === seat ? log.own : log.opp; const key = pk + ':' + v; bag[key] = (bag[key] || 0) + 1; }
+      }
+      // swap in each road combination for the user's roads from this action
+      const userRoadIdx = [];
+      s.roads.forEach(function (rd, i) { if (rd.owner === seat && verts.indexOf(rd.from) >= 0) userRoadIdx.push(i); });
+      const origRoads = s.roads.slice();
+      combos.forEach(function (cmb, ci) {
+        const s2 = { occ: s.occ, setl: s.setl, roads: origRoads.slice(), roadOcc: s.roadOcc };
+        userRoadIdx.forEach(function (ri, j) {
+          const v = verts[j]; const e = cmb[j];
+          s2.roads[ri] = { e: e, owner: seat, from: v, to: otherEnd(e, v) };
+        });
+        const p = zeroParts();
+        const val = positionValue(b, s2, seat, p);
+        comboVal[ci] += val;
+        addParts(comboParts[ci], p, 1);
+        for (let r = 0; r < 5; r++) comboProd[ci][r] += p.prod[r];
+        comboDistinct[ci] += p.distinct;
+        p.roads.forEach(function (rd) { const j = verts.indexOf(rd.from); if (j >= 0 && rd.target >= 0 && !rd.contested) comboOpen[ci][j] += 1; });
+        if (log) {
+          p.roads.forEach(function (rd) {
+            const j = verts.indexOf(rd.from); if (j < 0 || rd.target < 0) return;
+            const key = ci + ':' + j + ':' + rd.target; log.targets[key] = (log.targets[key] || 0) + 1;
+          });
+        }
+      });
+    }
+    const res = combos.map(function (cmb, ci) {
+      const parts = comboParts[ci]; PART_KEYS.forEach(function (key) { parts[key] /= nSims; });
+      parts.denial = denial;
+      parts.prod = comboProd[ci].map(function (x) { return x / nSims; });
+      parts.distinct = comboDistinct[ci] / nSims;
+      return { ci: ci, roads: cmb, value: comboVal[ci] / nSims + denial, parts: parts, open: comboOpen[ci].map(function (x) { return x / nSims; }) };
+    });
+    res.sort(function (x, y) { return y.value - x.value; });
+    return { verts: verts.slice(), combos: res, value: res[0].value, best: res[0], sims: nSims, log: log, remaining: remaining };
+  }
+
+  // `only` (optional, single-pick scenarios): evaluate just these vertices
+  function analyzeScenario(sc, only) {
+    const b = sc.board, seat = sc.seat;
+    const legal = legalVertices(sc.state);
+    let nextOwner = -1, nextRound = 1;
+    for (let i = sc.userPicks[sc.userPicks.length - 1] + 1; i < 6; i++) if (ORDER[i] !== seat) { nextOwner = ORDER[i]; nextRound = roundOf(i); break; }
+    const denialBefore = nextOwner >= 0 ? (botOptions(b, sc.state, nextOwner, nextRound, 'full')[0] || { val: 0 }).val : 0;
+    const cands = [];
+    if (sc.userPicks.length === 1) {
+      (only ? legal.filter(function (v) { return only.indexOf(v) >= 0; }) : legal).forEach(function (v) { cands.push(evalAction(sc, [v], { denialBefore: denialBefore })); });
+    } else {
+      // pair: shortlist by one-step value, then evaluate ordered pairs
+      const one = botOptions(b, sc.state, seat, 1, 'full').slice(0, W.pairShortlist).map(function (o) { return o.v; });
+      for (let i = 0; i < one.length; i++) {
+        for (let j = 0; j < one.length; j++) {
+          if (i === j) continue;
+          const a = one[i], c = one[j];
+          if (a === c || GEO.vNbr[a].indexOf(c) >= 0) continue;
+          cands.push(evalAction(sc, [a, c], { denialBefore: denialBefore }));
+        }
+      }
+    }
+    cands.sort(function (x, y) { return y.value - x.value; });
+    const refIdx = Math.min(sc.userPicks.length > 1 ? 50 : 14, cands.length - 1);
+    const analysis = { sc: sc, cands: cands, best: cands[0], ref: cands[refIdx].value, range: Math.max(0.5, cands[0].value - cands[refIdx].value), legalCount: legal.length, denialBefore: denialBefore };
+    return analysis;
+  }
+
+  function findCandidate(an, verts) {
+    for (let i = 0; i < an.cands.length; i++) {
+      const c = an.cands[i]; if (c.verts.length !== verts.length) continue;
+      let ok = true; for (let j = 0; j < verts.length; j++) if (c.verts[j] !== verts[j]) ok = false;
+      if (ok) return { cand: c, rank: i + 1 };
+    }
+    return null;
+  }
+  function candidateFor(an, verts) {
+    const f = findCandidate(an, verts);
+    if (f) return f;
+    const c = evalAction(an.sc, verts, { denialBefore: an.denialBefore });
+    let rank = 1; for (let i = 0; i < an.cands.length; i++) if (an.cands[i].value > c.value) rank++;
+    return { cand: c, rank: rank, outsideShortlist: true };
+  }
+
+  // Score a choice: settlement(s) plus road(s) -> points out of 100
+  function scoreChoice(an, verts, roads) {
+    const f = candidateFor(an, verts);
+    const c = f.cand;
+    const gap = an.best.value - c.value;
+    const settle = Math.round(100 * Math.max(0, Math.min(1, 1 - 0.6 * gap / an.range)));
+    // road points, per settlement, holding the other road at its best
+    const roadPts = [];
+    for (let j = 0; j < verts.length; j++) {
+      const byEdge = {};
+      c.combos.forEach(function (cm) { const e = cm.roads[j]; if (!(e in byEdge) || cm.value > byEdge[e]) byEdge[e] = cm.value; });
+      const vals = Object.keys(byEdge).map(function (e) { return byEdge[e]; });
+      const mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      const mine = byEdge[roads[j]];
+      roadPts.push(mx - mn < 0.05 ? 100 : Math.round(100 * (mine - mn) / (mx - mn)));
+    }
+    const road = Math.round(roadPts.reduce(function (a, x) { return a + x; }, 0) / roadPts.length);
+    const combo = c.combos.filter(function (cm) { return cm.roads.every(function (e, j) { return e === roads[j]; }); })[0] || c.best;
+    return { settle: settle, road: road, roadPts: roadPts, total: Math.round(0.75 * settle + 0.25 * road), rank: f.rank, cand: c, combo: combo, outsideShortlist: !!f.outsideShortlist };
+  }
+
+  // ---------- Rival players ----------
+  const RIVALS = {
+    rookie: { id: 'rookie', name: 'The Rookie', blurb: 'Counts pips and nothing else. Picks the biggest number pile it can see, and points roads at random.', mode: 'pips', temp: 1.4, top: 5, road: 'random' },
+    regular: { id: 'regular', name: 'The Regular', blurb: 'Counts pips and likes variety, but never thinks about scarcity, ports or what other players will do next.', mode: 'pipsVariety', temp: 0.9, top: 4, road: 'pips' },
+    shark: { id: 'shark', name: 'The Shark', blurb: 'Uses the full scoring model on the board in front of it, but does not look ahead at the remaining picks.', mode: 'full', temp: 0.35, top: 3, road: 'best' }
+  };
+  function rivalChoice(sc, rivalId, seed) {
+    const R = RIVALS[rivalId]; const b = sc.board; const seat = sc.seat;
+    const rng = mulberry32((seed * 2654435761 + 99) >>> 0);
+    const s = cloneState(sc.state); const verts = [], roads = [];
+    sc.userPicks.forEach(function (pk) {
+      const opts = botOptions(b, s, seat, roundOf(pk), R.mode);
+      const pick = softmaxPick(opts, rng, R.temp, R.top);
+      placeSettlement(s, seat, pick.v, roundOf(pk));
+      const es = freeEdges(s, pick.v); let e;
+      if (R.road === 'random') e = es[Math.floor(rng() * es.length)];
+      else if (R.road === 'best') e = bestRoadFor(b, s, seat, pick.v);
+      else {
+        // points toward the neighbor spot with most raw pips, ignoring legality and opponents
+        let best = -1; e = es[0];
+        es.forEach(function (ed) {
+          const far = otherEnd(ed, pick.v); let p = 0;
+          GEO.vNbr[far].forEach(function (w) { if (w === pick.v) return; let q = 0; b.vLand[w].forEach(function (h) { q += b.hexPips[h]; }); if (q > p) p = q; });
+          if (p > best) { best = p; e = ed; }
+        });
+      }
+      placeRoad(s, seat, pick.v, e);
+      verts.push(pick.v); roads.push(e);
+    });
+    return { verts: verts, roads: roads };
+  }
+
+  // ---------- Describing spots ----------
+  function describeSpot(b, v, opts) {
+    const hs = b.vLand[v].slice().sort(function (x, y) { return b.hexPips[y] - b.hexPips[x]; });
+    let txt = hs.map(function (h) { return b.hexNum[h] + ' ' + RES_LABEL[b.hexRes[h]]; }).join(' · ');
+    if (!txt) txt = 'no land';
+    const pt = b.vPort[v];
+    if (!(opts && opts.noPort)) {
+      if (pt === PORT_ANY) txt += ' + 3:1 port';
+      else if (pt >= 0) txt += ' + 2:1 ' + RES_LABEL[pt] + ' port';
+    }
+    return txt;
+  }
+  function spotPips(b, v) { let p = 0; b.vLand[v].forEach(function (h) { p += b.hexPips[h]; }); return p; }
+
+  const API = {
+    mulberry32: mulberry32, RES: RES, RES_LABEL: RES_LABEL, RES_LETTER: RES_LETTER, PIPS: PIPS, PORT_ANY: PORT_ANY,
+    ORDER: ORDER, SEAT_NAMES: SEAT_NAMES, SEAT_LABEL: SEAT_LABEL, SCENARIO_TYPES: SCENARIO_TYPES, TYPE_IDS: TYPE_IDS,
+    W: W, GEO: GEO, TILE_COUNTS: TILE_COUNTS, TOTAL_PIPS: TOTAL_PIPS, PART_KEYS: PART_KEYS,
+    generateBoard: generateBoard, boardToCode: boardToCode, boardFromCode: boardFromCode,
+    emptyState: emptyState, cloneState: cloneState, isLegal: isLegal, legalVertices: legalVertices, freeEdges: freeEdges,
+    placeSettlement: placeSettlement, placeRoad: placeRoad, otherEnd: otherEnd, edgeBetween: edgeBetween,
+    coreValue: coreValue, positionValue: positionValue, prodOf: prodOf,
+    makeScenario: makeScenario, botOptions: botOptions, analyzeScenario: analyzeScenario, evalAction: evalAction, candidateFor: candidateFor,
+    scoreChoice: scoreChoice, rivalChoice: rivalChoice, RIVALS: RIVALS, describeSpot: describeSpot, spotPips: spotPips, roundOf: roundOf
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else root.CatanEngine = API;
+})(this);
+</script>
+<script>/* Catan Opening Trainer: interface */
+(function () {
+  'use strict';
+  const E = window.CatanEngine;
+  const GEO = E.GEO;
+
+  // Edit this note before wrapping the gift.
+  const GIFT_NOTE = 'Merry Christmas, Dad! I wanted to make a gift that both served to improve our Catan skills while also gamifying the process in a Wordle/Krillion style way. Below is exactly how I made it, along with ways you can add additional functionality yourself!\n\nLove, Michael';
+
+  const SEAT_COLORS = ['#c0392b', '#2f6fb5', '#e8892b'];
+  const TERRAIN = ['#3f7a3a', '#b6573a', '#a6cf63', '#e7bf45', '#8a929b'];
+  const DESERT_COLOR = '#d9c597';
+  const RES_ICON = ['🌲', '🧱', '🐑', '🌾', null];
+  // Resource icon: emoji for most, a drawn boulder for ore
+  function iconEl(res, x, y, size) {
+    if (res === 4) {
+      const k = size / 16;
+      const g = svgEl('g', { transform: 'translate(' + x + ',' + (y - 5 * k) + ') scale(' + k + ')', class: 'tile-icon' });
+      g.appendChild(svgEl('path', { d: 'M-10,6 L-9,-1 L-4,-7 L3,-8 L9,-3 L11,6 Z', fill: '#4f555c', stroke: '#22262a', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+      g.appendChild(svgEl('path', { d: 'M-4,-7 L3,-8 L1,-1 L-6,0 Z', fill: '#b9c0c7' }));
+      g.appendChild(svgEl('path', { d: 'M3,-8 L9,-3 L5,1 L1,-1 Z', fill: '#878e96' }));
+      g.appendChild(svgEl('path', { d: 'M7,6 L8,2 L12,1 L15,4 L15,6 Z', fill: '#5f666d', stroke: '#22262a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }));
+      return g;
+    }
+    const t = svgEl('text', { x: x, y: y, 'text-anchor': 'middle', class: 'tile-icon', 'font-size': size });
+    t.textContent = res < 0 ? '🏜️' : RES_ICON[res];
+    return t;
+  }
+  const S = 58; // hex radius in px
+  const LIB_SIZE = 100;
+
+  const TENETS = [
+    { id: 'T1', key: 'pips', title: 'Production', rule: 'A spot is worth roughly the number of pips (dots) on the hexes it touches. A number with n pips is rolled n times in 36 rolls on average.', model: 'Each pip adds 1 point. This is the base of every score.', src: ['dice', 'macpherson', 'miller'] },
+    { id: 'T2', key: 'resValue', title: 'Resource value', rule: 'Not all resources are equal over a full game. Wheat and ore build cities and development cards, and wheat is needed for almost everything.', model: 'Each pip is multiplied by a resource weight: Wheat 1.175, Ore 1.165, Wood 0.89, Brick 0.89, Sheep 0.88. These sit halfway between 1.0 and the spend-based values published by boardgameanalysis.com (Wheat 1.35, Ore 1.33, Wood/Brick 0.78, Sheep 0.76), because wood and brick matter more in the opening than in the full-game average.', src: ['bga', 'hexagamers', 'instructables'] },
+    { id: 'T3', key: 'scarcity', title: 'Scarcity on this board', rule: 'A resource that is poorly produced on this particular board is worth more, because everyone will be short of it and you gain trading leverage.', model: 'Multiplier = √(expected pips ÷ actual pips on this board), kept between 0.8 and 1.3. Expected pips come from the tile counts (for example, 3 ore tiles out of 18 numbered tiles).', src: ['miller', 'nerdist'] },
+    { id: 'T4', key: 'variety', title: 'Resource variety', rule: 'You need all five resources eventually. Covering three with the first settlement and the remaining two with the second means less trading and fewer dead turns.', model: '+1.2 for each resource type you produce, plus a 1.5 bonus for producing all five.', src: ['instructables', 'colonist', 'hexagamers'] },
+    { id: 'T5', key: 'balance', title: 'Complementary production', rule: 'Resources are spent in pairs: wood with brick for roads, ore with wheat for cities (3 ore to 2 wheat).', model: 'Small penalty for mismatch: 0.15 per pip of difference between wood and brick, and 0.10 per pip of difference between ore and 1.5 × wheat.', src: ['miller', 'instructables'] },
+    { id: 'T6', key: 'numbers', title: 'Number spread', rule: 'Different numbers give steadier income than the same number twice. A repeat is acceptable when it lands on a complementary pair such as wood and brick.', model: 'Penalty of 0.35 per pip for each repeated number across your settlements, cut to 40% when the repeat is wood/brick or ore/wheat. Two settlements on the same hex also count as a repeat.', src: ['macpherson', 'miller', 'mbgg'] },
+    { id: 'T7', key: 'robber', title: 'Robber exposure', rule: 'A spot with one good number and two weak ones is nearly useless once the robber lands on the good number.', model: 'If one hex supplies 60% or more of a settlement\'s pips, a penalty of up to 1.0 applies (full penalty for single-hex coastal spots).', src: ['macpherson', 'miller'] },
+    { id: 'T8', key: 'ports', title: 'Ports', rule: 'A port is worth what you can feed into it. A 2:1 port is strong when you produce that resource; a 3:1 port is a modest general benefit.', model: '2:1 port: 0.4 + 0.22 per pip you produce of that resource. 3:1 port: 0.8 + 0.03 per pip of total production.', src: ['bgatips', 'miller', 'colonist'] },
+    { id: 'T9', key: 'hand', title: 'Starting hand', rule: 'Only the second settlement pays out a starting hand. Wood and brick in that hand let you build a road on turn one and win early races.', model: '+1.0 if the second settlement touches both wood and brick, plus 0.25 per distinct card type.', src: ['rules', 'miller'] },
+    { id: 'T10', key: 'expansion', title: 'Expansion (road direction)', rule: 'Choose the road as part of the settlement decision. Point it at a spot that will still be open when you can build there, and point your two roads at two different spots.', model: 'Each road is worth 0.3 × the value of the best legal spot two edges away (production with resource weights, a variety bonus for new resources, half credit for ports). If an opponent\'s road is equally close to that spot, it counts half. Your two roads are not allowed to count the same target.', src: ['miller', 'macpherson', 'instructables', 'colonist'] },
+    { id: 'T11', key: 'denial', title: 'Denial', rule: 'When two options are close, prefer the one that hurts the next player more. Do not place mainly to hurt others, though; your own production comes first.', model: '+0.15 × how much your placement lowers the next opponent\'s best available option. Kept small on purpose.', src: ['miller', 'macpherson'] }
+  ];
+  const TENET_BY_KEY = {}; TENETS.forEach(function (t) { TENET_BY_KEY[t.key] = t; });
+
+  const SOURCES = {
+    miller: { title: 'Ultimate Strategy Guide to Starting Settlements in Catan (Noah Miller, NYC champion)', url: 'https://medium.com/@noahmiller400/ultimate-strategy-guide-to-starting-settlements-in-catan-2a55be1819be' },
+    macpherson: { title: 'The Strategies of Catan: Initial Setup (Scott MacPherson\'s guide)', url: 'https://akapastorguy.blogspot.com/2013/12/the-strategies-of-catan-initial-setup.html' },
+    bga: { title: 'What is the strategic value of each Catan resource? (Board Game Analysis)', url: 'https://www.boardgameanalysis.com/what-is-the-strategic-value-of-each-catan-resources/' },
+    instructables: { title: 'Catan Strategy Guide (Instructables)', url: 'https://instructables.com/Catan-strategy-guide' },
+    colonist: { title: 'What are the Best Catan Starting Strategies? (Colonist.io)', url: 'https://blog.colonist.io/guide-to-catan-starting-strategies' },
+    hexagamers: { title: 'Settlers of Catan Strategies (Hexagamers)', url: 'https://hexagamers.com/settlers-catan-strategies/' },
+    bgatips: { title: 'Tips: Catan (Board Game Arena)', url: 'https://en.doc.boardgamearena.com/Tips_catan' },
+    nerdist: { title: 'The Geekonomics of Catan (Nerdist)', url: 'https://nerdist.com/article/the-geekonomics-of-catan/' },
+    mbgg: { title: 'Settlers of Catan Strategy Tips: Do\'s and Don\'ts (My Board Game Guides)', url: 'https://www.myboardgameguides.com/game-strategy/game-specific-strategy/settlers-of-catan-strategy-tips-dos-and-donts/' },
+    dice: { title: 'Dice Odds for Settlers of Catan (Stanford CS)', url: 'https://cs.stanford.edu/people/nick/settlers/DiceOddsSettlers.html' },
+    rules: { title: 'Catan base game FAQ (catan.com)', url: 'https://www.catan.com/faq/basegame' }
+  };
+
+  // ---------- Storage (best effort) ----------
+  function load(key, dflt) { try { const v = localStorage.getItem('cot.' + key); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
+  function save(key, v) { try { localStorage.setItem('cot.' + key, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  // ---------- Analysis worker ----------
+  let worker = null; let reqId = 0; const pending = {};
+  function startWorker() {
+    try {
+      const src = document.getElementById('engine-src').textContent;
+      const main = function () {
+        self.onmessage = function (ev) {
+          const d = ev.data; const E2 = self.CatanEngine;
+          const board = d.code ? E2.boardFromCode(d.code) : E2.generateBoard(d.boardSeed);
+          const sc = E2.makeScenario(board, d.type, d.seed, d.forced);
+          const an = E2.analyzeScenario(sc);
+          self.postMessage({ id: d.id, cands: an.cands, ref: an.ref, range: an.range, legalCount: an.legalCount, denialBefore: an.denialBefore });
+        };
+      };
+      const blob = new Blob([src + '\n;(' + main.toString() + ')();'], { type: 'text/javascript' });
+      worker = new Worker(URL.createObjectURL(blob));
+      worker.onmessage = function (ev) { const p = pending[ev.data.id]; if (p) { delete pending[ev.data.id]; p.done(ev.data); } };
+      worker.onerror = function () {
+        // background analysis unavailable: finish any queued work on the main thread
+        worker = null;
+        Object.keys(pending).forEach(function (id) { const p = pending[id]; delete pending[id]; setTimeout(function () { p.done(E.analyzeScenario(p.sc)); }, 30); });
+      };
+    } catch (e) { worker = null; }
+  }
+  function requestAnalysis(round, cb) {
+    const sc = round.sc;
+    const done = function (data) {
+      round.an = { sc: sc, cands: data.cands, best: data.cands[0], ref: data.ref, range: data.range, legalCount: data.legalCount, denialBefore: data.denialBefore };
+      cb();
+    };
+    if (worker) {
+      const id = ++reqId; pending[id] = { done: done, sc: sc };
+      worker.postMessage({ id: id, boardSeed: sc.board.seed, code: sc.board.custom ? E.boardToCode(sc.board) : null, type: sc.type, seed: sc.seed, forced: sc.preset.map(function (p) { return p.v; }) });
+    } else {
+      setTimeout(function () { const an = E.analyzeScenario(sc); done(an); }, 30);
+    }
+  }
+
+  // ---------- Small helpers ----------
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') n.className = attrs[k]; else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); });
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function svgEl(tag, attrs) { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
+  function vx(v) { return GEO.verts[v].x * S; }
+  function vy(v) { return GEO.verts[v].y * S; }
+  function seatName(seat) { return E.SEAT_NAMES[seat]; }
+  function tenetChip(key) { const t = TENET_BY_KEY[key]; return t ? '<a class="chip" href="#tenet-' + t.id + '" data-tenet="' + t.id + '" title="' + esc(t.title) + '">' + t.id + '</a>' : ''; }
+  function spotHtml(b, v) {
+    const hs = b.vLand[v].slice().sort(function (x, y) { return b.hexPips[y] - b.hexPips[x]; });
+    let h = hs.map(function (x) { const n = b.hexNum[x]; return '<span class="tok' + (n === 6 || n === 8 ? ' hot' : '') + '">' + n + '</span> ' + E.RES_LABEL[b.hexRes[x]]; }).join(' · ');
+    if (!h) h = 'no land';
+    const pt = b.vPort[v];
+    if (pt === E.PORT_ANY) h += ' <span class="port-tag">3:1 port</span>'; else if (pt >= 0) h += ' <span class="port-tag">2:1 ' + E.RES_LABEL[pt] + ' port</span>';
+    return h;
+  }
+  function pickLabel(pk) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][pk]; }
+
+  // ---------- Board rendering ----------
+  function renderBoard(container, round, opts) {
+    opts = opts || {};
+    const sc = round.sc; const b = sc.board;
+    container.innerHTML = '';
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    GEO.verts.forEach(function (p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+    const pad = 62;
+    const vb = [minX * S - pad, minY * S - pad, (maxX - minX) * S + 2 * pad, (maxY - minY) * S + 2 * pad];
+    const svg = svgEl('svg', { viewBox: vb.join(' '), class: 'board', role: 'img', 'aria-label': 'Catan board' });
+    const defs = svgEl('defs', {});
+    defs.innerHTML = '<radialGradient id="sea" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#3b86b0"/><stop offset="100%" stop-color="#1f5878"/></radialGradient>' +
+      '<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-opacity="0.45"/></filter>';
+    svg.appendChild(defs);
+    // sea
+    const seaR = (maxX - minX) * S / 2 + pad * 0.9;
+    const sea = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i); sea.push((Math.cos(a) * seaR) + ',' + (Math.sin(a) * seaR)); }
+    svg.appendChild(svgEl('polygon', { points: sea.join(' '), fill: 'url(#sea)', stroke: '#c9a86a', 'stroke-width': 6, 'stroke-linejoin': 'round' }));
+
+    // ports (under tiles)
+    b.ports.forEach(function (p) {
+      const a = p.vertices[0], c = p.vertices[1];
+      const mx = (vx(a) + vx(c)) / 2, my = (vy(a) + vy(c)) / 2; const len = Math.hypot(mx, my);
+      const px = mx + mx / len * 34, py = my + my / len * 34;
+      [a, c].forEach(function (v) { svg.appendChild(svgEl('line', { x1: vx(v), y1: vy(v), x2: px, y2: py, stroke: '#e9dcc0', 'stroke-width': 4, 'stroke-linecap': 'round' })); });
+      const g = svgEl('g', { class: 'port' });
+      const fill = p.type === E.PORT_ANY ? '#f3ead6' : TERRAIN[p.type];
+      g.appendChild(svgEl('circle', { cx: px, cy: py, r: 17, fill: fill, stroke: '#5a4126', 'stroke-width': 2, filter: 'url(#shadow)' }));
+      const t = svgEl('text', { x: px, y: py + (p.type === E.PORT_ANY ? 4.5 : 0), 'text-anchor': 'middle', class: 'port-text' });
+      t.textContent = p.type === E.PORT_ANY ? '3:1' : '2:1';
+      g.appendChild(t);
+      if (p.type !== E.PORT_ANY) g.appendChild(iconEl(p.type, px, py + 12, 10));
+      const tt = svgEl('title', {}); tt.textContent = p.type === E.PORT_ANY ? 'Port: trade any 3 of a kind for 1' : 'Port: trade 2 ' + E.RES_LABEL[p.type] + ' for 1'; g.appendChild(tt);
+      svg.appendChild(g);
+    });
+
+    // tiles
+    GEO.hexes.forEach(function (h, i) {
+      const pts = GEO.hexCorners[i].map(function (v) { return vx(v) + ',' + vy(v); }).join(' ');
+      const r = b.hexRes[i];
+      svg.appendChild(svgEl('polygon', { points: pts, fill: r < 0 ? DESERT_COLOR : TERRAIN[r], stroke: '#f1e3c2', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+      const cx = h.x * S, cy = h.y * S;
+      svg.appendChild(r < 0 ? iconEl(r, cx, cy + 11, 32) : iconEl(r, cx, cy - 25, 15));
+      if (r >= 0) {
+        const n = b.hexNum[i]; const hot = n === 6 || n === 8;
+        svg.appendChild(svgEl('circle', { cx: cx, cy: cy + 3, r: 17.5, fill: '#f6edd7', stroke: '#8c6a3f', 'stroke-width': 1.5, filter: 'url(#shadow)' }));
+        const t = svgEl('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', class: 'num' + (hot ? ' hot' : '') }); t.textContent = n; svg.appendChild(t);
+        const pip = E.PIPS[n];
+        for (let k = 0; k < pip; k++) svg.appendChild(svgEl('circle', { cx: cx + (k - (pip - 1) / 2) * 4.2, cy: cy + 14, r: 1.5, fill: hot ? '#b3261e' : '#3b2a1a' }));
+        const tt = svgEl('title', {}); tt.textContent = E.RES_LABEL[r] + ' ' + n + ' (' + pip + ' pips)';
+        svg.lastChild.appendChild(tt);
+      }
+    });
+
+    const layer = svgEl('g', {}); svg.appendChild(layer);
+
+    // heatmap
+    if (opts.heat) {
+      const vals = opts.heat; const keys = Object.keys(vals);
+      const arr = keys.map(function (k) { return vals[k]; });
+      const mx = Math.max.apply(null, arr), mn = Math.min.apply(null, arr);
+      const ranked = keys.slice().sort(function (a, c) { return vals[c] - vals[a]; });
+      keys.forEach(function (k) {
+        const v = +k; const tnorm = mx - mn < 1e-6 ? 1 : (vals[k] - mn) / (mx - mn);
+        const col = heatColor(tnorm);
+        const c = svgEl('circle', { cx: vx(v), cy: vy(v), r: 7 + 5 * tnorm, fill: col, stroke: '#1b130c', 'stroke-width': 1.2, opacity: 0.92 });
+        const tt = svgEl('title', {}); tt.textContent = '#' + (ranked.indexOf(k) + 1) + ' · ' + E.describeSpot(b, v) + ' · value ' + vals[k].toFixed(1); c.appendChild(tt);
+        layer.appendChild(c);
+        const rk = ranked.indexOf(k);
+        if (rk < 3) { const t = svgEl('text', { x: vx(v), y: vy(v) + 3.5, 'text-anchor': 'middle', class: 'heat-rank' }); t.textContent = rk + 1; layer.appendChild(t); }
+      });
+    }
+
+    // roads
+    function drawRoad(e, color, cls) {
+      const ed = GEO.edges[e]; const x1 = vx(ed[0]), y1 = vy(ed[0]), x2 = vx(ed[1]), y2 = vy(ed[1]);
+      const sh = 0.16; const ax = x1 + (x2 - x1) * sh, ay = y1 + (y2 - y1) * sh, bx = x2 - (x2 - x1) * sh, by = y2 - (y2 - y1) * sh;
+      layer.appendChild(svgEl('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: '#1b130c', 'stroke-width': 11, 'stroke-linecap': 'round', class: cls || '' }));
+      layer.appendChild(svgEl('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: color, 'stroke-width': 7, 'stroke-linecap': 'round', class: cls || '' }));
+    }
+    function drawHouse(v, color, label, cls) {
+      const g = svgEl('g', { transform: 'translate(' + vx(v) + ',' + vy(v) + ')', class: 'house ' + (cls || '') });
+      g.appendChild(svgEl('path', { d: 'M-11,9 L-11,-3 L0,-13 L11,-3 L11,9 Z', fill: color, stroke: '#1b130c', 'stroke-width': 2.2, 'stroke-linejoin': 'round', filter: 'url(#shadow)' }));
+      if (label) { const t = svgEl('text', { x: 0, y: 6, 'text-anchor': 'middle', class: 'house-label' }); t.textContent = label; g.appendChild(t); }
+      layer.appendChild(g);
+    }
+    const st = sc.state;
+    st.roads.forEach(function (rd) { drawRoad(rd.e, SEAT_COLORS[rd.owner]); });
+    sc.preset.forEach(function (p) { drawHouse(p.v, SEAT_COLORS[p.owner], String(p.pick + 1)); });
+
+    // highlighted hexes (touched by the settlements in focus)
+    if (opts.hexGlow) {
+      opts.hexGlow.forEach(function (g) {
+        b.vLand[g.v].forEach(function (h) {
+          const pts = GEO.hexCorners[h].map(function (v) { return vx(v) + ',' + vy(v); }).join(' ');
+          layer.appendChild(svgEl('polygon', { points: pts, fill: 'none', stroke: g.color, 'stroke-width': 5, 'stroke-linejoin': 'round', opacity: 0.95 }));
+        });
+      });
+    }
+
+    // reveal overlays
+    if (opts.reveal) {
+      const rv = opts.reveal;
+      if (rv.solid) {
+        // the model's choice drawn as real pieces
+        rv.best.roads.forEach(function (e, i) {
+          const ed = GEO.edges[e];
+          layer.appendChild(svgEl('line', { x1: vx(ed[0]), y1: vy(ed[0]), x2: vx(ed[1]), y2: vy(ed[1]), stroke: '#ffffff', 'stroke-width': 15, 'stroke-linecap': 'round', opacity: 0.8 }));
+          drawRoad(e, SEAT_COLORS[sc.seat]);
+        });
+        rv.best.verts.forEach(function (v, i) {
+          layer.appendChild(svgEl('circle', { cx: vx(v), cy: vy(v), r: 20, fill: 'rgba(255,255,255,0.55)', stroke: '#111111', 'stroke-width': 3 }));
+          drawHouse(v, SEAT_COLORS[sc.seat], String(sc.userPicks[i] + 1));
+        });
+      }
+      if (rv.rival) {
+        rv.rival.roads.forEach(function (e) { drawRoad(e, 'rgba(240,240,240,0.55)', 'ghost'); });
+        rv.rival.verts.forEach(function (v) {
+          const g = svgEl('g', { transform: 'translate(' + vx(v) + ',' + vy(v) + ')' });
+          g.appendChild(svgEl('path', { d: 'M-11,9 L-11,-3 L0,-13 L11,-3 L11,9 Z', fill: 'rgba(255,255,255,0.35)', stroke: '#f5f5f5', 'stroke-width': 2, 'stroke-dasharray': '3 2' }));
+          const t = svgEl('text', { x: 0, y: 6, 'text-anchor': 'middle', class: 'house-label dark' }); t.textContent = 'R'; g.appendChild(t);
+          layer.appendChild(g);
+        });
+      }
+      if (!rv.solid) rv.best.roads.forEach(function (e) {
+        const ed = GEO.edges[e]; const at = { x1: vx(ed[0]), y1: vy(ed[0]), x2: vx(ed[1]), y2: vy(ed[1]), 'stroke-linecap': 'round' };
+        layer.appendChild(svgEl('line', Object.assign({ stroke: '#ffffff', 'stroke-width': 9, opacity: 0.9 }, at)));
+        layer.appendChild(svgEl('line', Object.assign({ stroke: '#111111', 'stroke-width': 5, 'stroke-dasharray': '7 5', class: 'best-road' }, at)));
+      });
+      if (!rv.solid) rv.best.verts.forEach(function (v) {
+        layer.appendChild(svgEl('circle', { cx: vx(v), cy: vy(v), r: 19, fill: 'none', stroke: '#ffffff', 'stroke-width': 9, opacity: 0.9, class: 'best-halo' }));
+        layer.appendChild(svgEl('circle', { cx: vx(v), cy: vy(v), r: 19, fill: 'none', stroke: '#111111', 'stroke-width': 4.5 }));
+      });
+      if (rv.targets) rv.targets.forEach(function (w) {
+        if (rv.solid) layer.appendChild(svgEl('circle', { cx: vx(w), cy: vy(w), r: 10, fill: 'rgba(255,255,255,0.6)', stroke: '#111111', 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }));
+        else layer.appendChild(svgEl('circle', { cx: vx(w), cy: vy(w), r: 9, fill: 'rgba(255,255,255,0.6)', stroke: '#111111', 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }));
+      });
+    }
+
+    // the user's pieces for this round
+    if (!opts.hideUser) round.picks.forEach(function (p, i) {
+      if (p.e != null) drawRoad(p.e, SEAT_COLORS[sc.seat], round.locked ? '' : 'pulse');
+      drawHouse(p.v, SEAT_COLORS[sc.seat], String(sc.userPicks[i] + 1), round.locked ? '' : 'pulse');
+    });
+
+    // interaction targets
+    if (opts.selectVerts) {
+      opts.selectVerts.forEach(function (v) {
+        const c = svgEl('circle', { cx: vx(v), cy: vy(v), r: 8, class: 'spot' });
+        const tt = svgEl('title', {}); tt.textContent = E.describeSpot(b, v); c.appendChild(tt);
+        c.addEventListener('click', function () { opts.onVertex(v); });
+        layer.appendChild(c);
+      });
+    }
+    if (opts.selectEdges) {
+      opts.selectEdges.forEach(function (e) {
+        const ed = GEO.edges[e];
+        const ln = svgEl('line', { x1: vx(ed[0]), y1: vy(ed[0]), x2: vx(ed[1]), y2: vy(ed[1]), class: 'edge-pick' });
+        ln.addEventListener('click', function () { opts.onEdge(e); });
+        layer.appendChild(ln);
+      });
+    }
+    container.appendChild(svg);
+  }
+  function heatColor(t) {
+    // red -> amber -> green
+    const stops = [[178, 59, 47], [233, 190, 72], [46, 150, 80]];
+    const seg = t < 0.5 ? 0 : 1; const u = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+    const a = stops[seg], c = stops[seg + 1];
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (c[i] - a[i]) * u); }).join(',') + ')';
+  }
+  function heatFor(an) {
+    const h = {};
+    an.cands.forEach(function (c) { c.verts.forEach(function (v) { if (!(v in h) || c.value > h[v]) h[v] = c.value; }); });
+    return h;
+  }
+
+  // ---------- A playable round ----------
+  function newRound(board, typeId, seed) {
+    const sc = E.makeScenario(board, typeId, seed);
+    return { sc: sc, picks: [], locked: false, an: null, result: null };
+  }
+  function workingState(round) {
+    const s = E.cloneState(round.sc.state);
+    round.picks.forEach(function (p, i) {
+      E.placeSettlement(s, round.sc.seat, p.v, E.roundOf(round.sc.userPicks[i]));
+      if (p.e != null) E.placeRoad(s, round.sc.seat, p.v, p.e);
+    });
+    return s;
+  }
+  function roundStep(round) {
+    const need = round.sc.userPicks.length; const last = round.picks[round.picks.length - 1];
+    if (!last) return { kind: 'settle', idx: 0 };
+    if (last.e == null) return { kind: 'road', idx: round.picks.length - 1 };
+    if (round.picks.length < need) return { kind: 'settle', idx: round.picks.length };
+    return { kind: 'ready' };
+  }
+
+  function scenarioIntro(round) {
+    const sc = round.sc; const T = E.SCENARIO_TYPES[sc.type]; const seat = sc.seat;
+    const color = '<span class="seat-dot" style="background:' + SEAT_COLORS[seat] + '"></span>' + seatName(seat);
+    let txt = 'You are ' + color + ', seat ' + E.SEAT_LABEL[seat] + '. ';
+    if (sc.type === 'p1') txt += 'You place first. Everyone else places after you, and you get one more settlement at pick 6.';
+    if (sc.type === 'p2') txt += 'This is your first settlement (2nd overall). Red has placed; Orange places twice, then you get one more at pick 5, and Red takes the last spot.';
+    if (sc.type === 'p5') txt += 'This is your second settlement (5th overall). Red still places one more after you.';
+    if (sc.type === 'p6') txt += 'This is the last settlement of the setup (6th overall). Nobody places after you, but other players\' roads still matter.';
+    if (sc.type === 'p34') txt += 'You place twice in a row: picks 3 and 4. Your starting hand comes from the second one. Blue and Red place after you.';
+    return '<div class="scenario-title">' + T.title + '</div><p class="scenario-desc">' + txt + '</p>';
+  }
+
+  function instructionFor(round) {
+    const st = roundStep(round); const sc = round.sc;
+    if (st.kind === 'settle') {
+      const label = pickLabel(sc.userPicks[st.idx]);
+      return 'Click a dot to place your settlement for the <b>' + label + ' pick</b>.' + (st.idx === 1 ? ' This one pays your starting hand.' : '');
+    }
+    if (st.kind === 'road') return 'Now click one of the highlighted edges to point your road.';
+    return 'Happy with it? Lock it in to see how it scored.';
+  }
+
+  // ---------- Results & explanations ----------
+  function computeResult(round, rivalId) {
+    const an = round.an; const sc = round.sc; const b = sc.board;
+    const verts = round.picks.map(function (p) { return p.v; }), roads = round.picks.map(function (p) { return p.e; });
+    const user = E.scoreChoice(an, verts, roads);
+    let rival = null, rivalScore = null;
+    if (rivalId) { rival = E.rivalChoice(sc, rivalId, sc.seed * 3 + 1); rivalScore = E.scoreChoice(an, rival.verts, rival.roads); }
+    const bestLog = E.evalAction(sc, an.best.verts, { log: true, denialBefore: an.denialBefore });
+    const same = an.best.verts.join() === verts.join();
+    const userLog = same ? bestLog : E.evalAction(sc, verts, { log: true, denialBefore: an.denialBefore });
+    // runner-up for comparison when the user found the best spot
+    const runner = an.cands[1];
+    return { user: user, rival: rival, rivalScore: rivalScore, bestLog: bestLog, userLog: userLog, same: same, runner: runner, verts: verts, roads: roads };
+  }
+
+  function topTarget(log, ci, j) {
+    let best = null, n = 0;
+    Object.keys(log.targets).forEach(function (k) {
+      const p = k.split(':'); if (+p[0] !== ci || +p[1] !== j) return;
+      if (log.targets[k] > n) { n = log.targets[k]; best = +p[2]; }
+    });
+    return best;
+  }
+  function comboIndex(cand, roads) {
+    for (let i = 0; i < cand.combos.length; i++) if (cand.combos[i].roads.every(function (e, j) { return e === roads[j]; })) return i;
+    return 0;
+  }
+
+  function factorSentence(key, bp, up, ctx) {
+    const b = ctx.b; const d = bp[key] - up[key];
+    const fmt = function (x) { return (Math.round(x * 10) / 10).toString(); };
+    switch (key) {
+      case 'pips': return 'More production: about ' + fmt(bp.pips) + ' pips against ' + fmt(up.pips) + (ctx.lookahead ? ' (counting the settlement you are expected to add later)' : '') + '.';
+      case 'resValue': {
+        const r = [3, 4].filter(function (x) { return bp.prod[x] > up.prod[x] + 0.4; }).map(function (x) { return E.RES_LABEL[x].toLowerCase(); });
+        return 'A more valuable mix' + (r.length ? ', with more ' + r.join(' and ') : '') + '. Wheat and ore are worth the most over a full game.';
+      }
+      case 'scarcity': {
+        let best = -1, bd = 0;
+        for (let r = 0; r < 5; r++) { if (b.scar[r] <= 1.02) continue; const dd = (bp.prod[r] - up.prod[r]) * b.scar[r]; if (dd > bd) { bd = dd; best = r; } }
+        if (best < 0) return 'It leans on resources that are scarce on this board.';
+        return E.RES_LABEL[best] + ' is scarce on this board (' + b.resPips[best] + ' pips in total, about ' + Math.round(b.expectedPips[best]) + ' on an average board), and this choice gets more of it.';
+      }
+      case 'variety': {
+        const f = function (x) { return (Math.round(x * 10) / 10).toString(); };
+        return 'More variety: ' + f(bp.distinct) + ' resource types on average against ' + f(up.distinct) + ', so less trading to build anything.';
+      }
+      case 'balance': return 'Better matched pairs: wood with brick and ore with wheat are closer to the ratios you actually spend them in.';
+      case 'numbers': {
+        if (ctx.vsAvg) return ctx.bestVerts && repeatedNumbers(b, ctx.bestVerts).length ? '' : 'It avoids repeating numbers, so income arrives steadily instead of in bursts.';
+        if (!ctx.userVerts) return '';
+        const own = repeatedNumbers(b, ctx.userVerts);
+        if (own.length) return 'Your choice repeats ' + numList(own) + ', so that income arrives in bursts and dries up in between.';
+        if (ctx.lookahead && ctx.userFollow != null) {
+          const later = repeatedNumbers(b, ctx.userVerts.concat([ctx.userFollow]));
+          if (later.length) return 'Your spot has no repeats on its own, but the second settlement you would most likely get (' + spotHtml(b, ctx.userFollow) + ') lands on ' + numList(later) + ' again, so that income comes in bursts.';
+        }
+        return '';
+      }
+      case 'robber': return ctx.vsAvg ? 'Its production is spread across several hexes, so one robber move cannot shut it down.' : 'Your choice leans on a single hex, so one robber move would shut most of it down.';
+      case 'ports': return 'It makes use of a port that fits its production.';
+      case 'hand': return 'A better starting hand' + (ctx.handBest ? ' (' + ctx.handBest + ')' : '') + ', which gets your first road or settlement out sooner.';
+      case 'expansion': return 'Its roads lead to better open spots that are less likely to be taken.';
+      case 'denial': return 'It also takes something the next player wanted.';
+    }
+    return '';
+  }
+  // Numbers that appear on two or more of the hexes these settlements touch (same hex twice counts too)
+  function repeatedNumbers(b, verts) {
+    const c = {};
+    verts.forEach(function (v) { b.vLand[v].forEach(function (h) { const n = b.hexNum[h]; c[n] = (c[n] || 0) + 1; }); });
+    return Object.keys(c).filter(function (n) { return c[n] > 1; }).map(Number).sort(function (x, y) { return x - y; });
+  }
+  function numList(ns) {
+    const t = ns.map(function (n) { return 'the ' + n; });
+    return t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0];
+  }
+  // The user's most common later settlement in the simulations of their own choice
+  function ownFollowUp(logObj, sc) {
+    if (!logObj || !logObj.log) return null;
+    const own = logObj.remaining.filter(function (pk) { return E.ORDER[pk] === sc.seat; });
+    if (!own.length) return null;
+    let top = null, n = 0;
+    Object.keys(logObj.log.own).forEach(function (k) { const p = k.split(':'); if (+p[0] === own[0] && logObj.log.own[k] > n) { n = logObj.log.own[k]; top = +p[1]; } });
+    return top;
+  }
+  const FACTOR_LABEL = { pips: 'production', resValue: 'resource value', scarcity: 'scarcity', variety: 'variety', balance: 'balance', numbers: 'number spread', robber: 'robber exposure', ports: 'ports', hand: 'starting hand', expansion: 'expansion', denial: 'denial' };
+
+  function handText(b, v) {
+    return b.vLand[v].map(function (h) { return E.RES_LABEL[b.hexRes[h]]; }).join(', ');
+  }
+
+  function explanationHtml(round) {
+    const r = round.result; const an = round.an; const sc = round.sc; const b = sc.board;
+    const best = an.best; const lookahead = sc.type === 'p1' || sc.type === 'p2';
+    let html = '';
+    const spots = function (verts) { return verts.map(function (v) { return spotHtml(b, v); }).join('<br>'); };
+    html += '<div class="compare"><div><div class="lbl gold">Model\'s best</div>' + spots(best.verts) + '</div>';
+    html += '<div><div class="lbl" style="color:' + SEAT_COLORS[sc.seat] + '">Yours</div>' + spots(r.verts) + '</div></div>';
+
+    // factor comparison
+    const ref = r.same ? r.runner : r.user.cand;
+    const bp = best.best.parts, up = (r.same ? (ref ? ref.best.parts : bp) : r.user.cand.best.parts);
+    const ctx = { b: b, lookahead: lookahead, userVerts: r.same ? (ref ? ref.verts : null) : r.verts };
+    ctx.userFollow = ownFollowUp(r.same ? null : r.userLog, sc);
+    const lastIdx = best.verts.length - 1;
+    if (!lookahead) ctx.handBest = handText(b, best.verts[lastIdx]);
+    const diffs = E.PART_KEYS.map(function (k) { return { k: k, d: bp[k] - up[k] }; });
+    const pos = diffs.filter(function (x) { return x.d > 0.25; }).sort(function (a, c) { return c.d - a.d; })
+      .map(function (x) { x.s = factorSentence(x.k, bp, up, ctx); return x; }).filter(function (x) { return x.s; }).slice(0, 3);
+    const neg = diffs.filter(function (x) { return x.d < -0.5; }).sort(function (a, c) { return a.d - c.d; }).slice(0, 1);
+    html += '<h4>' + (r.same ? 'You found the model\'s top choice' : 'Why the model prefers its choice') + '</h4>';
+    if (r.same) {
+      html += '<p class="muted">Compared with the runner-up' + (ref ? ' (' + ref.verts.map(function (v) { return E.describeSpot(b, v); }).join(' & ') + ')' : '') + ', yours wins on:</p>';
+    }
+    html += '<ul class="why">';
+    if (!pos.length) html += '<li>The two are nearly even. The difference is spread thinly across several factors.</li>';
+    pos.forEach(function (x) { html += '<li>' + x.s + ' ' + tenetChip(x.k) + '</li>'; });
+    if (neg.length && !r.same) html += '<li class="muted">Your choice was stronger on ' + FACTOR_LABEL[neg[0].k] + ' ' + tenetChip(neg[0].k) + ', but not by enough to make up the gap.</li>';
+    html += '</ul>';
+
+    // lookahead
+    const log = r.bestLog.log;
+    if (r.bestLog.remaining.length) {
+      html += '<h4>What the model expected to happen next ' + '<a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4><ul class="why">';
+      r.bestLog.remaining.forEach(function (pk) {
+        const owner = E.ORDER[pk];
+        const bag = owner === sc.seat ? log.own : log.opp;
+        let top = null, n = 0;
+        Object.keys(bag).forEach(function (k) { const p = k.split(':'); if (+p[0] === pk && bag[k] > n) { n = bag[k]; top = +p[1]; } });
+        if (top == null) return;
+        const pct = Math.round(100 * n / r.bestLog.sims);
+        if (owner === sc.seat) html += '<li>Pick ' + (pk + 1) + ' (you): your best follow-up was usually ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '% of simulations)</span>.</li>';
+        else html += '<li>Pick ' + (pk + 1) + ' (<span style="color:' + SEAT_COLORS[owner] + '">' + seatName(owner) + '</span>): most often took ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '% of ' + r.bestLog.sims + ' simulations)</span>.</li>';
+      });
+      html += '</ul>';
+    }
+
+    // roads (from the user's own settlements)
+    html += '<h4>Your road ' + tenetChip('expansion') + '</h4><ul class="why">';
+    const uc = r.userLog; const uci = comboIndex(uc, r.roads); const bestCi = 0;
+    r.verts.forEach(function (v, j) {
+      const bestE = uc.combos[bestCi].roads[j]; const mine = r.roads[j];
+      const tMine = topTarget(uc.log, uc.combos[uci].ci, j); const tBest = topTarget(uc.log, uc.combos[bestCi].ci, j);
+      const openMine = Math.round(100 * uc.combos[uci].open[j]); const openBest = Math.round(100 * uc.combos[bestCi].open[j]);
+      const pre = r.verts.length > 1 ? 'From settlement ' + (j + 1) + ': ' : '';
+      if (bestE === mine) {
+        html += '<li>' + pre + 'Your road matches the best direction' + (tMine != null ? ', toward ' + spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : '') + '.</li>';
+      } else {
+        html += '<li>' + pre + 'Best direction was toward ' + (tBest != null ? spotHtml(b, tBest) + ' <span class="muted">(open in ' + openBest + '% of simulations)</span>' : 'the coast') + '. ' +
+          'Yours pointed toward ' + (tMine != null ? spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : 'a spot that ends up taken or blocked') + '.</li>';
+      }
+    });
+    html += '</ul>';
+
+    // full table
+    html += '<details class="table"><summary>Full factor breakdown</summary><table><thead><tr><th>Factor</th><th>Best</th><th>' + (r.same ? 'Runner-up' : 'Yours') + '</th></tr></thead><tbody>';
+    E.PART_KEYS.forEach(function (k) {
+      html += '<tr><td>' + tenetChip(k) + ' ' + TENET_BY_KEY[k].title + '</td><td>' + bp[k].toFixed(1) + '</td><td>' + up[k].toFixed(1) + '</td></tr>';
+    });
+    const tb = E.PART_KEYS.reduce(function (a, k) { return a + bp[k]; }, 0), tu = E.PART_KEYS.reduce(function (a, k) { return a + up[k]; }, 0);
+    html += '<tr class="tot"><td>Total value</td><td>' + tb.toFixed(1) + '</td><td>' + tu.toFixed(1) + '</td></tr></tbody></table>';
+    html += '<p class="muted small">Values are averaged over ' + r.bestLog.sims + ' simulated finishes of the setup, with each choice\'s best road. ' + (lookahead ? 'For a first settlement they include the second one you would likely get later in the draft. ' : '') + 'Points: spot ' + r.user.settle + ' × 75% + road ' + r.user.road + ' × 25%.</p></details>';
+    return html;
+  }
+
+  function avgParts(an) {
+    const acc = {}; E.PART_KEYS.forEach(function (k) { acc[k] = 0; }); acc.prod = [0, 0, 0, 0, 0]; acc.distinct = 0;
+    an.cands.forEach(function (c) { const p = c.best.parts; E.PART_KEYS.forEach(function (k) { acc[k] += p[k]; }); for (let r = 0; r < 5; r++) acc.prod[r] += p.prod[r]; acc.distinct += p.distinct; });
+    const n = an.cands.length; E.PART_KEYS.forEach(function (k) { acc[k] /= n; }); acc.prod = acc.prod.map(function (x) { return x / n; }); acc.distinct /= n;
+    return acc;
+  }
+
+  function bestReasoningHtml(round) {
+    const r = round.result; const an = round.an; const sc = round.sc; const b = sc.board;
+    const best = an.best; const bp = best.best.parts; const pair = best.verts.length > 1;
+    const lookahead = sc.type === 'p1' || sc.type === 'p2';
+    let h = '<h4 class="first">The model\'s pick</h4><ul class="why plain">';
+    best.verts.forEach(function (v, i) {
+      h += '<li><span class="muted">Pick ' + (sc.userPicks[i] + 1) + ':</span> ' + spotHtml(b, v) + ' <span class="muted">(' + E.spotPips(b, v) + ' pips)</span></li>';
+    });
+    h += '</ul>';
+    const handV = lookahead ? null : best.verts[best.verts.length - 1];
+    if (handV != null && E.roundOf(sc.userPicks[sc.userPicks.length - 1]) === 2) h += '<p class="small muted">Starting hand: ' + handText(b, handV) + '.</p>';
+
+    // strengths against the average option
+    const avg = avgParts(an);
+    const ctx = { b: b, lookahead: lookahead, vsAvg: true, bestVerts: best.verts };
+    if (handV != null) ctx.handBest = handText(b, handV);
+    const diffs = E.PART_KEYS.map(function (k) { return { k: k, d: bp[k] - avg[k] }; });
+    const pos = diffs.filter(function (x) { return x.d > 0.25; }).sort(function (a, c) { return c.d - a.d; })
+      .map(function (x) { x.s = factorSentence(x.k, bp, avg, ctx); return x; }).filter(function (x) { return x.s; }).slice(0, 4);
+    const neg = diffs.filter(function (x) { return x.d < -0.4; }).sort(function (a, c) { return a.d - c.d; }).slice(0, 1);
+    h += '<h4>Why it is the top choice</h4><p class="muted small">Compared with an average ' + (pair ? 'pair the model considered' : 'legal spot on this board') + ':</p><ul class="why">';
+    if (!pos.length) h += '<li>It is solid across the board rather than outstanding on any single factor.</li>';
+    pos.forEach(function (x) { h += '<li>' + x.s + ' ' + tenetChip(x.k) + '</li>'; });
+    if (neg.length) h += '<li class="muted">Its weak point is ' + FACTOR_LABEL[neg[0].k] + ' ' + tenetChip(neg[0].k) + ', which the rest more than makes up for.</li>';
+    h += '</ul>';
+
+    // value bars
+    h += '<h4>Where its value comes from</h4><div class="bars">';
+    const mx = Math.max.apply(null, E.PART_KEYS.map(function (k) { return Math.abs(bp[k]); }));
+    E.PART_KEYS.forEach(function (k) {
+      const v = bp[k]; if (Math.abs(v) < 0.05) return;
+      h += '<div class="bar"><span class="bl">' + tenetChip(k) + ' ' + TENET_BY_KEY[k].title + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + Math.max(2, Math.round(100 * Math.abs(v) / mx)) + '%"></i></span><span class="bv">' + (v > 0 ? '+' : '') + v.toFixed(1) + '</span></div>';
+    });
+    h += '</div>';
+
+    // roads
+    const bl = r.bestLog; const c0 = bl.combos[0];
+    h += '<h4>Its road ' + tenetChip('expansion') + '</h4><ul class="why">';
+    best.verts.forEach(function (v, j) {
+      const t = topTarget(bl.log, c0.ci, j);
+      const pre = pair ? 'From pick ' + (sc.userPicks[j] + 1) + ': ' : '';
+      if (t != null) h += '<li>' + pre + 'Points toward ' + spotHtml(b, t) + ' <span class="muted">(still open and uncontested in ' + Math.round(100 * c0.open[j]) + '% of simulations)</span>.</li>';
+      else h += '<li>' + pre + 'No strong target survives the draft, so this direction mostly keeps options open.</li>';
+    });
+    h += '</ul>';
+
+    // forecast
+    if (bl.remaining.length) {
+      h += '<h4>What it expects next <a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4><ul class="why">';
+      bl.remaining.forEach(function (pk) {
+        const owner = E.ORDER[pk]; const bag = owner === sc.seat ? bl.log.own : bl.log.opp;
+        let top = null, n = 0;
+        Object.keys(bag).forEach(function (k) { const p = k.split(':'); if (+p[0] === pk && bag[k] > n) { n = bag[k]; top = +p[1]; } });
+        if (top == null) return;
+        const pct = Math.round(100 * n / bl.sims);
+        if (owner === sc.seat) h += '<li>Pick ' + (pk + 1) + ' (you): best follow-up is usually ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '%)</span>.</li>';
+        else h += '<li>Pick ' + (pk + 1) + ' (<span style="color:' + SEAT_COLORS[owner] + '">' + seatName(owner) + '</span>): ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '%)</span>.</li>';
+      });
+      h += '</ul>';
+    }
+    return h;
+  }
+
+  // ---------- Shared round view ----------
+  function mountRoundView(host, ctrl) {
+    // ctrl: { round, header(), rivalId, onDone(result), nextLabel, extraButtons(container) }
+    host.innerHTML = '';
+    const wrap = el('div', { class: 'play' });
+    const boardBox = el('div', { class: 'board-box' });
+    const side = el('div', { class: 'side' });
+    wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
+    let view = 'both';
+
+    function redraw() {
+      const round = ctrl.round; const sc = round.sc;
+      const st = roundStep(round);
+      const opts = {};
+      if (!round.locked) {
+        const ws = workingState(round);
+        if (st.kind === 'settle') { opts.selectVerts = E.legalVertices(ws); opts.onVertex = function (v) { round.picks.push({ v: v, e: null }); redraw(); }; }
+        if (st.kind === 'road') { const p = round.picks[st.idx]; opts.selectEdges = E.freeEdges(ws, p.v); opts.onEdge = function (e) { p.e = e; redraw(); }; }
+      } else if (round.result) {
+        const r = round.result; const bestTargets = [];
+        const bl = r.bestLog; bl.verts.forEach(function (v, j) { const t = topTarget(bl.log, bl.combos[0].ci, j); if (t != null) bestTargets.push(t); });
+        const bestSel = { verts: round.an.best.verts, roads: round.an.best.best.roads };
+        if (view === 'both') opts.reveal = { best: bestSel, rival: r.rival, targets: bestTargets };
+        if (view === 'best') { opts.reveal = { best: bestSel, targets: bestTargets, solid: true }; opts.hideUser = true; opts.hexGlow = bestSel.verts.map(function (v) { return { v: v, color: '#111111' }; }); }
+        if (view === 'yours') { opts.hexGlow = r.verts.map(function (v) { return { v: v, color: SEAT_COLORS[sc.seat] }; }); }
+        if (view === 'heat') { opts.heat = heatFor(round.an); opts.reveal = { best: bestSel, targets: [] }; }
+      }
+      renderBoard(boardBox, round, opts);
+      if (round.result) {
+        const vb = el('div', { class: 'viewbar' });
+        [['both', 'Compare'], ['best', 'Model\'s best'], ['yours', 'Your pick'], ['heat', 'Heatmap']].forEach(function (m) {
+          vb.appendChild(el('button', { class: 'vbtn' + (view === m[0] ? ' on' : ''), onclick: function () { view = m[0]; redraw(); } }, m[1]));
+        });
+        boardBox.insertBefore(vb, boardBox.firstChild);
+        const cap = { both: 'Black ring and dashed line: the model\'s best. Pale house: the rival.', best: 'The model\'s choice placed as your pieces, with the hexes it touches outlined in black. The dashed circle marks where its road leads.', yours: 'Your choice, with the hexes it touches outlined.', heat: 'Every legal spot colored from weak (red) to strong (green). Hover a dot for its rank and value.' }[view];
+        boardBox.appendChild(el('div', { class: 'viewcap' }, cap));
+      }
+
+      // side panel
+      side.innerHTML = '';
+      side.appendChild(el('div', { class: 'round-head' }, ctrl.header()));
+      side.appendChild(el('div', { class: 'card' }, scenarioIntro(round)));
+      if (!round.locked) {
+        const c = el('div', { class: 'card action' });
+        c.appendChild(el('p', { class: 'instr' }, instructionFor(round)));
+        round.picks.forEach(function (p, i) {
+          c.appendChild(el('div', { class: 'picked' }, '<span class="muted">Pick ' + (sc.userPicks[i] + 1) + ':</span> ' + spotHtml(sc.board, p.v)));
+        });
+        const btns = el('div', { class: 'btns' });
+        const undo = el('button', { class: 'btn ghost', onclick: function () { const last = round.picks[round.picks.length - 1]; if (!last) return; if (last.e != null) last.e = null; else round.picks.pop(); redraw(); } }, 'Undo');
+        if (!round.picks.length) undo.disabled = true;
+        btns.appendChild(undo);
+        const lock = el('button', { class: 'btn primary', onclick: function () { lockIn(); } }, round.an ? 'Lock it in' : 'Lock it in');
+        if (st.kind !== 'ready') lock.disabled = true;
+        btns.appendChild(lock);
+        if (ctrl.extraButtons) ctrl.extraButtons(btns, redraw);
+        c.appendChild(btns);
+        if (!round.an) c.appendChild(el('p', { class: 'muted small thinking' }, '<span class="spinner"></span> The model is studying this board…'));
+        side.appendChild(c);
+      } else if (!round.result) {
+        side.appendChild(el('div', { class: 'card' }, '<p><span class="spinner"></span> Scoring your choice…</p>'));
+      } else {
+        const r = round.result;
+        const sc2 = el('div', { class: 'card score' });
+        let h = '<div class="score-row"><div class="score-big" style="--c:' + SEAT_COLORS[sc.seat] + '"><div class="n">' + r.user.total + '</div><div class="l">You</div></div>';
+        if (r.rivalScore) h += '<div class="score-big rival"><div class="n">' + r.rivalScore.total + '</div><div class="l">' + E.RIVALS[ctrl.rivalId].name + '</div></div>';
+        h += '</div><div class="score-sub">Spot ' + r.user.settle + '/100 · Road ' + r.user.road + '/100 · ' + (r.user.rank === 1 ? '<b>the top choice</b>' : 'ranked #' + r.user.rank + ' of ' + (sc.userPicks.length > 1 ? 'the pairs considered' : round.an.legalCount + ' legal spots')) + '</div>';
+        h += '<div class="legend"><span><i class="ring"></i> model\'s best</span>' + (r.rival ? '<span><i class="ghosthouse"></i> rival (R)</span>' : '') + '<span><i class="tgt"></i> where its road leads</span></div>';
+        sc2.innerHTML = h;
+        const btns = el('div', { class: 'btns' });
+        btns.appendChild(el('button', { class: 'btn ghost', onclick: function () { view = view === 'best' ? 'both' : 'best'; redraw(); } }, view === 'best' ? 'Back to comparison' : 'See the model\'s best'));
+        btns.appendChild(el('button', { class: 'btn primary', onclick: function () { ctrl.onNext(); } }, ctrl.nextLabel()));
+        sc2.appendChild(btns);
+        side.appendChild(sc2);
+        side.appendChild(el('div', { class: 'card explain' }, view === 'best' ? bestReasoningHtml(round) : explanationHtml(round)));
+      }
+      wireChips(side);
+    }
+    function lockIn() {
+      const round = ctrl.round; round.locked = true; view = 'both'; redraw();
+      const finish = function () {
+        setTimeout(function () {
+          round.result = computeResult(round, ctrl.rivalId);
+          if (ctrl.onDone) ctrl.onDone(round.result);
+          redraw();
+        }, 20);
+      };
+      if (round.an) finish(); else round.onReady = finish;
+    }
+    ctrl.redraw = redraw;
+    currentCtrl = ctrl;
+    redraw();
+  }
+
+  let currentCtrl = null;
+  function ensureAnalysis(round) {
+    if (round.requested) return;
+    round.requested = true;
+    requestAnalysis(round, function () {
+      if (round.onReady) { const f = round.onReady; round.onReady = null; f(); }
+      else if (currentCtrl && currentCtrl.round === round && !round.locked) currentCtrl.redraw();
+    });
+  }
+
+  // ---------- Match tab ----------
+  const match = { cfg: load('matchCfg', { rival: 'regular', rounds: 10 }), state: null };
+  function renderMatch(host) {
+    if (!match.state) return renderMatchSetup(host);
+    const m = match.state;
+    if (m.idx >= m.rounds.length) return renderMatchSummary(host);
+    const round = m.rounds[m.idx];
+    const ctrl = {
+      round: round, rivalId: m.rival,
+      header: function () {
+        const you = m.scores.reduce(function (a, s) { return a + s.you; }, 0), them = m.scores.reduce(function (a, s) { return a + s.rival; }, 0);
+        let dots = ''; for (let i = 0; i < m.rounds.length; i++) dots += '<span class="dot' + (i < m.scores.length ? (m.scores[i].you >= m.scores[i].rival ? ' win' : ' loss') : (i === m.idx ? ' cur' : '')) + '"></span>';
+        return '<div class="rh-top"><span>Round ' + (m.idx + 1) + ' of ' + m.rounds.length + ' · Board #' + round.sc.board.seed + '</span><span class="tally">You ' + you + ' · ' + E.RIVALS[m.rival].name + ' ' + them + '</span></div><div class="dots">' + dots + '</div>';
+      },
+      onDone: function (res) { m.scores.push({ you: res.user.total, rival: res.rivalScore.total, type: round.sc.type, board: round.sc.board.seed }); if (m.rounds[m.idx + 1]) ensureAnalysis(m.rounds[m.idx + 1]); },
+      nextLabel: function () { return m.idx + 1 < m.rounds.length ? 'Next round →' : 'See final score →'; },
+      onNext: function () { m.idx++; renderMatch(host); }
+    };
+    mountRoundView(host, ctrl);
+    ensureAnalysis(round);
+  }
+  function renderMatchSetup(host) {
+    host.innerHTML = '';
+    const box = el('div', { class: 'setup' });
+    let h = '<h2>Opening match</h2><p class="lead">Each round deals a board and a seat. Place your settlement and road, then see how your choice scores against the model\'s best, and against a rival who answers the same question.</p>';
+    h += '<h3>Choose your rival</h3><div class="rivals">';
+    Object.keys(E.RIVALS).forEach(function (id) {
+      const R = E.RIVALS[id]; const best = load('best.' + id, null);
+      h += '<button class="rival-card' + (match.cfg.rival === id ? ' on' : '') + '" data-rival="' + id + '"><div class="rn">' + R.name + '</div><div class="rb">' + R.blurb + '</div>' + (best ? '<div class="rbest">Your best: ' + best.you + ' to ' + best.rival + '</div>' : '') + '</button>';
+    });
+    h += '</div><h3>Length</h3><div class="seg">' + [5, 10, 20].map(function (n) { return '<button class="segb' + (match.cfg.rounds === n ? ' on' : '') + '" data-rounds="' + n + '">' + n + ' rounds</button>'; }).join('') + '</div>';
+    h += '<p class="muted">Boards come from the library of 100. Each round is one of five seat situations, in draft order: the 1st, 2nd, 3rd and 4th (together), 5th or 6th overall pick.</p>';
+    box.innerHTML = h;
+    const start = el('button', { class: 'btn primary big', onclick: startMatch }, 'Start match');
+    box.appendChild(start);
+    host.appendChild(box);
+    box.querySelectorAll('[data-rival]').forEach(function (b) { b.addEventListener('click', function () { match.cfg.rival = b.dataset.rival; save('matchCfg', match.cfg); renderMatchSetup(host); }); });
+    box.querySelectorAll('[data-rounds]').forEach(function (b) { b.addEventListener('click', function () { match.cfg.rounds = +b.dataset.rounds; save('matchCfg', match.cfg); renderMatchSetup(host); }); });
+    function startMatch() {
+      const rng = E.mulberry32((Date.now() & 0x7fffffff) >>> 0);
+      const boards = []; const pool = []; for (let i = 1; i <= LIB_SIZE; i++) pool.push(i);
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      const types = []; while (types.length < match.cfg.rounds) { const t = E.TYPE_IDS.slice(); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; } types.push.apply(types, t); }
+      const rounds = [];
+      for (let i = 0; i < match.cfg.rounds; i++) { const seed = pool[i]; rounds.push(newRound(E.generateBoard(seed), types[i], seed)); }
+      match.state = { rival: match.cfg.rival, rounds: rounds, idx: 0, scores: [] };
+      renderMatch(host);
+    }
+  }
+  function renderMatchSummary(host) {
+    const m = match.state; host.innerHTML = '';
+    const you = m.scores.reduce(function (a, s) { return a + s.you; }, 0), them = m.scores.reduce(function (a, s) { return a + s.rival; }, 0);
+    const R = E.RIVALS[m.rival];
+    const box = el('div', { class: 'setup' });
+    const won = you > them, tie = you === them;
+    let h = '<h2>' + (won ? 'You beat ' + R.name : tie ? 'A dead heat with ' + R.name : R.name + ' takes this one') + '</h2>';
+    h += '<div class="final"><div><div class="n">' + you + '</div><div class="l">You</div></div><div class="vs">vs</div><div><div class="n">' + them + '</div><div class="l">' + R.name + '</div></div></div>';
+    h += '<p class="muted center">Average ' + Math.round(you / m.scores.length) + ' points per round (100 means the model\'s exact choice).</p>';
+    h += '<table class="sum"><thead><tr><th>#</th><th>Board</th><th>Situation</th><th>You</th><th>' + R.name + '</th></tr></thead><tbody>';
+    m.scores.forEach(function (s, i) { h += '<tr><td>' + (i + 1) + '</td><td>#' + s.board + '</td><td>' + E.SCENARIO_TYPES[s.type].title + '</td><td class="' + (s.you >= s.rival ? 'w' : '') + '">' + s.you + '</td><td>' + s.rival + '</td></tr>'; });
+    h += '</tbody></table>';
+    // per situation averages
+    const by = {}; m.scores.forEach(function (s) { (by[s.type] = by[s.type] || []).push(s.you); });
+    h += '<p class="muted">By situation: ' + Object.keys(by).map(function (t) { const a = by[t]; return E.SCENARIO_TYPES[t].short + ' ' + Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length); }).join(' · ') + '</p>';
+    box.innerHTML = h;
+    const prev = load('best.' + m.rival, null);
+    if (won && (!prev || you - them > prev.you - prev.rival)) save('best.' + m.rival, { you: you, rival: them });
+    box.appendChild(el('button', { class: 'btn primary big', onclick: function () { match.state = null; renderMatch(host); } }, 'Play again'));
+    host.appendChild(box);
+  }
+
+  // ---------- Practice tab ----------
+  const practice = { boardSeed: load('practiceBoard', 1), code: null, type: 'p1', seedBump: 0, round: null, error: null };
+  function practiceBoard() {
+    if (practice.code) return E.boardFromCode(practice.code);
+    return E.generateBoard(practice.boardSeed);
+  }
+  function renderPractice(host) {
+    host.innerHTML = '';
+    const bar = el('div', { class: 'pbar' });
+    bar.innerHTML = '<label>Board <select id="pb-sel">' + Array.from({ length: LIB_SIZE }, function (_, i) { return '<option value="' + (i + 1) + '"' + (!practice.code && practice.boardSeed === i + 1 ? ' selected' : '') + '>#' + (i + 1) + '</option>'; }).join('') + (practice.code ? '<option selected value="custom">Custom</option>' : '') + '</select></label>' +
+      '<button class="btn ghost sm" id="pb-rand">Random board</button>' +
+      '<div class="seg">' + E.TYPE_IDS.map(function (t) { return '<button class="segb sm' + (practice.type === t ? ' on' : '') + '" data-type="' + t + '">' + E.SCENARIO_TYPES[t].short + '</button>'; }).join('') + '</div>' +
+      '<button class="btn ghost sm" id="pb-new">Deal again</button>' +
+      '<button class="btn ghost sm" id="pb-code">Board code…</button>';
+    host.appendChild(bar);
+    const codeBox = el('div', { class: 'codebox hidden' });
+    codeBox.innerHTML = '<p class="small">A board code lists the 19 tiles row by row from the top (L = lumber/wood, B = brick, S = sheep, G = grain/wheat, O = ore, D = desert, each followed by its number), then the 9 ports clockwise from the top-left (? = 3:1). Paste a code to load a board, for example one Claude read from a photo of your real table.</p><textarea id="pb-text" rows="3"></textarea><div class="btns"><button class="btn ghost sm" id="pb-copy">Copy this board\'s code</button><button class="btn primary sm" id="pb-load">Load code</button></div><p class="err" id="pb-err"></p>';
+    host.appendChild(codeBox);
+    const view = el('div', {}); host.appendChild(view);
+
+    let board;
+    try { board = practiceBoard(); } catch (e) { practice.code = null; board = practiceBoard(); }
+    const seed = (practice.code ? 5000 : practice.boardSeed) + practice.seedBump * 1000;
+    if (!practice.round || practice.round.key !== [practice.code || practice.boardSeed, practice.type, practice.seedBump].join('|')) {
+      practice.round = newRound(board, practice.type, seed);
+      practice.round.key = [practice.code || practice.boardSeed, practice.type, practice.seedBump].join('|');
+    }
+    const round = practice.round;
+    codeBox.querySelector('#pb-text').value = E.boardToCode(board);
+    if (board.warnings && board.warnings.length) codeBox.querySelector('#pb-err').textContent = 'Loaded, with notes: ' + board.warnings.join('; ');
+
+    const ctrl = {
+      round: round, rivalId: null,
+      header: function () { return '<div class="rh-top"><span>Practice · ' + (board.custom ? 'Custom board' : 'Board #' + board.seed) + '</span></div>'; },
+      nextLabel: function () { return 'Deal again →'; },
+      onNext: function () { practice.seedBump++; renderPractice(host); },
+      extraButtons: function (btns) {
+        btns.appendChild(el('button', { class: 'btn ghost', onclick: function () {
+          if (!round.an) return;
+          round.picks = round.an.best.verts.map(function (v, i) { return { v: v, e: round.an.best.best.roads[i] }; });
+          ctrl.redraw();
+        } }, 'Show me the best'));
+      }
+    };
+    mountRoundView(view, ctrl);
+    ensureAnalysis(round);
+
+    bar.querySelector('#pb-sel').addEventListener('change', function (e) { if (e.target.value === 'custom') return; practice.code = null; practice.boardSeed = +e.target.value; practice.seedBump = 0; save('practiceBoard', practice.boardSeed); renderPractice(host); });
+    bar.querySelector('#pb-rand').addEventListener('click', function () { practice.code = null; practice.boardSeed = 1 + Math.floor(Math.random() * LIB_SIZE); practice.seedBump = 0; renderPractice(host); });
+    bar.querySelector('#pb-new').addEventListener('click', function () { practice.seedBump++; renderPractice(host); });
+    bar.querySelectorAll('[data-type]').forEach(function (b) { b.addEventListener('click', function () { practice.type = b.dataset.type; practice.seedBump = 0; renderPractice(host); }); });
+    bar.querySelector('#pb-code').addEventListener('click', function () { codeBox.classList.toggle('hidden'); });
+    codeBox.querySelector('#pb-copy').addEventListener('click', function () { const t = E.boardToCode(board); try { navigator.clipboard.writeText(t); } catch (e) { /* ignore */ } codeBox.querySelector('#pb-text').value = t; });
+    codeBox.querySelector('#pb-load').addEventListener('click', function () {
+      const t = codeBox.querySelector('#pb-text').value;
+      try { E.boardFromCode(t); practice.code = t; practice.seedBump = 0; practice.round = null; renderPractice(host); }
+      catch (e) { codeBox.querySelector('#pb-err').textContent = e.message; }
+    });
+  }
+
+  // ---------- How it thinks tab ----------
+  function renderHow(host) {
+    let h = '<div class="doc">';
+    h += '<h2>How the model thinks</h2><p class="lead">Every score in this app comes from the rules on this page. Each explanation you see after a round is tagged with the rule it came from (T1 to T11), so you can trace any verdict back to an assumption and decide whether you agree with it.</p>';
+    h += '<h3>Ground rules it assumes</h3><ul>' +
+      '<li>Three players, standard base-game board: 19 tiles (4 wood, 4 sheep, 4 wheat, 3 brick, 3 ore, 1 desert), the standard 18 number tokens, 9 ports (four 3:1 and one 2:1 of each resource). Boards never put two red numbers (6 and 8) next to each other.</li>' +
+      '<li>Snake draft: picks go Red, Blue, Orange, Orange, Blue, Red. Seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. The trainer covers five situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th together.</li>' +
+      '<li>Distance rule: no settlement next to another. Each settlement gets one road on one of its edges.</li>' +
+      '<li>Starting resources come from your second settlement only.</li>' +
+      '<li>The model judges the opening only: what your two settlements and two roads are worth when the dice start rolling.</li></ul>';
+    h += '<h3>The eleven tenets</h3><div class="tenets">';
+    TENETS.forEach(function (t) {
+      h += '<div class="tenet" id="tenet-' + t.id + '"><div class="tid">' + t.id + '</div><div class="tbody"><div class="tt">' + t.title + '</div><p>' + t.rule + '</p><p class="model"><b>How it is scored:</b> ' + t.model + '</p><p class="srcs">Sources: ' + t.src.map(function (k) { return '<a href="' + SOURCES[k].url + '" target="_blank" rel="noopener">' + SOURCES[k].title + '</a>'; }).join('; ') + '</p></div></div>';
+    });
+    h += '</div>';
+    h += '<h3 id="how-sim">Looking ahead: how a choice is judged</h3>' +
+      '<p>A spot is only as good as what is left for you afterwards. For every legal choice, the model plays out the rest of the setup ' + E.W.sims + ' times (' + E.W.simsPair + ' for the double pick):</p><ol>' +
+      '<li>Opponents pick using the tenets above, but with some randomness: they choose among their six best options, favouring the better ones. That stands in for real players who are good but not perfect.</li>' +
+      '<li>If you have another pick later (the 1st and 2nd overall pick situations), you take the best spot left at that point.</li>' +
+      '<li>At the end of the setup, your whole position is scored with T1 to T10, and each possible road direction is scored against the board as it ended up.</li>' +
+      '<li>T11 (denial) is added, and the choice\'s value is the average across simulations.</li></ol>' +
+      '<p>The same random draws are used for every choice on a board, so differences between spots come from the spots, not from luck in the simulation.</p>';
+    h += '<h3>How points are awarded</h3><ul>' +
+      '<li><b>Spot (75%)</b>: 100 for the model\'s best. Points fall in proportion to how far your choice is below it, measured against the spread among the top 15 choices (top 50 pairs for the double pick). Picking the 15th-best spot earns about 40.</li>' +
+      '<li><b>Road (25%)</b>: from the settlement you chose, 100 for the best direction and 0 for the worst, scaled between.</li></ul>';
+    h += '<h3>What it does not model</h3><ul>' +
+      '<li>Development cards and the knight strategy, trading behaviour, and how the robber actually gets moved during play.</li>' +
+      '<li>Longest Road races beyond the next spot, and the personalities at your table (the Rookie, the Regular and the Shark are the only personalities it knows).</li>' +
+      '<li>Four-player games. The weights would mostly carry over, but the draft and the lookahead would change.</li>' +
+      '<li>There is no single provably correct answer in Catan. "Best" here means best according to these tenets, and reasonable players will sometimes disagree. When you do, the "Make it yours" ideas on the last tab show how to change the weights.</li></ul>';
+    h += '<h3>Current weights</h3><p class="muted small">For the curious, the exact numbers in use:</p><pre class="weights">' + esc(JSON.stringify(E.W, null, 1).replace(/\n\s*/g, ' ')) + '</pre>';
+    h += '</div>';
+    host.innerHTML = h;
+  }
+
+  // ---------- About this gift tab ----------
+  const BUILD_PROMPT = [
+    'Build a Catan opening trainer for my dad, as an offline web app he can install on his PC.',
+    '',
+    'We play three-player Catan, so the setup is a snake draft: seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. Generate standard base-game boards (no adjacent 6s and 8s, randomized ports) from seeds so there is a library of 100 repeatable boards.',
+    '',
+    'Each round shows a board, any settlements and roads already placed, and the player\'s seat. Situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th picks together. The player clicks a legal spot for a settlement and an edge for the road, then locks in.',
+    '',
+    'Score the choice against the best one. Research established Catan opening strategy first and turn it into a short list of tenets (production, resource value, scarcity on this board, variety, number spread, robber exposure, ports, starting hand, road direction, denial). Use those tenets as the scoring model, and evaluate each choice by simulating the remaining picks with imperfect opponents, so road direction accounts for spots the next players are likely to take.',
+    '',
+    'After each round, show the points, the best spot and road on the board, and a plain-English explanation in which every reason is tagged with the tenet it came from. Add a page listing every tenet, its weight and its sources, plus what the model does not consider.',
+    '',
+    'Make it a game: a 5, 10 or 20 round match against a flawed AI rival with three difficulty levels. Add a practice mode with a board picker, a "show me the best" button, and a way to type in a real board. Keep the look warm and tabletop-like, readable on a laptop, and make it work offline.'
+  ].join('\n');
+  const IDEAS = [
+    { t: 'Play our actual board on game night', d: 'Take a photo of the table before anyone places, and have Claude turn it into a board code. Paste it under Practice → Board code, choose "1st overall pick" and press "Show me the best".', p: 'Here is a photo of our Catan board. Convert it to this format: 19 tiles row by row from the top (rows of 3, 4, 5, 4, 3 tiles), each written as a letter plus its number (L = lumber/wood, B = brick, S = sheep, G = grain/wheat, O = ore, D = desert with no number), then a "|" and the 9 ports clockwise starting from the top-left, using ? for a 3:1 port or the resource letter for a 2:1 port. Reply with only the code.' },
+    { t: 'Teach it your own style', d: 'If you think the model undervalues brick, or overrates ports, change the weights. The file is plain text, and Claude can edit it for you.', p: 'I have an HTML file for a Catan opening trainer. In it there is a JavaScript object called W that holds the scoring weights. I think [describe what you disagree with, for example "brick is worth more early than the model thinks"]. Please adjust the weights to reflect that, explain each change in one line, and give me the full updated file.' },
+    { t: 'Add four-player games', d: 'With four players the seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, and 4th and 5th, so there are more seat situations to practice.', p: 'Extend this Catan opening trainer to support four players (seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, 4th and 5th overall). Add the new seat situations to practice and match modes, keep the scoring model the same, and give me the full updated file.' },
+    { t: 'Set up a position from a real game', d: 'Right now the earlier picks are made by the computer. A placement editor would let you recreate a real setup and ask what you should have done.', p: 'Add a "set up position" mode to this Catan trainer: I click spots to place settlements and roads for each color in draft order, then choose whose pick it is, and the app scores every option for that pick using the existing model. Give me the full updated file.' },
+    { t: 'Ask Claude to argue with a verdict', d: 'When you disagree with an answer, copy the board code and both choices into Claude and ask for the case for each. It is a good way to test the model, and your own instincts.', p: 'In Catan (3 players, base game), on this board [paste board code], my trainer says the best first settlement is [spot] and I chose [spot]. Make the strongest case for each choice, then tell me which you would pick and why.' }
+  ];
+  function renderAbout(host) {
+    let h = '<div class="doc">';
+    h += '<div class="note"><div class="note-h">A note</div><p>' + esc(GIFT_NOTE).replace(/\n/g, '<br>') + '</p></div>';
+    h += '<h2>How this was made</h2><p>This app was written by Claude, an AI model made by Anthropic, over a conversation with Michael. Claude researched Catan opening strategy from player guides, turned it into the eleven tenets on the "How it thinks" tab, then wrote all of the code. Below is a condensed version of the request that produced it. You could paste something like it into Claude to build a tool of your own.</p>';
+    h += '<div class="prompt"><button class="btn ghost sm copy" data-copy="build">Copy</button><pre id="build-prompt">' + esc(BUILD_PROMPT) + '</pre></div>';
+    h += '<h2>How to use it</h2><ol class="steps">' +
+      '<li><b>Start a match.</b> Pick a rival on the Match tab. The Regular is a fair first opponent; the Shark is genuinely hard to beat.</li>' +
+      '<li><b>Read the situation.</b> The panel tells you your color, your seat and which pick this is. Numbers on houses show the order they were placed.</li>' +
+      '<li><b>Place, then point.</b> Click a white dot for your settlement (hover to see what it touches), then click a highlighted edge for your road. Undo is free until you lock in.</li>' +
+      '<li><b>Read the verdict.</b> The buttons above the board switch views. "Model\'s best" places the model\'s choice on the board as real pieces, outlines the hexes it touches, and explains why it won. "Compare" shows it as a black ring next to your pick and the rival\'s (the pale house marked R).</li>' +
+      '<li><b>Check the reasons.</b> Each reason has a tag such as T3. Click it to see the rule behind it. The Heatmap view colors every legal spot from red (weak) to green (strong).</li>' +
+      '<li><b>Practice the hard ones.</b> The Practice tab lets you pick any of the 100 boards and any seat situation, deal again, or load your real board from a code.</li></ol>';
+    h += '<h2>Make it yours with AI</h2><p>None of these are built in. Each one is a prompt you can paste into Claude (claude.ai), along with this app\'s file if the prompt asks for it. To get the file, open the app in Chrome or Edge and press Ctrl+S.</p><div class="ideas">';
+    IDEAS.forEach(function (x, i) {
+      h += '<div class="idea"><div class="it">' + esc(x.t) + '</div><p>' + esc(x.d) + '</p><div class="prompt small"><button class="btn ghost sm copy" data-copy="idea' + i + '">Copy prompt</button><pre id="idea' + i + '">' + esc(x.p) + '</pre></div></div>';
+    });
+    h += '</div><p class="muted small">Catan is a trademark of Catan GmbH. This is a personal training tool, not an official product.</p></div>';
+    host.innerHTML = h;
+    host.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const id = b.dataset.copy === 'build' ? 'build-prompt' : b.dataset.copy;
+        const text = document.getElementById(id).textContent;
+        const done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = b.dataset.copy === 'build' ? 'Copy' : 'Copy prompt'; }, 1500); };
+        try { navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); }); } catch (e) { fallbackCopy(text); done(); }
+      });
+    });
+  }
+  function fallbackCopy(text) { const t = el('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) { /* ignore */ } t.remove(); }
+
+  // ---------- Tabs ----------
+  let currentTab = 'match';
+  const TABS = { match: renderMatch, practice: renderPractice, how: renderHow, about: renderAbout };
+  function show(tab, anchor) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.tab === tab); });
+    const host = document.getElementById('main');
+    TABS[tab](host);
+    if (anchor) { const a = document.getElementById(anchor); if (a) { a.scrollIntoView({ behavior: 'smooth', block: 'center' }); a.classList.add('flash'); setTimeout(function () { a.classList.remove('flash'); }, 1600); } }
+    else window.scrollTo(0, 0);
+  }
+  function wireChips(scope) {
+    scope.querySelectorAll('[data-tenet]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); const id = a.dataset.tenet;
+        // keep the round intact: open the explanation in a modal instead of leaving the tab
+        openTenetModal(id);
+      });
+    });
+  }
+  function openTenetModal(id) {
+    let body;
+    if (id === 'how-sim') {
+      body = '<div class="tt">How the lookahead works</div><p>For each choice, the model plays out the remaining picks ' + E.W.sims + ' times with opponents who pick well but not perfectly (they choose among their six best options, favouring the better ones). The lines here report the most common outcome. The "How it thinks" tab has the full method.</p>';
+    } else {
+      const t = TENETS.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+      body = '<div class="tid inline">' + t.id + '</div><div class="tt">' + t.title + '</div><p>' + t.rule + '</p><p class="model"><b>How it is scored:</b> ' + t.model + '</p><p class="srcs">Sources: ' + t.src.map(function (k) { return '<a href="' + SOURCES[k].url + '" target="_blank" rel="noopener">' + SOURCES[k].title + '</a>'; }).join('; ') + '</p>';
+    }
+    const ov = el('div', { class: 'modal', onclick: function (e) { if (e.target === ov) ov.remove(); } });
+    const box = el('div', { class: 'modal-box' }, body);
+    box.appendChild(el('button', { class: 'btn ghost sm', onclick: function () { ov.remove(); } }, 'Close'));
+    ov.appendChild(box); document.body.appendChild(ov);
+  }
+
+  // Background: a random field of Christmas-themed resource hexes with number tokens
+  // wood = lit tree, brick = gingerbread house, sheep = reindeer, wheat = candy cane, ore = coal
+  const XMAS_TILE = ['#1f5a37', '#9e3b2c', '#dfe8ee', '#e2b23c', '#7a828a'];
+  const XMAS_SYMBOLS =
+    '<symbol id="x0" viewBox="-20 -20 40 40">' + // lit tree
+      '<rect x="-2.5" y="12" width="5" height="6" fill="#6b3f1f"/>' +
+      '<polygon points="0,-12 -9,0 -5,0 -12,9 -6,9 -14,15 14,15 6,9 12,9 5,0 9,0" fill="#3aa05a" stroke="#14432a" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<polygon points="0,-19 1.8,-14.5 6.5,-14.5 2.8,-11.7 4.2,-7.3 0,-10 -4.2,-7.3 -2.8,-11.7 -6.5,-14.5 -1.8,-14.5" fill="#ffd447" stroke="#b8860b" stroke-width="0.6"/>' +
+      '<circle cx="-3" cy="-3" r="1.7" fill="#ff4d4d"/><circle cx="3.5" cy="1" r="1.7" fill="#ffe066"/><circle cx="-6" cy="6" r="1.7" fill="#6ec6ff"/>' +
+      '<circle cx="2" cy="7" r="1.7" fill="#ff4d4d"/><circle cx="8" cy="12" r="1.7" fill="#ffe066"/><circle cx="-8" cy="12.5" r="1.7" fill="#fff"/><circle cx="-1" cy="12" r="1.7" fill="#6ec6ff"/>' +
+    '</symbol>' +
+    '<symbol id="x1" viewBox="-20 -20 40 40">' + // gingerbread house
+      '<rect x="-12" y="-2" width="24" height="18" rx="1.5" fill="#b8733f" stroke="#5e3418" stroke-width="1.2"/>' +
+      '<polygon points="-16,0 0,-15 16,0" fill="#8a4f2a" stroke="#5e3418" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M-15,-1 Q-12,3 -9,-1 Q-6,3 -3,-1 Q0,3 3,-1 Q6,3 9,-1 Q12,3 15,-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M-14,0 L0,-13 L14,0" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2.2"/>' +
+      '<rect x="-3.5" y="6" width="7" height="10" rx="3.5" fill="#5e3418"/>' +
+      '<rect x="-10" y="4" width="5" height="5" fill="#ffe8a3" stroke="#fff" stroke-width="1"/><rect x="5" y="4" width="5" height="5" fill="#ffe8a3" stroke="#fff" stroke-width="1"/>' +
+      '<circle cx="-6" cy="-5" r="1.8" fill="#e53935"/><circle cx="0" cy="-8" r="1.8" fill="#43a047"/><circle cx="6" cy="-5" r="1.8" fill="#e53935"/>' +
+    '</symbol>' +
+    '<symbol id="x2" viewBox="-20 -20 40 40">' + // reindeer
+      '<g stroke="#5a3a1a" stroke-width="2" stroke-linecap="round" fill="none">' +
+        '<path d="M-5,-6 L-10,-16 M-8,-12 L-14,-13 M-9,-14 L-7,-19"/><path d="M5,-6 L10,-16 M8,-12 L14,-13 M9,-14 L7,-19"/></g>' +
+      '<ellipse cx="-9" cy="-3" rx="4" ry="2.2" fill="#8b5a2b" transform="rotate(-25 -9 -3)"/><ellipse cx="9" cy="-3" rx="4" ry="2.2" fill="#8b5a2b" transform="rotate(25 9 -3)"/>' +
+      '<ellipse cx="0" cy="3" rx="8" ry="11" fill="#9a6532" stroke="#5a3a1a" stroke-width="1"/>' +
+      '<ellipse cx="0" cy="9" rx="5.5" ry="4.5" fill="#c99a6b"/>' +
+      '<circle cx="-3.2" cy="0" r="1.4" fill="#1b130c"/><circle cx="3.2" cy="0" r="1.4" fill="#1b130c"/>' +
+      '<circle cx="0" cy="9.5" r="3.2" fill="#e53935"/><circle cx="-1" cy="8.5" r="1" fill="#ff9e9e"/>' +
+    '</symbol>' +
+    '<symbol id="x3" viewBox="-20 -20 40 40">' + // candy cane
+      '<path d="M5,17 L5,-6 A7,7 0 0 0 -9,-6 L-9,-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M5,17 L5,-6 A7,7 0 0 0 -9,-6 L-9,-2" fill="none" stroke="#d62828" stroke-width="6" stroke-dasharray="3.2 3.2"/>' +
+      '<path d="M5,17 L5,-6 A7,7 0 0 0 -9,-6 L-9,-2" fill="none" stroke="#7a1010" stroke-width="7.4" stroke-linecap="round" opacity="0.25"/>' +
+      '<path d="M8,-2 L14,-6 M9,4 L15,2" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="0" r="2.2" fill="#e53935"/>' +
+    '</symbol>' +
+    '<symbol id="x4" viewBox="-20 -20 40 40">' + // coal
+      '<path d="M-14,12 L-12,2 L-6,-3 L1,-1 L4,6 L1,13 Z" fill="#26272b" stroke="#0e0f11" stroke-width="1"/>' +
+      '<path d="M-1,13 L2,3 L8,-4 L14,0 L16,10 L11,14 Z" fill="#323439" stroke="#0e0f11" stroke-width="1"/>' +
+      '<path d="M-8,-1 L-2,-12 L5,-11 L8,-4 L2,1 L-5,1 Z" fill="#2c2e33" stroke="#0e0f11" stroke-width="1"/>' +
+      '<path d="M-2,-12 L5,-11 L2,-6 Z" fill="#6c7078"/><path d="M8,-4 L14,0 L9,2 Z" fill="#5d6168"/><path d="M-12,2 L-6,-3 L-7,3 Z" fill="#5d6168"/>' +
+      '<circle cx="0" cy="8" r="1.4" fill="#ff8a3d"/><circle cx="9" cy="7" r="1" fill="#ffb347"/>' +
+    '</symbol>';
+
+  function paintBackground() {
+    const host = document.getElementById('bg'); if (!host) return;
+    const W = Math.max(window.innerWidth, screen.width || 0) + 120, H = Math.max(window.innerHeight, screen.height || 0) + 120;
+    if (host.dataset.w && +host.dataset.w >= W && +host.dataset.h >= H) return;
+    host.dataset.w = W; host.dataset.h = H;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const r = 54, w = Math.sqrt(3) * r;
+    const bag = []; [4, 3, 4, 4, 3].forEach(function (c, res) { for (let i = 0; i < c; i++) bag.push(res); });
+    const nums = [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+    const pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    const hexPts = function (cx, cy) { const pts = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i - 90); pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return pts.join(' '); };
+    // the single desert sits near the lower-left corner, where the board and panels leave the background visible
+    const target = { x: Math.max(r, vw * 0.05) + r * 0.4, y: vh - r * 1.7 };
+    const tiles = []; let desert = null, dBest = Infinity;
+    for (let row = -1; row * 1.5 * r < H + r; row++) {
+      for (let col = -1; col * w < W + w; col++) {
+        const cx = col * w + (row % 2 ? w / 2 : 0), cy = row * 1.5 * r;
+        const t = { cx: cx, cy: cy }; tiles.push(t);
+        const d = Math.hypot(cx - target.x, cy - target.y); if (d < dBest) { dBest = d; desert = t; }
+      }
+    }
+    let out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs>' + XMAS_SYMBOLS + '</defs>';
+    tiles.forEach(function (t) {
+      if (t === desert) return;
+      const res = pick(bag); const n = pick(nums); const hot = n === 6 || n === 8;
+      out += '<polygon points="' + hexPts(t.cx, t.cy) + '" fill="' + XMAS_TILE[res] + '" stroke="#163246" stroke-width="6"/>';
+      out += '<use href="#x' + res + '" x="' + (t.cx - 21).toFixed(1) + '" y="' + (t.cy - 34).toFixed(1) + '" width="42" height="42"/>';
+      out += '<circle cx="' + t.cx.toFixed(1) + '" cy="' + (t.cy + 22).toFixed(1) + '" r="13" fill="#f6edd7" stroke="#8c6a3f" stroke-width="1.5"/>';
+      out += '<text x="' + t.cx.toFixed(1) + '" y="' + (t.cy + 27).toFixed(1) + '" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="' + (hot ? '#b3261e' : '#33241a') + '">' + n + '</text>';
+    });
+    out += '</svg>';
+    // the desert is drawn above the dimming layer so it reads clearly
+    let top = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+    const dx = desert.cx, dy = desert.cy;
+    top += '<polygon points="' + hexPts(dx, dy) + '" fill="#efe0b8" stroke="#163246" stroke-width="6"/>';
+    top += '<polygon points="' + hexPts(dx, dy).split(' ').map(function (p) { const q = p.split(','); return (dx + (q[0] - dx) * 0.86).toFixed(1) + ',' + (dy + (q[1] - dy) * 0.86).toFixed(1); }).join(' ') + '" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>';
+    top += '<text x="' + dx.toFixed(1) + '" y="' + (dy - 4).toFixed(1) + '" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="#b3261e">Merry</text>';
+    top += '<text x="' + dx.toFixed(1) + '" y="' + (dy + 16).toFixed(1) + '" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="#1f5a37">Christmas</text>';
+    top += '</svg>';
+    host.innerHTML = out + '<div class="bg-dim"></div><div class="bg-top">' + top + '</div>';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    paintBackground();
+    let rz = null; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(paintBackground, 300); });
+    startWorker();
+    document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { const m = document.querySelector('.modal'); if (m) m.remove(); } });
+    show('match');
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      try { navigator.serviceWorker.register('sw.js').catch(function () { }); } catch (e) { /* ignore */ }
+    }
+  });
+})();
+</script>
 </body>
 </html>
