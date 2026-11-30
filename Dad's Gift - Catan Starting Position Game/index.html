@@ -40,8 +40,8 @@ nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 
 .play { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 470px); gap: 22px; align-items: start; }
-@media (max-width: 960px) { .play { grid-template-columns: 1fr; } .board-box { position: static; } }
 .board-box { position: sticky; top: 12px; }
+@media (max-width: 960px) { .play { grid-template-columns: 1fr; } .board-box { position: static; } }
 .board { width: 100%; height: auto; max-height: calc(100vh - 110px); display: block; }
 .side { display: flex; flex-direction: column; gap: 12px; }
 .card { background: var(--paper); border-radius: 12px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
@@ -292,7 +292,11 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     // T9: starting hand (round-two settlement only)
     handWoodBrick: 1.0, handPerType: 0.25,
     // T10: expansion
-    expansion: 0.3, contest: 0.5,
+    expansion: 0.3, room: 0.15, roomFar: 0.7,
+    // race for a spot once the game starts, by (rival roads needed - your roads needed)
+    raceAhead2: 1, raceAhead1: 0.85, raceTieFirst: 0.55, raceTieSecond: 0.35, raceBehind1: 0.12, raceBehind2: 0.03,
+    // ...adjusted for who starts the game holding a wood and a brick (a road in hand)
+    raceTieHand: 0.8, raceTieNoHand: 0.15, raceAhead1NoHand: 0.65,
     // T11: denial
     denial: 0.15,
     // Simulation
@@ -561,34 +565,94 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     if (pt === PORT_ANY) val += W.port31 * 0.5; else if (pt >= 0) val += (W.port21 + W.port21PerPip * prod[pt]) * 0.5;
     return val;
   }
-  function contestFactor(s, w, owner) {
-    const nb = GEO.vNbr[w];
-    for (let i = 0; i < s.roads.length; i++) {
-      const rd = s.roads[i]; if (rd.owner === owner) continue;
-      for (let j = 0; j < nb.length; j++) if (nb[j] === rd.to) return W.contest;
+  // ---- T10: the road race after setup ----
+  // Roads each player still needs to reach every vertex. Rival roads block an edge,
+  // and nobody can build through another player's settlement.
+  function edgeOwners(s) {
+    const eo = new Int8Array(GEO.nE).fill(-1);
+    for (let i = 0; i < s.roads.length; i++) eo[s.roads[i].e] = s.roads[i].owner;
+    return eo;
+  }
+  function networkDist(s, who, eo) {
+    const D = new Int8Array(GEO.nV).fill(9); const q = [];
+    const src = function (v) { if (D[v] !== 0) { D[v] = 0; q.push(v); } };
+    s.setl[who].forEach(function (st) { src(st.v); });
+    for (let i = 0; i < s.roads.length; i++) if (s.roads[i].owner === who) { src(s.roads[i].from); src(s.roads[i].to); }
+    for (let h = 0; h < q.length; h++) {
+      const u = q[h]; if (s.occ[u] >= 0 && s.occ[u] !== who) continue;
+      if (D[u] >= 3) continue;
+      const es = GEO.vEdges[u];
+      for (let j = 0; j < es.length; j++) {
+        if (eo[es[j]] >= 0 && eo[es[j]] !== who) continue;
+        const w = otherEnd(es[j], u);
+        if (D[w] > D[u] + 1) { D[w] = D[u] + 1; q.push(w); }
+      }
     }
-    return 1;
+    return D;
+  }
+  // Does this player's round-two settlement start them with a wood and a brick?
+  function roadInHand(b, s, who) {
+    let st = null; s.setl[who].forEach(function (x) { if (x.round === 2) st = x; });
+    if (!st) return false;
+    let w = false, br = false;
+    b.vLand[st.v].forEach(function (h) { if (b.hexRes[h] === WOOD) w = true; if (b.hexRes[h] === BRICK) br = true; });
+    return w && br;
+  }
+  function raceCtx(b, s, owner) {
+    const eo = edgeOwners(s); const own = networkDist(s, owner, eo); const opp = [];
+    for (let o = 0; o < 3; o++) if (o !== owner) opp.push({ seat: o, D: networkDist(s, o, eo), hand: roadInHand(b, s, o) });
+    return { eo: eo, own: own, opp: opp, owner: owner, hand: roadInHand(b, s, owner) };
+  }
+  // Chance the owner gets spot w first when they need dOwn more roads.
+  // The game starts with seat 0, so in a tie the earlier seat usually wins.
+  function raceFactor(rc, w, dOwn) {
+    let f = 1, by = -1;
+    for (let i = 0; i < rc.opp.length; i++) {
+      const o = rc.opp[i], diff = o.D[w] - dOwn;
+      let g;
+      if (diff >= 2) g = W.raceAhead2;
+      else if (diff === 1) g = (!rc.hand && o.hand && dOwn <= 1) ? W.raceAhead1NoHand : W.raceAhead1;
+      else if (diff === 0) {
+        if (dOwn <= 1 && rc.hand && !o.hand) g = W.raceTieHand;
+        else if (dOwn <= 1 && !rc.hand && o.hand) g = W.raceTieNoHand;
+        else g = rc.owner < o.seat ? W.raceTieFirst : W.raceTieSecond;
+      } else g = diff === -1 ? W.raceBehind1 : W.raceBehind2;
+      if (g < f) { f = g; by = o.seat; }
+    }
+    return { f: f, by: by };
   }
   // best target reachable by a road from v via edge e
-  function roadTarget(b, s, owner, v, e, prod, used) {
-    const far = otherEnd(e, v); const nb = GEO.vNbr[far];
-    let best = 0, bestW = -1, bestRaw = 0, contested = false;
+  function roadTarget(b, s, owner, v, e, prod, used, rc) {
+    if (!rc) rc = raceCtx(b, s, owner);
+    const far = otherEnd(e, v); const nb = GEO.vNbr[far]; const es = GEO.vEdges[far];
+    let best = 0, bestW = -1, bestRaw = 0, contested = false, by = -1;
     for (let i = 0; i < nb.length; i++) {
       const w = nb[i]; if (w === v || !isLegal(s, w) || (used && used[w])) continue;
-      const raw = spotValue(b, w, prod); const cf = contestFactor(s, w, owner); const val = raw * cf;
-      if (val > best) { best = val; bestW = w; bestRaw = raw; contested = cf < 1; }
+      let blocked = false;
+      for (let j = 0; j < es.length; j++) if (otherEnd(es[j], far) === w && rc.eo[es[j]] >= 0 && rc.eo[es[j]] !== owner) blocked = true;
+      if (blocked) continue;
+      const raw = spotValue(b, w, prod); const r = raceFactor(rc, w, 1); const val = raw * r.f;
+      if (val > best) { best = val; bestW = w; bestRaw = raw; contested = r.f < 0.8; by = r.f < 0.8 ? r.by : -1; }
     }
-    return { value: best, target: bestW, raw: bestRaw, contested: contested };
+    return { value: best, target: bestW, raw: bestRaw, contested: contested, by: by };
   }
   function expansionValue(b, s, owner, prod, detail) {
-    const used = {}; let total = 0;
+    const used = {}; let total = 0; const rc = raceCtx(b, s, owner);
     for (let i = 0; i < s.roads.length; i++) {
       const rd = s.roads[i]; if (rd.owner !== owner) continue;
-      const t = roadTarget(b, s, owner, rd.from, rd.e, prod, used);
-      if (t.target >= 0) used[t.target] = 1;
+      const t = roadTarget(b, s, owner, rd.from, rd.e, prod, used, rc);
+      if (t.target >= 0) { used[t.target] = 1; GEO.vNbr[t.target].forEach(function (n) { used[n] = 1; }); }
       total += W.expansion * t.value;
-      if (detail) detail.push({ e: rd.e, from: rd.from, target: t.target, value: W.expansion * t.value, contested: t.contested });
+      if (detail) detail.push({ e: rd.e, from: rd.from, target: t.target, value: W.expansion * t.value, contested: t.contested, by: t.by, byHand: t.by >= 0 && rc.opp.some(function (o) { return o.seat === t.by && o.hand; }) });
     }
+    // room to grow: the best other spot within two roads that you would win the race to
+    let room = 0;
+    for (let w = 0; w < GEO.nV; w++) {
+      const d = rc.own[w]; if (d < 1 || d > 2 || used[w] || !isLegal(s, w)) continue;
+      const v = spotValue(b, w, prod) * raceFactor(rc, w, d).f * (d === 1 ? 1 : W.roomFar);
+      if (v > room) room = v;
+    }
+    total += W.room * room;
     return total;
   }
   function positionValue(b, s, owner, parts) {
@@ -603,9 +667,9 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
 
   // ---------- Bots ----------
   // One-step value of settling at w (no lookahead), used by simulated opponents
-  function bestReach(b, s, owner, w, prod) {
+  function bestReach(b, s, owner, w, prod, rc) {
     let best = 0; const es = GEO.vEdges[w];
-    for (let i = 0; i < es.length; i++) { const t = roadTarget(b, s, owner, w, es[i], prod, null); if (t.value > best) best = t.value; }
+    for (let i = 0; i < es.length; i++) { const t = roadTarget(b, s, owner, w, es[i], prod, null, rc); if (t.value > best) best = t.value; }
     return best;
   }
   function botOptions(b, s, owner, round, mode) {
@@ -613,6 +677,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     const base = mode === 'full' ? coreValue(b, list) : 0;
     const prod = prodOf(b, list);
     const out = [];
+    const rc = mode === 'full' ? raceCtx(b, s, owner) : null;
     for (let w = 0; w < GEO.nV; w++) {
       if (!isLegal(s, w)) continue;
       let val;
@@ -625,7 +690,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
         list.push({ v: w, round: round });
         val = coreValue(b, list) - base;
         list.pop();
-        val += W.expansion * bestReach(b, s, owner, w, prod);
+        val += W.expansion * bestReach(b, s, owner, w, prod, rc);
       }
       out.push({ v: w, val: val });
     }
@@ -643,7 +708,8 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
   function bestRoadFor(b, s, owner, v) {
     const prod = prodOf(b, s.setl[owner]);
     let best = -1, bestE = freeEdges(s, v)[0];
-    freeEdges(s, v).forEach(function (e) { const t = roadTarget(b, s, owner, v, e, prod, null); if (t.value > best) { best = t.value; bestE = e; } });
+    const rc = raceCtx(b, s, owner);
+    freeEdges(s, v).forEach(function (e) { const t = roadTarget(b, s, owner, v, e, prod, null, rc); if (t.value > best) { best = t.value; bestE = e; } });
     return bestE;
   }
   function botPlace(b, s, owner, round, rng, temp) {
@@ -765,6 +831,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     const comboVal = combos.map(function () { return 0; });
     const comboParts = combos.map(function () { return zeroParts(); });
     const comboOpen = combos.map(function () { return verts.map(function () { return 0; }); });
+    const comboLost = combos.map(function () { return verts.map(function () { return {}; }); });
     const comboProd = combos.map(function () { return [0, 0, 0, 0, 0]; });
     const comboDistinct = combos.map(function () { return 0; });
     for (let k = 0; k < nSims; k++) {
@@ -793,7 +860,11 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
         addParts(comboParts[ci], p, 1);
         for (let r = 0; r < 5; r++) comboProd[ci][r] += p.prod[r];
         comboDistinct[ci] += p.distinct;
-        p.roads.forEach(function (rd) { const j = verts.indexOf(rd.from); if (j >= 0 && rd.target >= 0 && !rd.contested) comboOpen[ci][j] += 1; });
+        p.roads.forEach(function (rd) {
+          const j = verts.indexOf(rd.from); if (j < 0 || rd.target < 0) return;
+          if (!rd.contested) comboOpen[ci][j] += 1;
+          else if (rd.by >= 0) { const k = rd.by + (rd.byHand ? 'h' : ''); comboLost[ci][j][k] = (comboLost[ci][j][k] || 0) + 1; }
+        });
         if (log) {
           p.roads.forEach(function (rd) {
             const j = verts.indexOf(rd.from); if (j < 0 || rd.target < 0) return;
@@ -807,7 +878,8 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
       parts.denial = denial;
       parts.prod = comboProd[ci].map(function (x) { return x / nSims; });
       parts.distinct = comboDistinct[ci] / nSims;
-      return { ci: ci, roads: cmb, value: comboVal[ci] / nSims + denial, parts: parts, open: comboOpen[ci].map(function (x) { return x / nSims; }) };
+      return { ci: ci, roads: cmb, value: comboVal[ci] / nSims + denial, parts: parts, open: comboOpen[ci].map(function (x) { return x / nSims; }),
+        lost: comboLost[ci].map(function (m) { let top = null, n = 0; Object.keys(m).forEach(function (k) { if (m[k] > n) { n = m[k]; top = k; } }); return top ? { seat: parseInt(top, 10), hand: top.indexOf('h') > 0, share: n / nSims } : null; }) };
     });
     res.sort(function (x, y) { return y.value - x.value; });
     return { verts: verts.slice(), combos: res, value: res[0].value, best: res[0], sims: nSims, log: log, remaining: remaining };
@@ -980,7 +1052,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     { id: 'T7', key: 'robber', title: 'Robber exposure', rule: 'A spot with one good number and two weak ones is nearly useless once the robber lands on the good number.', model: 'If one hex supplies 60% or more of a settlement\'s pips, a penalty of up to 1.0 applies (full penalty for single-hex coastal spots).', src: ['macpherson', 'miller'] },
     { id: 'T8', key: 'ports', title: 'Ports', rule: 'A port is worth what you can feed into it. A 2:1 port is strong when you produce that resource; a 3:1 port is a modest general benefit.', model: '2:1 port: 0.4 + 0.22 per pip you produce of that resource. 3:1 port: 0.8 + 0.03 per pip of total production.', src: ['bgatips', 'miller', 'colonist'] },
     { id: 'T9', key: 'hand', title: 'Starting hand', rule: 'Only the second settlement pays out a starting hand. Wood and brick in that hand let you build a road on turn one and win early races.', model: '+1.0 if the second settlement touches both wood and brick, plus 0.25 per distinct card type.', src: ['rules', 'miller'] },
-    { id: 'T10', key: 'expansion', title: 'Expansion (road direction)', rule: 'Choose the road as part of the settlement decision. Point it at a spot that will still be open when you can build there, and point your two roads at two different spots.', model: 'Each road is worth 0.3 × the value of the best legal spot two edges away (production with resource weights, a variety bonus for new resources, half credit for ports). If an opponent\'s road is equally close to that spot, it counts half. Your two roads are not allowed to count the same target.', src: ['miller', 'macpherson', 'instructables', 'colonist'] },
+    { id: 'T10', key: 'expansion', title: 'Expansion (road direction)', rule: 'Choose the road as part of the settlement decision. Point it at a spot that will still be open when you can build there, and point your two roads at two different spots.', model: 'Each road is worth 0.3 × the value of the best legal spot two edges away (production with resource weights, a variety bonus for new resources, half credit for ports), scaled by your chance of winning the race to it once the game starts. The race counts the roads you and each rival still need (rival roads and settlements block the way), who moves first, and who starts with a wood and a brick in hand: a rival who is as close and already holds a road takes it about 85% of the time. Each settlement also gets 0.15 × its best other spot within two roads that you would win, so a spot boxed in on the coast is worth less. Your two roads are not allowed to count the same target.', src: ['miller', 'macpherson', 'instructables', 'colonist'] },
     { id: 'T11', key: 'denial', title: 'Denial', rule: 'When two options are close, prefer the one that hurts the next player more. Do not place mainly to hurt others, though; your own production comes first.', model: '+0.15 × how much your placement lowers the next opponent\'s best available option. Kept small on purpose.', src: ['miller', 'macpherson'] }
   ];
   const TENET_BY_KEY = {}; TENETS.forEach(function (t) { TENET_BY_KEY[t.key] = t; });
@@ -1053,6 +1125,12 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
   function vx(v) { return GEO.verts[v].x * S; }
   function vy(v) { return GEO.verts[v].y * S; }
   function seatName(seat) { return E.SEAT_NAMES[seat]; }
+  // "Orange gets there first in 70% of simulations (starts with a road in hand)"
+  function raceNote(combo, j) {
+    const l = combo && combo.lost && combo.lost[j];
+    if (!l || l.share < 0.3) return '';
+    return ' ' + seatName(l.seat) + ' usually gets there first <span class="muted">(' + Math.round(100 * l.share) + '% of simulations' + (l.hand ? ': they start with a wood and a brick, a road in hand' : '') + ')</span>.';
+  }
   function tenetChip(key) { const t = TENET_BY_KEY[key]; return t ? '<a class="chip" href="#tenet-' + t.id + '" data-tenet="' + t.id + '" title="' + esc(t.title) + '">' + t.id + '</a>' : ''; }
   function spotHtml(b, v) {
     const hs = b.vLand[v].slice().sort(function (x, y) { return b.hexPips[y] - b.hexPips[x]; });
@@ -1346,7 +1424,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
       case 'robber': return ctx.vsAvg ? 'Its production is spread across several hexes, so one robber move cannot shut it down.' : 'Your choice leans on a single hex, so one robber move would shut most of it down.';
       case 'ports': return 'It makes use of a port that fits its production.';
       case 'hand': return 'A better starting hand' + (ctx.handBest ? ' (' + ctx.handBest + ')' : '') + ', which gets your first road or settlement out sooner.';
-      case 'expansion': return 'Its roads lead to better open spots that are less likely to be taken.';
+      case 'expansion': return 'More room to grow: its roads lead to better open spots that rivals are less likely to reach first.';
       case 'denial': return 'It also takes something the next player wanted.';
     }
     return '';
@@ -1431,10 +1509,10 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
       const openMine = Math.round(100 * uc.combos[uci].open[j]); const openBest = Math.round(100 * uc.combos[bestCi].open[j]);
       const pre = r.verts.length > 1 ? 'From settlement ' + (j + 1) + ': ' : '';
       if (bestE === mine) {
-        html += '<li>' + pre + 'Your road matches the best direction' + (tMine != null ? ', toward ' + spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : '') + '.</li>';
+        html += '<li>' + pre + 'Your road matches the best direction' + (tMine != null ? ', toward ' + spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : '') + '.' + raceNote(uc.combos[uci], j) + '</li>';
       } else {
         html += '<li>' + pre + 'Best direction was toward ' + (tBest != null ? spotHtml(b, tBest) + ' <span class="muted">(open in ' + openBest + '% of simulations)</span>' : 'the coast') + '. ' +
-          'Yours pointed toward ' + (tMine != null ? spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : 'a spot that ends up taken or blocked') + '.</li>';
+          'Yours pointed toward ' + (tMine != null ? spotHtml(b, tMine) + ' <span class="muted">(open and uncontested in ' + openMine + '% of simulations)</span>' : 'a spot that ends up taken or blocked') + '.' + raceNote(uc.combos[uci], j) + '</li>';
       }
     });
     html += '</ul>';
@@ -1498,7 +1576,7 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     best.verts.forEach(function (v, j) {
       const t = topTarget(bl.log, c0.ci, j);
       const pre = pair ? 'From pick ' + (sc.userPicks[j] + 1) + ': ' : '';
-      if (t != null) h += '<li>' + pre + 'Points toward ' + spotHtml(b, t) + ' <span class="muted">(still open and uncontested in ' + Math.round(100 * c0.open[j]) + '% of simulations)</span>.</li>';
+      if (t != null) h += '<li>' + pre + 'Points toward ' + spotHtml(b, t) + ' <span class="muted">(still open and uncontested in ' + Math.round(100 * c0.open[j]) + '% of simulations)</span>.' + raceNote(c0, j) + '</li>';
       else h += '<li>' + pre + 'No strong target survives the draft, so this direction mostly keeps options open.</li>';
     });
     h += '</ul>';
