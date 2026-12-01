@@ -66,7 +66,7 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.sm { padding: 6px 10px; font-size: 13px; }
 .btn.big { padding: 12px 22px; font-size: 16px; }
-.muted { color: var(--muted); } .small { font-size: 12.5px; } .center { text-align: center; }
+.muted { color: var(--muted); } .small { font-size: 14px; } .center { text-align: center; }
 .thinking { margin: 10px 0 0; }
 .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 4px; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -94,9 +94,9 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .vbtn { border: 0; background: transparent; color: var(--paper); font: 600 14px var(--sans); padding: 8px 14px; border-radius: 9px; cursor: pointer; }
 .vbtn:hover { background: rgba(255,255,255,0.08); }
 .vbtn.on { background: var(--gold2); color: #2a1c12; }
-.viewcap { text-align: center; color: var(--paper); font-size: 13px; margin-top: 6px; background: rgba(8,20,31,0.7); border-radius: 8px; padding: 6px 10px; }
-.bars { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
-.bar { display: grid; grid-template-columns: 190px 1fr 44px; gap: 8px; align-items: center; }
+.viewcap { text-align: center; color: var(--paper); font-size: 14.5px; margin-top: 6px; background: rgba(8,20,31,0.7); border-radius: 8px; padding: 6px 10px; }
+.bars { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.bar { display: grid; grid-template-columns: 215px 1fr 50px; gap: 8px; align-items: center; }
 .bt { background: var(--paper2); border-radius: 4px; height: 10px; overflow: hidden; }
 .bt i { display: block; height: 100%; background: var(--pine); border-radius: 4px; }
 .bt i.neg { background: #c0574b; }
@@ -109,26 +109,27 @@ ul.why.plain { list-style: none; padding-left: 0; }
 .score-big { flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: var(--paper2); border-top: 4px solid var(--c, var(--gold)); }
 .score-big.rival { --c: #8fa39a; }
 .score-big .n { font: 700 38px var(--serif); line-height: 1.05; color: var(--ink); }
-.score-big .l { font-size: 12.5px; color: var(--muted); }
-.score-sub { text-align: center; margin-top: 8px; font-size: 13.5px; }
-.legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.score-big .l { font-size: 14px; color: var(--muted); }
+.score-sub { text-align: center; margin-top: 8px; font-size: 15px; }
+.legend { display: flex; gap: 14px; justify-content: center; font-size: 13.5px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
 .legend i { display: inline-block; vertical-align: -2px; margin-right: 4px; }
 .legend .ring { width: 13px; height: 13px; border-radius: 50%; border: 3px solid #111; box-shadow: 0 0 0 2px #fff; }
 .legend .ghosthouse { width: 12px; height: 12px; border: 2px dashed #8b7d6b; }
+.legend .rivhouse { width: 13px; height: 13px; background: #7B4FA6; border: 2px solid #1b130c; border-radius: 2px; }
 .legend .tgt { width: 11px; height: 11px; border-radius: 50%; border: 2px dashed #111; background: rgba(255,255,255,0.6); }
-.explain h4 { font-family: var(--serif); font-size: 16px; margin: 16px 0 6px; color: var(--pine); }
+.explain h4 { font-family: var(--serif); font-size: 18.5px; margin: 16px 0 6px; color: var(--pine); }
 .explain h4:first-of-type { margin-top: 12px; }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; line-height: 1.6; }
-.compare .lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 2px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15.5px; line-height: 1.6; }
+.compare .lbl { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 2px; }
 .lbl.gold { color: #111111; }
 .tok { display: inline-block; min-width: 20px; text-align: center; font-weight: 700; background: #f6edd7; color: #33241a; border-radius: 10px; padding: 0 4px; border: 1px solid var(--line); font-size: 12.5px; }
 .tok.hot { color: #b3261e; }
-.port-tag { font-size: 11.5px; background: #e3eef5; color: #24506b; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
-ul.why { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
-ul.why li { margin: 4px 0; }
-.chip { display: inline-block; font: 700 10.5px var(--sans); color: var(--berry); background: #fbe3e1; border-radius: 5px; padding: 1px 5px; text-decoration: none; vertical-align: 1px; }
+.port-tag { font-size: 12.5px; background: #e3eef5; color: #24506b; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+ul.why { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+ul.why li { margin: 6px 0; }
+.chip { display: inline-block; font: 700 11.5px var(--sans); color: var(--berry); background: #fbe3e1; border-radius: 5px; padding: 1px 5px; text-decoration: none; vertical-align: 1px; }
 .chip:hover { background: #f6c9c5; }
-details.table { margin-top: 14px; font-size: 13.5px; }
+details.table { margin-top: 14px; font-size: 15px; }
 details.table summary { cursor: pointer; font-weight: 600; }
 table { border-collapse: collapse; width: 100%; margin-top: 8px; }
 th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
@@ -139,15 +140,15 @@ tr.tot td { font-weight: 700; border-bottom: 0; }
 .setup { max-width: 860px; margin: 10px auto; background: var(--paper); border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); position: relative; overflow: hidden; }
 .setup h2, .doc h2 { font-family: var(--serif); margin: 0 0 6px; font-size: 28px; color: var(--berry); }
 .setup::before, .doc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: repeating-linear-gradient(-45deg, #b3261e 0 10px, #fbfcfa 10px 20px, #1f5a37 20px 30px, #fbfcfa 30px 40px); }
-.setup h3, .doc h3 { font-family: var(--serif); margin: 22px 0 8px; font-size: 18px; color: var(--pine); }
-.lead { font-size: 15.5px; line-height: 1.5; color: #2f4a3e; }
+.setup h3, .doc h3 { font-family: var(--serif); margin: 22px 0 8px; font-size: 20.5px; color: var(--pine); }
+.lead { font-size: 17.5px; line-height: 1.5; color: #2f4a3e; }
 .rivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 700px) { .rivals { grid-template-columns: 1fr; } }
 .rival-card { text-align: left; background: var(--paper2); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; font: inherit; color: inherit; }
 .rival-card.on { border-color: var(--berry); background: #fff; box-shadow: 0 2px 10px rgba(155,34,38,0.15); }
 .rn { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
-.rb { font-size: 13px; line-height: 1.4; margin-top: 4px; color: #3d5449; }
-.rbest { font-size: 12px; margin-top: 8px; color: var(--green); font-weight: 600; }
+.rb { font-size: 14.5px; line-height: 1.4; margin-top: 4px; color: #3d5449; }
+.rbest { font-size: 13.5px; margin-top: 8px; color: var(--green); font-weight: 600; }
 .seg { display: inline-flex; gap: 4px; background: var(--paper2); border-radius: 10px; padding: 3px; flex-wrap: wrap; }
 .segb { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font: 600 14px var(--sans); cursor: pointer; color: var(--ink); }
 .segb.sm { padding: 6px 10px; font-size: 13px; }
@@ -175,31 +176,31 @@ table.sum td.w { color: var(--green); font-weight: 700; }
 .err { color: var(--red); font-size: 13px; margin: 6px 0 0; }
 
 /* docs */
-.doc { max-width: 880px; margin: 0 auto; background: var(--paper); border-radius: 16px; padding: 30px 34px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); line-height: 1.55; font-size: 15px; position: relative; overflow: hidden; }
+.doc { max-width: 880px; margin: 0 auto; background: var(--paper); border-radius: 16px; padding: 30px 34px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); line-height: 1.6; font-size: 17px; position: relative; overflow: hidden; }
 .doc h2 { margin-top: 26px; } .doc h2:first-child { margin-top: 0; }
 .doc ul, .doc ol { padding-left: 22px; } .doc li { margin: 5px 0; }
 .tenets { display: flex; flex-direction: column; gap: 10px; }
 .tenet { display: flex; gap: 14px; background: var(--paper2); border-radius: 12px; padding: 12px 14px; transition: box-shadow 0.3s; }
 .tenet.flash { box-shadow: 0 0 0 3px var(--gold2); }
-.tid { font: 700 15px var(--serif); background: var(--pine); color: var(--gold2); border-radius: 8px; padding: 6px 8px; height: fit-content; min-width: 42px; text-align: center; }
+.tid { font: 700 16.5px var(--serif); background: var(--pine); color: var(--gold2); border-radius: 8px; padding: 6px 8px; height: fit-content; min-width: 42px; text-align: center; }
 .tid.inline { display: inline-block; margin-bottom: 6px; }
-.tt { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
+.tt { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--berry); }
 .tenet p, .modal-box p { margin: 5px 0; }
-.model { font-size: 14px; }
-.srcs { font-size: 12.5px; color: var(--muted); }
+.model { font-size: 16px; }
+.srcs { font-size: 14px; color: var(--muted); }
 .srcs a, .doc a { color: var(--pine); }
-pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2); padding: 10px; border-radius: 8px; color: var(--ink); }
+pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2); padding: 10px; border-radius: 8px; color: var(--ink); }
 .note { background: #fdf1f0; border-left: 4px solid var(--berry); padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; }
 .note-h { font-family: var(--serif); font-weight: 700; margin-bottom: 4px; color: var(--berry); }
 .note p { margin: 0; font-style: italic; }
 .prompt { position: relative; background: #143326; color: #eef6f0; border-radius: 10px; padding: 42px 16px 14px; margin: 10px 0; }
-.prompt pre { margin: 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; }
-.prompt.small pre { font-size: 12.5px; }
+.prompt pre { margin: 0; white-space: pre-wrap; font: 14.5px/1.55 ui-monospace, Consolas, monospace; }
+.prompt.small pre { font-size: 14px; }
 .prompt .copy { position: absolute; top: 8px; right: 8px; color: #eef6f0; border-color: rgba(255,255,255,0.3); background: #143326; }
 .steps li { margin: 8px 0; }
 .ideas { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .idea { background: var(--paper2); border-radius: 12px; padding: 14px 16px; }
-.it { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--berry); }
+.it { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--berry); }
 .idea p { margin: 4px 0 6px; }
 
 .modal { position: fixed; inset: 0; background: rgba(6,18,14,0.6); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
@@ -1132,6 +1133,24 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
     return ' ' + seatName(l.seat) + ' usually gets there first <span class="muted">(' + Math.round(100 * l.share) + '% of simulations' + (l.hand ? ': they start with a wood and a brick, a road in hand' : '') + ')</span>.';
   }
   function tenetChip(key) { const t = TENET_BY_KEY[key]; return t ? '<a class="chip" href="#tenet-' + t.id + '" data-tenet="' + t.id + '" title="' + esc(t.title) + '">' + t.id + '</a>' : ''; }
+  const RIVAL_COLOR = '#7B4FA6';
+  // Why the opponent scored what it did
+  function rivalHtml(round, rivalId) {
+    const r = round.result, sc = round.sc, b = sc.board, R = E.RIVALS[rivalId], rs = r.rivalScore, you = r.user;
+    let h = '<h4 style="margin-top:4px">' + R.name + '\'s pick</h4>';
+    r.rival.verts.forEach(function (v, i) { h += '<div>Pick ' + (sc.userPicks[i] + 1) + ': ' + spotHtml(b, v) + '</div>'; });
+    h += '<p class="muted" style="margin:8px 0 0">' + R.blurb + '</p>';
+    h += '<h4>How it scored</h4><ul class="why">';
+    h += '<li><b>' + rs.total + '</b> overall: spot ' + rs.settle + '/100 and road ' + rs.road + '/100' + (rs.rank ? ', ranked #' + rs.rank : '') + '.</li>';
+    const d = you.total - rs.total;
+    h += '<li>' + (d > 0 ? 'You beat it by <b>' + d + '</b> this round.' : d < 0 ? 'It beat you by <b>' + (-d) + '</b> this round.' : 'You tied this round.') + '</li>';
+    const same = r.rival.verts.filter(function (v) { return r.verts.indexOf(v) >= 0; }).length;
+    if (same) h += '<li>It chose ' + (same === r.verts.length && same > 1 ? 'the same settlements as you' : 'the same settlement as you' + (r.verts.length > 1 ? ' for one pick' : '')) + (r.rival.verts.some(function (v, i) { const j = r.verts.indexOf(v); return j >= 0 && r.rival.roads[i] !== r.roads[j]; }) ? ', but pointed its road a different way.' : ', with the same road.') + '</li>';
+    const bestV = round.an.best.verts; const hitBest = r.rival.verts.filter(function (v) { return bestV.indexOf(v) >= 0; }).length;
+    h += '<li>' + (hitBest === bestV.length ? 'It found the model\'s top spot' + (bestV.length > 1 ? 's' : '') + '.' : hitBest ? 'It found one of the model\'s top spots.' : 'It missed the model\'s top spot' + (bestV.length > 1 ? 's' : '') + '.') + '</li>';
+    h += '</ul>';
+    return h;
+  }
   function spotHtml(b, v) {
     const hs = b.vLand[v].slice().sort(function (x, y) { return b.hexPips[y] - b.hexPips[x]; });
     let h = hs.map(function (x) { const n = b.hexNum[x]; return '<span class="tok' + (n === 6 || n === 8 ? ' hot' : '') + '">' + n + '</span> ' + E.RES_LABEL[b.hexRes[x]]; }).join(' · ');
@@ -1240,6 +1259,11 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
           layer.appendChild(svgEl('polygon', { points: pts, fill: 'none', stroke: g.color, 'stroke-width': 5, 'stroke-linejoin': 'round', opacity: 0.95 }));
         });
       });
+    }
+
+    if (opts.rivalSolid) {
+      opts.rivalSolid.roads.forEach(function (e) { drawRoad(e, RIVAL_COLOR); });
+      opts.rivalSolid.verts.forEach(function (v, i) { drawHouse(v, RIVAL_COLOR, String(sc.userPicks[i] + 1)); });
     }
 
     // reveal overlays
@@ -1620,7 +1644,8 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
         const r = round.result; const bestTargets = [];
         const bl = r.bestLog; bl.verts.forEach(function (v, j) { const t = topTarget(bl.log, bl.combos[0].ci, j); if (t != null) bestTargets.push(t); });
         const bestSel = { verts: round.an.best.verts, roads: round.an.best.best.roads };
-        if (view === 'both') opts.reveal = { best: bestSel, rival: r.rival, targets: bestTargets };
+        if (view === 'both') opts.reveal = { best: bestSel, targets: bestTargets };
+        if (view === 'rival' && r.rival) { opts.hideUser = true; opts.rivalSolid = r.rival; opts.hexGlow = r.rival.verts.map(function (v) { return { v: v, color: RIVAL_COLOR }; }); }
         if (view === 'best') { opts.reveal = { best: bestSel, targets: bestTargets, solid: true }; opts.hideUser = true; opts.hexGlow = bestSel.verts.map(function (v) { return { v: v, color: '#111111' }; }); }
         if (view === 'yours') { opts.hexGlow = r.verts.map(function (v) { return { v: v, color: SEAT_COLORS[sc.seat] }; }); }
         if (view === 'heat') { opts.heat = heatFor(round.an); opts.reveal = { best: bestSel, targets: [] }; }
@@ -1628,11 +1653,16 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
       renderBoard(boardBox, round, opts);
       if (round.result) {
         const vb = el('div', { class: 'viewbar' });
-        [['both', 'Compare'], ['best', 'Model\'s best'], ['yours', 'Your pick'], ['heat', 'Heatmap']].forEach(function (m) {
+        const views = [['both', 'Compare'], ['best', 'Model\'s best'], ['yours', 'Your pick']];
+        if (round.result.rival) views.push(['rival', 'Opponent']);
+        views.push(['heat', 'Heatmap']);
+        if (view === 'rival' && !round.result.rival) view = 'both';
+        views.forEach(function (m) {
           vb.appendChild(el('button', { class: 'vbtn' + (view === m[0] ? ' on' : ''), onclick: function () { view = m[0]; redraw(); } }, m[1]));
         });
         boardBox.insertBefore(vb, boardBox.firstChild);
-        const cap = { both: 'Black ring and dashed line: the model\'s best. Pale house: the rival.', best: 'The model\'s choice placed as your pieces, with the hexes it touches outlined in black. The dashed circle marks where its road leads.', yours: 'Your choice, with the hexes it touches outlined.', heat: 'Every legal spot colored from weak (red) to strong (green). Hover a dot for its rank and value.' }[view];
+        const rivalName = round.result.rival ? E.RIVALS[ctrl.rivalId].name : 'The opponent';
+        const cap = { rival: rivalName + '\'s choice for the same picks, placed in purple with the hexes it touches outlined. Your pieces are hidden in this view.', both: 'Your pieces against the model\'s best (black ring and dashed line).', best: 'The model\'s choice placed as your pieces, with the hexes it touches outlined in black. The dashed circle marks where its road leads.', yours: 'Your choice, with the hexes it touches outlined.', heat: 'Every legal spot colored from weak (red) to strong (green). Hover a dot for its rank and value.' }[view];
         boardBox.appendChild(el('div', { class: 'viewcap' }, cap));
       }
 
@@ -1665,14 +1695,14 @@ pre.weights { white-space: pre-wrap; font-size: 11.5px; background: var(--paper2
         let h = '<div class="score-row"><div class="score-big" style="--c:' + SEAT_COLORS[sc.seat] + '"><div class="n">' + r.user.total + '</div><div class="l">You</div></div>';
         if (r.rivalScore) h += '<div class="score-big rival"><div class="n">' + r.rivalScore.total + '</div><div class="l">' + E.RIVALS[ctrl.rivalId].name + '</div></div>';
         h += '</div><div class="score-sub">Spot ' + r.user.settle + '/100 · Road ' + r.user.road + '/100 · ' + (r.user.rank === 1 ? '<b>the top choice</b>' : 'ranked #' + r.user.rank + ' of ' + (sc.userPicks.length > 1 ? 'the pairs considered' : round.an.legalCount + ' legal spots')) + '</div>';
-        h += '<div class="legend"><span><i class="ring"></i> model\'s best</span>' + (r.rival ? '<span><i class="ghosthouse"></i> rival (R)</span>' : '') + '<span><i class="tgt"></i> where its road leads</span></div>';
+        h += view === 'rival' ? '<div class="legend"><span><i class="rivhouse"></i> ' + E.RIVALS[ctrl.rivalId].name + '\'s pick</span></div>' : '<div class="legend"><span><i class="ring"></i> model\'s best</span><span><i class="tgt"></i> where its road leads</span></div>';
         sc2.innerHTML = h;
         const btns = el('div', { class: 'btns' });
-        btns.appendChild(el('button', { class: 'btn ghost', onclick: function () { view = view === 'best' ? 'both' : 'best'; redraw(); } }, view === 'best' ? 'Back to comparison' : 'See the model\'s best'));
+        btns.appendChild(el('button', { class: 'btn ghost', onclick: function () { view = (view === 'best' || view === 'rival') ? 'both' : 'best'; redraw(); } }, (view === 'best' || view === 'rival') ? 'Back to comparison' : 'See the model\'s best'));
         btns.appendChild(el('button', { class: 'btn primary', onclick: function () { ctrl.onNext(); } }, ctrl.nextLabel()));
         sc2.appendChild(btns);
         side.appendChild(sc2);
-        side.appendChild(el('div', { class: 'card explain' }, view === 'best' ? bestReasoningHtml(round) : explanationHtml(round)));
+        side.appendChild(el('div', { class: 'card explain' }, view === 'best' ? bestReasoningHtml(round) : view === 'rival' ? rivalHtml(round, ctrl.rivalId) : explanationHtml(round)));
       }
       wireChips(side);
     }
