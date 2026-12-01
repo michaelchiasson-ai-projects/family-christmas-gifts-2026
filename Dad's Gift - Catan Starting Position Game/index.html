@@ -2075,7 +2075,12 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { const m = document.querySelector('.modal'); if (m) m.remove(); } });
     show('match');
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      try { navigator.serviceWorker.register('sw.js').catch(function () { }); } catch (e) { /* ignore */ }
+      try {
+        // When a new version takes over, reload once so it shows without a hard refresh.
+        const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () { });
+      } catch (e) { /* ignore */ }
     }
   });
 })();
