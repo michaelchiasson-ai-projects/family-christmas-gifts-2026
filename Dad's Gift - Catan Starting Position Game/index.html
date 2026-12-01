@@ -49,6 +49,12 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .rh-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; opacity: 0.9; flex-wrap: wrap; }
 .tally { color: var(--gold2); font-weight: 600; }
 .dots { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+.rh-bot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rh-bot .dots { margin-top: 0; }
+.round-head .rh-bot { margin-top: 7px; }
+.quit { flex: none; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: var(--paper); font: 600 13px inherit; font-family: inherit; padding: 5px 12px; min-height: 32px; border-radius: 8px; cursor: pointer; }
+.quit:hover { background: rgba(255,255,255,0.12); }
+.quit.armed { background: #B3261E; border-color: #B3261E; color: #fff; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.18); }
 .dot.cur { background: var(--gold2); }
 .dot.win { background: #5fbf7f; } .dot.loss { background: #d0645a; }
@@ -1668,7 +1674,18 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
 
       // side panel
       side.innerHTML = '';
-      side.appendChild(el('div', { class: 'round-head' }, ctrl.header()));
+      const head = el('div', { class: 'round-head' }, ctrl.header());
+      side.appendChild(head);
+      const quit = head.querySelector('.quit');
+      if (quit && ctrl.onQuit) {
+        // Two taps so a stray click doesn't throw away a match
+        let armed = false, t = null;
+        quit.addEventListener('click', function () {
+          if (armed) { clearTimeout(t); ctrl.onQuit(); return; }
+          armed = true; quit.classList.add('armed'); quit.textContent = 'Tap again to quit';
+          t = setTimeout(function () { armed = false; quit.classList.remove('armed'); quit.textContent = 'Quit match'; }, 3000);
+        });
+      }
       side.appendChild(el('div', { class: 'card' }, scenarioIntro(round)));
       if (!round.locked) {
         const c = el('div', { class: 'card action' });
@@ -1744,11 +1761,12 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       header: function () {
         const you = m.scores.reduce(function (a, s) { return a + s.you; }, 0), them = m.scores.reduce(function (a, s) { return a + s.rival; }, 0);
         let dots = ''; for (let i = 0; i < m.rounds.length; i++) dots += '<span class="dot' + (i < m.scores.length ? (m.scores[i].you >= m.scores[i].rival ? ' win' : ' loss') : (i === m.idx ? ' cur' : '')) + '"></span>';
-        return '<div class="rh-top"><span>Round ' + (m.idx + 1) + ' of ' + m.rounds.length + ' · Board #' + round.sc.board.seed + '</span><span class="tally">You ' + you + ' · ' + E.RIVALS[m.rival].name + ' ' + them + '</span></div><div class="dots">' + dots + '</div>';
+        return '<div class="rh-top"><span>Round ' + (m.idx + 1) + ' of ' + m.rounds.length + ' · Board #' + round.sc.board.seed + '</span><span class="tally">You ' + you + ' · ' + E.RIVALS[m.rival].name + ' ' + them + '</span></div><div class="rh-bot"><div class="dots">' + dots + '</div><button class="quit" type="button">Quit match</button></div>';
       },
       onDone: function (res) { m.scores.push({ you: res.user.total, rival: res.rivalScore.total, type: round.sc.type, board: round.sc.board.seed }); if (m.rounds[m.idx + 1]) ensureAnalysis(m.rounds[m.idx + 1]); },
       nextLabel: function () { return m.idx + 1 < m.rounds.length ? 'Next round →' : 'See final score →'; },
-      onNext: function () { m.idx++; renderMatch(host); }
+      onNext: function () { m.idx++; renderMatch(host); },
+      onQuit: function () { match.state = null; renderMatch(host); window.scrollTo(0, 0); }
     };
     mountRoundView(host, ctrl);
     ensureAnalysis(round);
