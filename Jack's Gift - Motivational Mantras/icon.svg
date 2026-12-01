@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="110" fill="#07070c"/>
-<g transform="translate(256 262) skewX(-10)" fill="none" stroke-width="30" stroke-linejoin="miter" stroke-linecap="square">
-<path d="M-170 70 V-70 L-100 10 L-30 -70 V70 M30 70 V-70 L100 10 L170 -70 V70" stroke="#ff2a6d" transform="translate(-7 0)"/>
-<path d="M-170 70 V-70 L-100 10 L-30 -70 V70 M30 70 V-70 L100 10 L170 -70 V70" stroke="#00f0ff" transform="translate(7 0)"/>
-<path d="M-170 70 V-70 L-100 10 L-30 -70 V70 M30 70 V-70 L100 10 L170 -70 V70" stroke="#fcee0a"/>
-<path d="M-170 120 H170" stroke="#00f0ff" stroke-width="12"/>
-</g></svg>
