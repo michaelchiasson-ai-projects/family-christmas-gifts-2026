@@ -261,18 +261,18 @@ body.in-gallery { overflow: hidden; }
 </nav>
 <script>/* Motivational Mantras: the twelve moods */
 window.MOODS = [
-  { id: 'rise', name: 'Rise & Shine', tag: 'Hope for a new day', accent: '#ffd166' },
-  { id: 'lockin', name: 'Lock In', tag: 'Discipline and the grind', accent: '#ff6a2b' },
-  { id: 'never', name: 'Never Give Up', tag: 'When it gets long and hard', accent: '#b49cff' },
-  { id: 'fire', name: 'Into the Fire', tag: 'Courage before the big moment', accent: '#ff2a6d' },
-  { id: 'dark', name: 'Dark Hours', tag: 'For the heavy days', accent: '#7fa7d9' },
-  { id: 'still', name: 'Still Water', tag: 'Calm, focus, perspective', accent: '#5ce1e6' },
-  { id: 'bonds', name: 'Bonds', tag: 'Friends, family, loyalty', accent: '#ffb347' },
-  { id: 'dream', name: 'Dream Big', tag: 'Ambition and the long game', accent: '#00f0ff' },
-  { id: 'heart', name: 'Heartstrings', tag: 'Love, longing, romance', accent: '#ff5fa2' },
-  { id: 'mind', name: 'Mind Games', tag: 'Strategy, wit, outthinking', accent: '#9dff6a' },
-  { id: 'rebel', name: 'Rebel', tag: 'Freedom and going your own way', accent: '#fcee0a' },
-  { id: 'count', name: 'Make It Count', tag: 'Time, memory, living fully', accent: '#c58bff' }
+  { id: 'rise', name: 'Rise & Shine', tag: 'Hope, new days', accent: '#ffd166' },
+  { id: 'lockin', name: 'Lock In', tag: 'The daily grind', accent: '#ff6a2b' },
+  { id: 'never', name: 'Never Give Up', tag: 'Pushing through', accent: '#b49cff' },
+  { id: 'fire', name: 'Into the Fire', tag: 'Courage, nerve', accent: '#ff2a6d' },
+  { id: 'dark', name: 'Dark Hours', tag: 'For heavy days', accent: '#7fa7d9' },
+  { id: 'still', name: 'Still Water', tag: 'Calm and focus', accent: '#5ce1e6' },
+  { id: 'bonds', name: 'Bonds', tag: 'Family, loyalty', accent: '#ffb347' },
+  { id: 'dream', name: 'Dream Big', tag: 'The long game', accent: '#00f0ff' },
+  { id: 'heart', name: 'Heartstrings', tag: 'Love and longing', accent: '#ff5fa2' },
+  { id: 'mind', name: 'Mind Games', tag: 'Strategy and wit', accent: '#9dff6a' },
+  { id: 'rebel', name: 'Rebel', tag: 'Your own path', accent: '#fcee0a' },
+  { id: 'count', name: 'Make It Count', tag: 'Living fully', accent: '#c58bff' }
 ];
 window.QUOTES = window.QUOTES || [];
 
@@ -1727,7 +1727,8 @@ QUOTES.push(
     }
     const r = quiz.rounds[quiz.i]; const q = r.q;
     let h = '<div class="page"><div class="qzhead"><span>// ' + ({ side: 'HISTORY OR ANIME?', who: 'WHO SAID IT?', mood: 'NAME THAT MOOD' })[quiz.mode] + '</span><span class="qzr">' + (quiz.i + 1) + '/10 · ' + quiz.score + ' pts<button class="qzquit" aria-label="Quit quiz">✕ Quit</button></span></div>';
-    h += '<div class="qzcard" style="--acc:' + MOOD[q.mood].accent + '"><blockquote>“' + esc(q.text) + '”</blockquote>';
+    // neutral frame until answered, so the mood colour can't give the answer away
+    h += '<div class="qzcard" style="--acc:' + (quiz.answered ? MOOD[q.mood].accent : '#6b7080') + '"><blockquote>“' + esc(q.text) + '”</blockquote>';
     if (quiz.answered) h += '<div class="qzreveal">' + esc(q.who) + ' · ' + esc(q.type === 'anime' ? q.series : q.src) + ' · ' + esc(MOOD[q.mood].name) + '</div>';
     h += '</div><div class="qzopts">';
     r.opts.forEach(function (o, i) {
