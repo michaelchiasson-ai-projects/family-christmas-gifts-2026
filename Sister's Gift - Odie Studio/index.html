@@ -29,7 +29,10 @@
   --safe-b: env(safe-area-inset-bottom); --safe-t: env(safe-area-inset-top);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; background: #D3EEFA; }
+html { -webkit-text-size-adjust: 100%; background: #D3EEFA; touch-action: manipulation; }
+/* no double-tap zoom anywhere (pinch zoom still works); the game area blocks all browser gestures */
+body, button, a { touch-action: manipulation; }
+.game-wrap, .game-wrap * { touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 body { font: 500 17px/1.5 var(--body); color: var(--ink); min-height: 100vh; background: transparent; }
 #bg { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
 main { position: relative; z-index: 1; }
@@ -2540,7 +2543,13 @@ const GAME = (function () {
     cv = wrap.querySelector('#gcv'); ctx = cv.getContext('2d'); hud.score = wrap.querySelector('#g-score'); hud.treats = wrap.querySelector('#g-treats');
     wrap.querySelector('#g-mute').onclick = function (e) { e.stopPropagation(); muted = !muted; this.textContent = muted ? '🔇' : '🔊'; hooks.setMuted && hooks.setMuted(muted); };
     const down = function (e) { if (e.target.closest('button')) return; e.preventDefault(); held = true; if (state === 'play') jump(); };
-    wrap.addEventListener('pointerdown', down); window.addEventListener('pointerup', function () { held = false; });
+    wrap.addEventListener('pointerdown', down);
+    // iPhone Safari can still treat two quick taps as zoom; swallow touches on the play area (buttons keep working)
+    const noZoom = function (e) { if (e.target.closest('button')) return; e.preventDefault(); };
+    wrap.addEventListener('touchstart', noZoom, { passive: false });
+    wrap.addEventListener('touchend', noZoom, { passive: false });
+    wrap.addEventListener('dblclick', function (e) { e.preventDefault(); });
+    wrap.addEventListener('gesturestart', function (e) { e.preventDefault(); }); window.addEventListener('pointerup', function () { held = false; });
     window.addEventListener('keydown', function (e) {
       if (!visible) return;
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); if (!held) { held = true; if (state === 'play') jump(); else if (state === 'ready' || state === 'over') start(); } }
