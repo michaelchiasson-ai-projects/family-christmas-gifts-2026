@@ -1824,22 +1824,39 @@ QUOTES.push(
 
   // ---------- about ----------
   const BUILD_PROMPT = [
-    'Build my little brother a quote app for his iPhone, as a web app he can add to his home screen. His favorite anime of all time is Cyberpunk: Edgerunners, so give it a neon cyberpunk look.',
+    'Build my little brother a quote app for his iPhone, as a web app he can add to his home screen. It should work offline, keep everything on his phone, and be hosted on GitHub Pages. His favorite anime of all time is Cyberpunk: Edgerunners, so give it a neon cyberpunk look with glitch titles, glowing borders and a Night City feel.',
     '',
-    'He picks one of twelve moods (hope, grinding, perseverance, courage, dark days, calm, friendship, ambition, romance, strategy, rebellion, making time count) and gets a quote from history or from anime. Research 10 history and 10 anime quotes for every mood, weighted toward the shows he loves: Jujutsu Kaisen, Black Clover, Edgerunners, Frieren, The Apothecary Diaries, Classroom of the Elite and romance anime. Check wording and attribution, skip misattributed quotes, and keep anime lines short.',
+    'What it needs:',
+    '- Twelve moods he can pick from depending on the day: hope, grinding, perseverance, courage, dark days, calm, friendship, ambition, romance, strategy, rebellion and making time count. Give each one a name, a short description and its own glowing neon icon.',
+    '- 20 history quotes and 20 anime quotes for every mood, 480 in all, with a switch for History, Anime or Both. Mix in some longer passages alongside the short lines.',
+    '- History quotes from generals and strategists, conquerors, philosophers, poets, inventors and innovators: people like Sun Tzu, Genghis Khan, Alexander the Great, Musashi, Marcus Aurelius, Leonardo da Vinci and Ada Lovelace. Use public-domain translations where you can.',
+    '- Anime quotes weighted toward the shows he loves: Cyberpunk: Edgerunners, Jujutsu Kaisen, Black Clover, Frieren, The Apothecary Diaries, Classroom of the Elite (not only Ayanokoji), Re:Zero, Haikyu!!, Solo Leveling, My Hero Academia, The Irregular at Magic High School, Akudama Drive, I Want to End This Love Game and other romance anime.',
+    '- Check every quote\'s wording and attribution. Leave out anything you can\'t verify, and add a short note to famous lines whose origin is uncertain.',
+    '- Swipe or tap through quotes in a mood, plus a Surprise Me button that pulls from everything.',
+    '- A quote of the day that changes at midnight, with a daily streak.',
+    '- A collection tracker with a progress bar for every mood, and badges for milestones, streaks, the quiz, echoes and a few secret-ish ones.',
+    '- A quiz with three modes: History or Anime?, Who Said It? and Name That Mood. Keep ten rounds, save best scores, and don\'t give away the answer with colors.',
+    '- "Echoes" that pair a historical quote with an anime quote saying the same thing, so he can see Musashi and Rock Lee agree.',
+    '- A journal where he can write what a quote means to him, kept with his saved quotes.',
+    '- Wikipedia links for every real person and every series, so he can go deeper.',
+    '- Share images and lock screen wallpapers made from any quote, with long quotes resized so they still fit.',
+    '- A way to add his own quotes, one at a time or pasted in bulk.',
+    '- AI-generated artwork for every mood on both the history and anime side, with a full-screen gallery to browse it all.',
+    '- On wider screens, columns of quotes drifting down both sides in mixed neon colors and fonts, pulling from all 480 with no repeats.',
+    '- An About tab with a note from me, how to use it, and prompts he can use to keep changing it with AI.',
     '',
-    'Add depth: a quote of the day with a streak, a collection tracker and badges, a quiz with three modes, a journal for writing what a quote means to him, "echoes" that pair a historical quote with an anime quote that says the same thing, Wikipedia links for every real person, share images and lock screen wallpapers, and a way to add his own quotes. Leave room for custom artwork for each mood.'
+    'Feel free to come up with your own features or add-ons that would make it even better.'
   ].join('\n');
   const IDEAS = [
     { t: 'Add quotes in bulk', d: 'Ask Claude for a few lines at a time in the app\'s format, then paste them into Saved → Add.', p: 'Give me 5 short, well-known quotes from [anime] that fit the mood [mood]. Check each one is real and correctly attributed. Format each line exactly like this: quote | character | series | mood id | anime' },
-    { t: 'A brand new mood', d: 'Game Day, Exam Week, Heartbreak: anything you want.', p: 'Here is my quote app "Motivational Mantras" (HTML file attached). Add a new mood called [name] with 10 history and 10 anime quotes, verified, and an animated neon background in the same style as the others. Give me the full updated file.' },
+    { t: 'A brand new mood', d: 'Game Day, Exam Week, Heartbreak: anything you want.', p: 'Here is my quote app "Motivational Mantras" (HTML file attached). Add a new mood called [name] with 20 history and 20 anime quotes, verified, and an animated neon background in the same style as the others. Give me the full updated file.' },
     { t: 'Learn the original Japanese', d: 'Turn any anime quote into a mini language lesson.', p: 'For this anime quote: [quote, character, series], give me the original Japanese line, the romaji, a word-by-word breakdown, and how the English translation differs from the literal meaning.' },
     { t: 'Go deeper on a quote', d: 'Every history quote has a story behind it.', p: 'Tell me the story behind this quote: [quote and who said it]. Where and why was it said, what was happening in their life, and how has its meaning changed since?' },
     { t: 'Quote of the day on your lock screen', d: 'Use the Shortcuts app to open the app every morning.', p: 'Walk me step by step through making an iPhone Shortcuts automation that opens [app link] every morning at 8 a.m.' }
   ];
   function renderAbout() {
     let h = '<div class="page about"><div class="note"><div class="nh">// A NOTE</div><p>' + esc(GIFT_NOTE).replace(/\n/g, '<br>') + '</p></div>';
-    h += '<h2>// HOW THIS WAS MADE</h2><p>Claude, an AI model made by Anthropic, built this app with Michael. It came up with the twelve moods, researched and checked 480 quotes from history and anime, paired them into echoes, and wrote all of the code and animations. The artwork for each mood was made with an AI image generator. This is a condensed version of the request:</p>';
+    h += '<h2>// HOW THIS WAS MADE</h2><p>Claude, an AI model made by Anthropic, built this app with Michael. It came up with the twelve moods, researched and checked 480 quotes from history and anime, paired them into echoes, and wrote all of the code and animations. The artwork for each mood was made with an AI image generator. This is the request, gathered into one prompt:</p>';
     h += '<div class="prompt"><button class="copybtn" data-copy="bp">Copy</button><pre id="bp">' + esc(BUILD_PROMPT) + '</pre></div>';
     h += '<h2>// HOW TO USE IT</h2><ol>' +
       '<li><b>Add it to your home screen:</b> in Safari tap Share, then "Add to Home Screen". It runs full screen and works offline.</li>' +
