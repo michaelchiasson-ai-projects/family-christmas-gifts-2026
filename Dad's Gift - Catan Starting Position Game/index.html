@@ -1213,7 +1213,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     { id: 'T5', key: 'balance', title: 'Complementary production', rule: 'Resources are spent in pairs: wood with brick for roads, ore with wheat for cities (3 ore to 2 wheat).', model: 'Small penalty for mismatch: 0.08 per pip of difference between wood and brick, and 0.05 per pip of difference between ore and 1.5 × wheat. Kept small because T4 already rewards having both halves of a pair.', src: ['miller', 'instructables'] },
     { id: 'T6', key: 'numbers', title: 'Number spread', rule: 'Different numbers give steadier income than the same number twice. A repeat is acceptable when it lands on a complementary pair such as wood and brick.', model: 'Penalty of 0.15 per pip for each repeated number across your settlements, cut to 40% when the repeat is wood/brick or ore/wheat. Two settlements on the same hex also count as a repeat. Kept small because a repeat does not lower your expected income, it only makes it lumpier.', src: ['macpherson', 'miller', 'mbgg'] },
     { id: 'T7', key: 'robber', title: 'Robber exposure', rule: 'A spot with one good number and two weak ones is nearly useless once the robber lands on the good number.', model: 'If one hex supplies 60% or more of a settlement\'s pips, a penalty of up to 1.0 applies (full penalty for single-hex coastal spots).', src: ['macpherson', 'miller'] },
-    { id: 'T8', key: 'ports', title: 'Ports', rule: 'A port is worth what you can feed into it. A 2:1 port is strong when you produce that resource; a 3:1 port is a modest general benefit.', model: '2:1 port: 0.4 + 0.22 per pip you produce of that resource. 3:1 port: 0.8 + 0.03 per pip of total production.', src: ['bgatips', 'miller', 'colonist'] },
+    { id: 'T8', key: 'ports', title: 'Ports', rule: 'A port is worth what you can feed into it. A 2:1 port is strong when you produce that resource; a 3:1 port is a modest general benefit.', model: 'Counts only a port your settlement sits on. 2:1 port: 0.4 + 0.22 per pip you produce of that resource. 3:1 port: 0.8 + 0.03 per pip of total production. A port your road is heading for is counted under T10 instead, so an inland spot can show a low port score while its road aims at one.', src: ['bgatips', 'miller', 'colonist'] },
     { id: 'T9', key: 'hand', title: 'Starting hand', rule: 'Only the second settlement pays out a starting hand. Wood and brick in that hand let you build a road on turn one and win early races.', model: '+1.0 if the second settlement touches both wood and brick, plus 0.25 per distinct card type.', src: ['rules', 'miller'] },
     { id: 'T10', key: 'expansion', title: 'Expansion (road direction)', rule: 'Choose the road as part of the settlement decision. Point it at a spot that will still be open when you can build there, and point your two roads at two different spots.', model: 'Each road is worth 0.3 × how much better the best legal spot two edges away is than an ordinary spot (you will build a third settlement somewhere anyway, so only the extra counts). A spot\'s value is its production with resource weights, a variety bonus for new resources and half credit for ports. That is scaled by your chance of winning the race to it once the game starts. That chance compares how many rounds each player needs to collect the roads plus a settlement there, from their production, their starting hand and any 3:1 port. A rival with strong wood and brick, or a road already in hand, is fast. A rival who has better spots of their own to chase counts for less, and a rival settling right next to the spot also kills it. Your second road waits until the first target is built. Each settlement also gets 0.15 × its best other spot within two roads, scaled the same way, so a spot boxed in on the coast is worth less.', src: ['miller', 'macpherson', 'instructables', 'colonist'] },
     { id: 'T11', key: 'denial', title: 'Denial', rule: 'When two options are close, prefer the one that hurts the next player more. Do not place mainly to hurt others, though; your own production comes first.', model: '+0.15 × how much your placement lowers the next opponent\'s best available option. Kept small on purpose.', src: ['miller', 'macpherson'] }
@@ -2079,6 +2079,11 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   function renderHow(host) {
     let h = '<div class="doc">';
     h += '<h2>How the model thinks</h2><p class="lead">Every score in this app comes from the rules on this page. Each explanation you see after a round is tagged with the rule it came from (T1 to T11), so you can trace any verdict back to an assumption and decide whether you agree with it.</p>';
+    h += '<h3>Where the answers come from</h3><ul>' +
+      '<li>Nothing is worked out in advance and nothing is looked up online. The boards, the opponents and the scoring are all rules written into the app, and they run on your own computer, which is why it works offline and can judge any board, including your own table loaded from a board code.</li>' +
+      '<li>Each of the ' + LIB_SIZE + ' library boards is built from its number, so board #73 is the same layout on every device. Practice opens on a random one.</li>' +
+      '<li>The simulations use their own fixed random draws, so the same board and seat always get the same verdict.</li>' +
+      '<li>It is not machine learning and it does not learn from games. It is a weighted checklist (the tenets below) combined with a lot of simulated drafting, about 2,000 simulated setups per round.</li></ul>';
     h += '<h3>Ground rules it assumes</h3><ul>' +
       '<li>Three players, standard base-game board: 19 tiles (4 wood, 4 sheep, 4 wheat, 3 brick, 3 ore, 1 desert), the standard 18 number tokens, 9 ports (four 3:1 and one 2:1 of each resource). Boards never put two red numbers (6 and 8) next to each other.</li>' +
       '<li>Snake draft: picks go Red, Blue, Orange, Orange, Blue, Red. Seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. The trainer covers five situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th together.</li>' +
@@ -2096,9 +2101,12 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<li>If you have another pick later (the 1st and 2nd overall pick situations), you take the best spot left at that point.</li>' +
       '<li>At the end of the setup, your whole position is scored with T1 to T10, and each possible road direction is scored against the board as it ended up, including the race against each rival\'s actual settlements, roads and starting hand.</li>' +
       '<li>T11 (denial) is added, and the choice\'s value is the average across simulations.</li></ol>' +
-      '<p>The same random draws are used for every choice on a board, so differences between spots come from the spots, not from luck in the simulation.</p>';
+      '<p>The same random draws are used for every choice on a board, so differences between spots come from the spots, not from luck in the simulation.</p>' +
+      '<p><b>A second, closer look at the front-runners.</b> The best few choices are often within a fraction of a point of each other, which ' + E.W.sims + ' simulations cannot reliably separate. So the top ' + E.W.refineTop + ' spots (top ' + E.W.refineTopPair + ' pairs for the double pick) are scored again with ' + E.W.simsRefine + ' simulations each (' + E.W.simsRefinePair + ' for pairs) before the final ranking.</p>' +
+      '<p><b>What it expects next.</b> The forecast after a round shows one consistent way the rest of the draft played out: each pick is the most common choice among the simulations that match the picks listed above it, so no spot ever appears twice. The percentage is how often that choice happened given those earlier picks.</p>';
     h += '<h3>How points are awarded</h3><ul>' +
       '<li><b>Spot (75%)</b>: 100 for the model\'s best. Points fall in proportion to how far your choice is below it, measured against the spread among the top 15 choices (top 50 pairs for the double pick). Picking the 15th-best spot earns about 40.</li>' +
+      '<li><b>Ties</b>: when your spot is within a quarter of a point of the model\'s pick, the score card says it is effectively a tie. A gap that small is inside what the simulations can tell apart, so either choice is fine.</li>' +
       '<li><b>Road (25%)</b>: from the settlement you chose, 100 for the best direction. Points fall with how much value your direction gives up compared with the best one, measured against the spread between the best and worst directions or ' + E.W.roadScale + ' points, whichever is larger. A direction that is nearly as good as the best scores close to 100, and only a clearly worse one drops toward 0.</li></ul>';
     h += '<h3>What it does not model</h3><ul>' +
       '<li>Development cards and the knight strategy, trading behaviour, and how the robber actually gets moved during play.</li>' +
@@ -2113,17 +2121,28 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
 
   // ---------- About this gift tab ----------
   const BUILD_PROMPT = [
-    'Build a Catan opening trainer for my dad, as an offline web app he can install on his PC.',
+    'Build a Catan opening trainer for my dad, as an offline web app he can install on his PC. Everything should run inside the app itself: no server, no AI service, no stored answers. The boards, the opponents and the scoring are all rules in the code, so it can judge any board, including our real table.',
     '',
-    'We play three-player Catan, so the setup is a snake draft: seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. Generate standard base-game boards (no adjacent 6s and 8s, randomized ports) from seeds so there is a library of 100 repeatable boards.',
+    'THE SETUP',
+    '- We play three-player Catan, so the setup is a snake draft: seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4.',
+    '- Generate standard base-game boards (no adjacent 6s and 8s, randomized ports) from their number, so there is a library of 250 repeatable boards that look the same on every device. Practice opens on a random one.',
+    '- Situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th picks together. Earlier picks are made by simulated players. The player clicks a legal spot for a settlement and an edge for the road, then locks in.',
     '',
-    'Each round shows a board, any settlements and roads already placed, and the player\'s seat. Situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th picks together. The player clicks a legal spot for a settlement and an edge for the road, then locks in.',
+    'THE MODEL',
+    '- Research established Catan opening strategy first and turn it into eleven tenets: production, resource value, scarcity on this board, variety (scaled by how much of each resource you actually produce), balance, number spread, robber exposure, ports, starting hand, road direction and denial. Give each a weight and cite its sources.',
+    '- Judge every choice by playing out the rest of the draft many times. Opponents vary like real players: sometimes they play like the full model, sometimes like a regular player, sometimes like a beginner. If you have a later pick, take the best spot left.',
+    '- Road direction is a race: estimate how soon you can build at the target from your production, starting hand and trade rate, against each rival’s position, and discount spots that are usually taken before you get there.',
+    '- Count a port only when the settlement sits on it. A port the road is heading for belongs to road direction.',
+    '- Use the same random draws for every choice, then re-score the closest front-runners with several times more simulations, so near-ties are settled fairly. When the gap is too small to call, say it is effectively a tie.',
+    '- Keep it deterministic: the same board and seat always get the same verdict.',
     '',
-    'Score the choice against the best one. Research established Catan opening strategy first and turn it into a short list of tenets (production, resource value, scarcity on this board, variety, number spread, robber exposure, ports, starting hand, road direction, denial). Use those tenets as the scoring model, and evaluate each choice by simulating the remaining picks with imperfect opponents, so road direction accounts for spots the next players are likely to take.',
+    'AFTER EACH ROUND',
+    '- Show the points (spot and road), the best spot and road on the board, a heatmap of every legal spot, and a plain-English explanation in which every reason is tagged with the tenet it came from.',
+    '- Show what the model expected to happen next as one consistent line of picks: each pick is the most common choice given the picks above it, so no spot appears twice.',
+    '- Add a page listing every tenet, its weight and its sources, how the simulation works, and what the model does not consider.',
     '',
-    'After each round, show the points, the best spot and road on the board, and a plain-English explanation in which every reason is tagged with the tenet it came from. Add a page listing every tenet, its weight and its sources, plus what the model does not consider.',
-    '',
-    'Make it a game: a 5, 10 or 20 round match against a flawed AI rival with three difficulty levels. Add a practice mode with a board picker, a "show me the best" button, and a way to type in a real board. Keep the look warm and tabletop-like, readable on a laptop, and make it work offline.'
+    'THE GAME',
+    'Make it a 5, 10 or 20 round match against a flawed AI rival with three difficulty levels. Add a practice mode with a board picker, a “show me the best” button, and a way to type in a real board from a code. Keep the look warm and tabletop-like, readable on a laptop, and make updates arrive on their own.'
   ].join('\n');
   const IDEAS = [
     { t: 'Play our actual board on game night', d: 'Take a photo of the table before anyone places, and have Claude turn it into a board code. Paste it under Practice → Board code, choose "1st overall pick" and press "Show me the best".', p: 'Here is a photo of our Catan board. Convert it to this format: 19 tiles row by row from the top (rows of 3, 4, 5, 4, 3 tiles), each written as a letter plus its number (L = lumber/wood, B = brick, S = sheep, G = grain/wheat, O = ore, D = desert with no number), then a "|" and the 9 ports clockwise starting from the top-left, using ? for a 3:1 port or the resource letter for a 2:1 port. Reply with only the code.' },
@@ -2135,7 +2154,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   function renderAbout(host) {
     let h = '<div class="doc">';
     h += '<div class="note"><div class="note-h">A note</div><p>' + esc(GIFT_NOTE).replace(/\n/g, '<br>') + '</p></div>';
-    h += '<h2>How this was made</h2><p>This app was written by Claude, an AI model made by Anthropic, over a conversation with Michael. Claude researched Catan opening strategy from player guides, turned it into the eleven tenets on the "How it thinks" tab, then wrote all of the code. Below is a condensed version of the request that produced it. You could paste something like it into Claude to build a tool of your own.</p>';
+    h += '<h2>How this was made</h2><p>This app was written by Claude, an AI model made by Anthropic, over a conversation with Michael. Claude researched Catan opening strategy from player guides, turned it into the eleven tenets on the "How it thinks" tab, then wrote all of the code. Michael then tested it against real boards, including openings from strong players, and the model was tuned wherever its picks or explanations didn\'t hold up: how opponents behave, how road races are judged, and how close calls are settled.</p><p>Everything runs inside this app on your own computer. Nothing is worked out in advance or looked up online, which is why it works offline and can judge any board you give it. Below is a condensed version of the request that produced it. You could paste something like it into Claude to build a tool of your own.</p>';
     h += '<div class="prompt"><button class="btn ghost sm copy" data-copy="build">Copy</button><pre id="build-prompt">' + esc(BUILD_PROMPT) + '</pre></div>';
     h += '<h2>How to use it</h2><ol class="steps">' +
       '<li><b>Start a match.</b> Pick a rival on the Match tab. The Regular is a fair first opponent; the Shark is genuinely hard to beat.</li>' +
@@ -2143,6 +2162,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<li><b>Place, then point.</b> Click a white dot for your settlement (hover to see what it touches), then click a highlighted edge for your road. Undo is free until you lock in.</li>' +
       '<li><b>Read the verdict.</b> The buttons above the board switch views. "Model\'s best" places the model\'s choice on the board as real pieces, outlines the hexes it touches, and explains why it won. "Compare" shows it as a black ring next to your pick and the rival\'s (the pale house marked R).</li>' +
       '<li><b>Check the reasons.</b> Each reason has a tag such as T3. Click it to see the rule behind it. The Heatmap view colors every legal spot from red (weak) to green (strong).</li>' +
+      '<li><b>Close calls count.</b> If your spot is within a whisker of the model\'s, the score card says it is effectively a tie. On boards like that, either choice is a good one.</li>' +
+      '<li><b>See how the draft might go.</b> Under "What it expects next", the model shows the most likely way the remaining picks play out, so you can see which spots it expects the others to take and what is left for you.</li>' +
       '<li><b>Practice the hard ones.</b> The Practice tab lets you pick any of the 250 boards (it opens on a random one) and any seat situation, deal again, or load your real board from a code.</li></ol>';
     h += '<h2>Make it yours with AI</h2><p>None of these are built in. Each one is a prompt you can paste into Claude (claude.ai), along with this app\'s file if the prompt asks for it. To get the file, open the app in Chrome or Edge and press Ctrl+S.</p><div class="ideas">';
     IDEAS.forEach(function (x, i) {
@@ -2264,14 +2285,23 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     for (let row = -1; row * 1.5 * r < H + r; row++) {
       for (let col = -1; col * w < W + w; col++) {
         const cx = col * w + (row % 2 ? w / 2 : 0), cy = row * 1.5 * r;
-        const t = { cx: cx, cy: cy }; tiles.push(t);
+        const t = { cx: cx, cy: cy, row: row, col: col }; tiles.push(t);
         const d = Math.hypot(cx - target.x, cy - target.y); if (d < dBest) { dBest = d; desert = t; }
       }
     }
     let out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs>' + XMAS_SYMBOLS + '</defs>';
+    // like the real rules, a red number (6 or 8) never touches another red number
+    const red = {}; const cool = nums.filter(function (n) { return n !== 6 && n !== 8; });
+    const touchesRed = function (t) {
+      const sh = t.row % 2 !== 0, k = function (r, c) { return red[r + ',' + c]; };
+      if (k(t.row, t.col - 1) || k(t.row, t.col + 1)) return true;
+      const a = sh ? t.col : t.col - 1, b = sh ? t.col + 1 : t.col;
+      return k(t.row - 1, a) || k(t.row - 1, b) || k(t.row + 1, a) || k(t.row + 1, b);
+    };
     tiles.forEach(function (t) {
       if (t === desert) return;
-      const res = pick(bag); const n = pick(nums); const hot = n === 6 || n === 8;
+      const res = pick(bag); let n = pick(nums); if ((n === 6 || n === 8) && touchesRed(t)) n = pick(cool);
+      const hot = n === 6 || n === 8; if (hot) red[t.row + ',' + t.col] = 1;
       out += '<polygon points="' + hexPts(t.cx, t.cy) + '" fill="' + XMAS_TILE[res] + '" stroke="#163246" stroke-width="6"/>';
       out += '<use href="#x' + res + '" x="' + (t.cx - 21).toFixed(1) + '" y="' + (t.cy - 34).toFixed(1) + '" width="42" height="42"/>';
       out += '<circle cx="' + t.cx.toFixed(1) + '" cy="' + (t.cy + 22).toFixed(1) + '" r="13" fill="#f6edd7" stroke="#8c6a3f" stroke-width="1.5"/>';
