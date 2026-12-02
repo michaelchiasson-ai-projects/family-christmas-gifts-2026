@@ -231,6 +231,8 @@ button.chip:hover { background: #D3DEEE; }
 .ings { list-style: none; }
 .ings li { min-height: 44px; display: flex; align-items: center; gap: 10px; line-height: 1.3; padding: 7px 0; cursor: pointer; border-bottom: 1px solid var(--rule); }
 .ings li:last-child { border-bottom: 0; }
+.ings li.ing-h { cursor: default; min-height: 0; padding: 16px 0 6px; border-bottom: 2px solid var(--glaucous); font-family: var(--serif); font-weight: 600; font-size: 1.08em; color: var(--delft-d); }
+.ings li.ing-h:first-child { padding-top: 4px; }
 .ings li .box { width: 22px; height: 22px; border-radius: 6px; font-size: 15px; }
 .ings li.got .box { background: var(--sage); border-color: var(--sage); }
 .ings li.got .lt { color: var(--faint); text-decoration: line-through; }
@@ -381,8 +383,51 @@ function qtyValue(q) {
   });
   return v;
 }
+/* ---------- Cleaning up what recipe websites send ----------
+   Recipe plugins often wrap notes in a second pair of brackets ("((about 2 tbsp))"),
+   start notes with a comma ("(, sliced)"), leave footnote markers ("(*Footnote 1)"),
+   and write inches as a loose ″. This puts all of that back into plain kitchen English. */
+function fixBrackets(s) {
+  // walk the brackets from the inside out so nested ones are handled too
+  for (let guard = 0; guard < 20; guard++) {
+    let changed = false, depth = 0, open = [];
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '(') open.push(i);
+      else if (s[i] === ')' && open.length) {
+        const st = open.pop(); const inner = s.slice(st + 1, i); const t = inner.trim();
+        let rep = null;
+        if (!t) rep = '';
+        else if (/^\(.*\)$/.test(t) && balanced(t.slice(1, -1))) rep = '(' + t.slice(1, -1).trim() + ')';
+        else if (/^[,;]/.test(t)) rep = ', ' + t.replace(/^[,;]\s*/, '');
+        else if (/^\*?\s*(?:see\s+)?(?:foot)?notes?(?:\s*#?\s*\d+|\s+(?:below|above))?\s*\*?$/i.test(t) || /^\*+\s*\d*$/.test(t)) rep = '';
+        if (rep !== null) { s = s.slice(0, st).replace(/\s+$/, rep && rep[0] === ',' ? '' : ' ') + rep + s.slice(i + 1); changed = true; break; }
+      }
+    }
+    if (!changed) break;
+  }
+  return s;
+}
+function balanced(t) { let d = 0; for (const c of t) { if (c === '(') d++; else if (c === ')' && --d < 0) return false; } return d === 0; }
+function polishText(line) {
+  let s = String(line == null ? '' : line).replace(/\s+/g, ' ').trim();
+  if (!s) return s;
+  s = s.replace(/\*+\s*(?:foot)?note\s*#?\s*\d+/gi, '');                    // *Footnote 1 outside brackets
+  s = s.replace(/(\d)\s*(?:″|”|"|''|inch(?:es)?\b|in\.)(?=[\s,;:)(]|$)/g, '$1\u2011inch'); // 2 ″ ginger -> 2-inch ginger (non-breaking hyphen)
+  s = fixBrackets(s);
+  s = s.replace(/([A-Za-z)])\*+(?=[\s,.;)]|$)/g, '$1');                          // stray "pork*"
+  s = s.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s+([,;:.])/g, '$1')
+       .replace(/([,;])\s*(?=[,;])/g, '').replace(/,(?=[A-Za-z(])/g, ', ').replace(/^[\s,;:.]+|[\s,;:]+$/g, '');
+  return s.replace(/\s+/g, ' ').trim();
+}
+/* Section headings inside an ingredient list: "Filling:", "For the sauce:", "## Dough" */
+const ING_HEADING = /^(?:#+\s*(.{2,40}?)\s*:?|([^\d¼½¾⅓⅔⅛⅜⅝⅞•*\-–(][^:]{1,38}?)\s*:)$/;
+function capFirst(s) { return /^[a-z]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function isIngHeading(line) { return ING_HEADING.test(String(line || '').trim()); }
+function headingName(line) { const m = String(line || '').trim().match(ING_HEADING); return m ? (m[1] || m[2]).trim() : String(line); }
+
 function standardizeIngredient(line) {
-  let s = cleanBullet(String(line)).replace(/\s+/g, ' ').trim();
+  if (isIngHeading(line)) { const n = headingName(line); return n.charAt(0).toUpperCase() + n.slice(1) + ':'; }
+  let s = polishText(cleanBullet(String(line)).replace(/\s+/g, ' ').trim());
   s = s.replace(/^[OoDQ0UuLJ\[\]{}|]{1,2}\s+(?=[\d¼½¾⅓⅔⅛⅜⅝⅞])/, '');
   s = s.replace(/(\d)([¼½¾⅓⅔⅛⅜⅝⅞])/g, '$1 $2');
   s = s.replace(/[¼½¾⅓⅔⅛⅜⅝⅞]/g, m => UNICODE_FR[m]);
@@ -396,7 +441,7 @@ function standardizeIngredient(line) {
   s = s.replace(new RegExp('\\b(?:kilograms?|kgs?)\\.?' + END, 'gi'), 'kg');
   s = s.replace(new RegExp('\\bmillilit(?:er|re)s?' + END, 'gi'), 'ml');
   s = s.replace(new RegExp('((?:\\d[\\d/.\\s]*)\\s*)(?:cups?|c\\.)' + END, 'gi'), (m, q) => q + (qtyValue(q) > 1 ? 'cups' : 'cup'));
-  return s.replace(/\s+/g, ' ').trim();
+  return capFirst(s.replace(/\s+/g, ' ').trim());
 }
 function cleanStepNumber(l) { return l.replace(/^(step\s*)?\d+\s*[.):\-–]?\s*/i, '').trim(); }
 
@@ -669,7 +714,7 @@ function gridHtml() {
 const COMMON = ['chicken', 'ground beef', 'eggs', 'rice', 'pasta', 'potatoes', 'onion', 'garlic', 'carrots', 'cheese', 'tomatoes', 'milk', 'bread', 'bananas', 'lemon', 'spinach', 'broccoli', 'beans', 'bacon', 'mushrooms'];
 function pantryMatches() {
   return db.recipes.map(r => {
-    const need = (r.ingredients || []).filter(i => !isStaple(i)); const have = [], missing = [];
+    const need = (r.ingredients || []).filter(i => !isIngHeading(i) && !isStaple(i)); const have = [], missing = [];
     need.forEach(i => (db.pantry.some(p => ingMatches(i, p)) ? have : missing).push(i));
     return { r: r, pct: need.length ? Math.round(100 * have.length / need.length) : 100, missing: missing, have: have.length };
   }).filter(x => x.have > 0).sort((a, b) => b.pct - a.pct || a.missing.length - b.missing.length);
@@ -744,7 +789,7 @@ async function importLink(raw) {
   } catch (e) { return say('Couldn’t reach the link reader. Check the internet connection and try again, or paste the recipe text below.', true); }
   if (data && data.ok && data.recipe) {
     const r = data.recipe;
-    return review({ title: r.title, ingredients: (r.ingredients || []).map(standardizeIngredient), steps: r.steps || [], tags: r.tags || [], servings: r.servings || '', time: r.time || '', source: url, notes: '', image: r.image || '', description: r.description || '' }, 'Read from ' + hostOf(url) + '. Give it a quick look, then save.');
+    return review({ title: r.title, ingredients: (r.ingredients || []).map(standardizeIngredient).filter(Boolean), steps: (r.steps || []).map(polishText).filter(Boolean), tags: r.tags || [], servings: r.servings || '', time: r.time || '', source: url, notes: '', image: r.image || '', description: r.description || '' }, 'Read from ' + hostOf(url) + '. Give it a quick look, then save.');
   }
   if (data && data.fallback && data.text) {
     const p = parseRecipeText(data.text, url);
@@ -760,7 +805,7 @@ function viewForm(note) {
   return '<h1 class="page-title">' + (editing ? 'Edit recipe' : note ? 'Check the recipe' : 'New recipe') + '</h1>' + (note ? '<div class="review">📥 ' + esc(note) + '</div>' : '') +
     '<form data-form="recipe" class="panel">' +
     '<div class="field"><label for="f-title">Recipe name</label><input type="text" id="f-title" required value="' + esc(r.title) + '" placeholder="e.g. Aunt Rose’s Lemon Bars"></div>' +
-    '<div class="field"><label for="f-ings">Ingredients <span class="hint">one per line</span></label><div class="tidy"><button type="button" class="mini" data-act="tidy" data-f="f-ings" data-k="ings">🧹 Tidy up</button><button type="button" class="mini hidden" id="undo-f-ings" data-act="untidy" data-f="f-ings">↩ Undo</button><span class="hint">removes website clutter and duplicates</span></div><textarea id="f-ings" required placeholder="2 cups flour&#10;1 cup sugar">' + esc((r.ingredients || []).join('\n')) + '</textarea></div>' +
+    '<div class="field"><label for="f-ings">Ingredients <span class="hint">one per line</span></label><div class="tidy"><button type="button" class="mini" data-act="tidy" data-f="f-ings" data-k="ings">🧹 Tidy up</button><button type="button" class="mini hidden" id="undo-f-ings" data-act="untidy" data-f="f-ings">↩ Undo</button><span class="hint">fixes website formatting, removes clutter and duplicates. A line ending in “:” becomes a section heading</span></div><textarea id="f-ings" required placeholder="2 cups flour&#10;1 cup sugar">' + esc((r.ingredients || []).join('\n')) + '</textarea></div>' +
     '<div class="field"><label for="f-steps">Steps <span class="hint">one per line, numbered for you</span></label><div class="tidy"><button type="button" class="mini" data-act="tidy" data-f="f-steps" data-k="steps">🧹 Tidy up</button><button type="button" class="mini hidden" id="undo-f-steps" data-act="untidy" data-f="f-steps">↩ Undo</button><span class="hint">mends lines broken mid-sentence</span></div><textarea id="f-steps" required placeholder="Heat the oven to 350°F.">' + esc((r.steps || []).join('\n')) + '</textarea></div>' +
     '<div class="row" style="align-items:flex-start"><div class="field grow"><label for="f-time">Total time</label><input type="text" id="f-time" value="' + esc(r.time) + '" placeholder="45 min"></div><div class="field grow"><label for="f-serv">Serves</label><input type="text" id="f-serv" value="' + esc(r.servings) + '" placeholder="4"></div></div>' +
     '<div class="field"><label for="f-tags">Tags <span class="hint">separated by commas</span></label><input type="text" id="f-tags" value="' + esc((r.tags || []).join(', ')) + '" placeholder="dinner, quick, holiday"></div>' +
@@ -773,9 +818,9 @@ const tidyBackup = {};
 function tidyField(id, kind) {
   const el = document.getElementById(id); tidyBackup[id] = el.value;
   let lines = el.value.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l && /[a-z]/i.test(l));
-  if (kind === 'ings') { const seen = {}; lines = lines.map(standardizeIngredient).filter(l => l.length <= 120 && !seen[l.toLowerCase()] && (seen[l.toLowerCase()] = 1)); }
+  if (kind === 'ings') { const seen = {}; lines = lines.map(standardizeIngredient).filter(l => l && l.length <= 120 && (isIngHeading(l) || (!seen[l.toLowerCase()] && (seen[l.toLowerCase()] = 1)))); }
   else {
-    lines = lines.map(l => l.replace(/^(step\s*)?\d+\s*[.):\-–]?\s*/i, '').trim()).filter(l => l.length > 2 && !/^step\s*\d*$/i.test(l));
+    lines = lines.map(l => polishText(l.replace(/^(step\s*)?\d+\s*[.):\-–]?\s*/i, '').trim())).filter(l => l.length > 2 && !/^step\s*\d*$/i.test(l));
     const merged = []; lines.forEach(l => { const p = merged[merged.length - 1]; if (p && !/[.!?:]$/.test(p) && /^[a-z]/.test(l)) merged[merged.length - 1] = p + ' ' + l; else merged.push(l); }); lines = merged;
   }
   el.value = lines.join('\n'); $('#undo-' + id).classList.remove('hidden'); toast('Tidied up. Tap Undo if it took too much.');
@@ -783,7 +828,7 @@ function tidyField(id, kind) {
 function saveForm() {
   const v = id => document.getElementById(id).value;
   const lines = id => v(id).split('\n').map(s => s.trim()).filter(Boolean);
-  const data = { title: v('f-title').trim() || 'Untitled recipe', ingredients: lines('f-ings').map(standardizeIngredient), steps: lines('f-steps'), tags: v('f-tags').split(',').map(s => s.trim().toLowerCase()).filter(Boolean), servings: v('f-serv').trim(), time: v('f-time').trim(), source: v('f-src').trim(), image: v('f-img').trim(), notes: v('f-notes').trim() };
+  const data = { title: v('f-title').trim() || 'Untitled recipe', ingredients: lines('f-ings').map(standardizeIngredient).filter(Boolean), steps: lines('f-steps').map(polishText).filter(Boolean), tags: v('f-tags').split(',').map(s => s.trim().toLowerCase()).filter(Boolean), servings: v('f-serv').trim(), time: v('f-time').trim(), source: v('f-src').trim(), image: v('f-img').trim(), notes: v('f-notes').trim() };
   if (editingId) { Object.assign(byId(editingId), data); save(); const id = editingId; editingId = null; draft = null; go('recipes'); openRecipe(id); toast('Changes saved ✓'); return; }
   const r = upgrade(Object.assign({ description: (draft && draft.description) || '' }, data, { createdAt: Date.now() }));
   db.recipes.push(r); save(); draft = null; ideaId = null; go('recipes'); openRecipe(r.id); toast('“' + r.title + '” is safe in the box ✓');
@@ -830,7 +875,13 @@ function scalerHtml(r) {
   if (base) { const n = Math.round(base * cur.factor); return '<div class="scaler">Serves <button data-act="serv" data-d="-1" aria-label="Fewer">−</button><b>' + n + '</b><button data-act="serv" data-d="1" aria-label="More">+</button>' + (cur.factor !== 1 ? '<button class="mini" data-act="serv-reset">reset</button>' : '') + '</div>'; }
   return '<div class="scaler">Make ' + [[0.5, '½×'], [1, '1×'], [2, '2×'], [3, '3×']].map(x => '<button class="chip' + (cur.factor === x[0] ? ' on' : '') + '" style="width:auto;height:auto;border-radius:999px;font-size:16px" data-act="mult" data-f="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
 }
-function ingsHtml(r) { return '<ul class="ings">' + (r.ingredients || []).map((i, k) => '<li class="' + (cur.got[k] ? 'got' : '') + '" data-act="got" data-k="' + k + '"><span class="box">' + (cur.got[k] ? '✓' : '') + '</span><span class="lt">' + esc(scaleLine(i, cur.factor)) + '</span></li>').join('') + '</ul>'; }
+// one ingredient list, used on the recipe page and in cooking mode; section headings are not tickable
+function ingListHtml(r, st, act) {
+  return '<ul class="ings">' + (r.ingredients || []).map((i, k) => isIngHeading(i)
+    ? '<li class="ing-h">' + esc(headingName(i)) + '</li>'
+    : '<li class="' + (st.got[k] ? 'got' : '') + '" data-act="' + act + '" data-k="' + k + '"><span class="box">' + (st.got[k] ? '✓' : '') + '</span><span class="lt">' + esc(capFirst(scaleLine(polishText(i), st.factor))) + '</span></li>').join('') + '</ul>';
+}
+function ingsHtml(r) { return ingListHtml(r, cur, 'got'); }
 function detailHtml(r) {
   const avg = avgRating(r);
   const src = r.source ? (/^https?:\/\//i.test(r.source) ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">' + esc(hostOf(r.source)) + '</a>' : esc(r.source)) : '';
@@ -841,14 +892,14 @@ function detailHtml(r) {
     '<div class="actions"><button class="btn cta" data-act="cook">👩‍🍳 Start cooking</button><button class="btn ghost" data-act="to-list">🛒 Add to list</button><button class="btn ghost" data-act="made">✓ I made this</button></div>' +
     '<div class="more-actions"><button class="btn ghost small" data-act="rate">★ Rate it</button><button class="btn ghost small" data-act="share-recipe">Share</button><button class="btn ghost small" data-act="edit">Edit</button><button class="btn ghost small" data-act="print">Print</button><button class="btn danger small" data-act="delete">Delete</button></div>' +
     '<div class="cols"><div class="card-paper"><h3>Ingredients</h3><div id="scaler">' + scalerHtml(r) + '</div><div id="ings">' + ingsHtml(r) + '</div></div>' +
-    '<div class="card-paper"><h3>Steps</h3><ol class="steps">' + (r.steps || []).map(s => '<li>' + esc(prettyFractions(s)) + '</li>').join('') + '</ol></div></div>' +
+    '<div class="card-paper"><h3>Steps</h3><ol class="steps">' + (r.steps || []).map(s => '<li>' + esc(prettyFractions(polishText(s))) + '</li>').join('') + '</ol></div></div>' +
     (r.notes ? '<div class="card-paper notes"><h3>Notes</h3><div class="hand">' + esc(r.notes).replace(/\n/g, '<br>') + '</div></div>' : '') +
     ((r.ratings || []).length ? '<div class="card-paper notes"><h3>Verdicts</h3><ul class="verdicts">' + r.ratings.slice().sort((a, b) => b.date - a.date).map(v => '<li><b class="stars">' + v.score + '/10</b> · ' + fmtDate(v.date) + (v.note ? ' · ' + esc(v.note) : '') + '</li>').join('') + '</ul></div>' : '') +
     '</div>';
 }
 function refreshIngs() { const r = byId(cur.id); $('#ings').innerHTML = ingsHtml(r); $('#scaler').innerHTML = scalerHtml(r); }
 function recipeText(r) {
-  return r.title + '\n\nIngredients\n' + (r.ingredients || []).map(i => '• ' + prettyFractions(i)).join('\n') + '\n\nSteps\n' + (r.steps || []).map((s, i) => (i + 1) + '. ' + s).join('\n') + (r.notes ? '\n\nNotes: ' + r.notes : '') + (r.source ? '\n\nFrom: ' + r.source : '') + '\n\n(from Mom’s Recipe Box)';
+  return r.title + '\n\nIngredients\n' + (r.ingredients || []).map(i => isIngHeading(i) ? '\n' + headingName(i) : '• ' + prettyFractions(polishText(i))).join('\n') + '\n\nSteps\n' + (r.steps || []).map((s, i) => (i + 1) + '. ' + s).join('\n') + (r.notes ? '\n\nNotes: ' + r.notes : '') + (r.source ? '\n\nFrom: ' + r.source : '') + '\n\n(from Mom’s Recipe Box)';
 }
 async function shareText(title, text) {
   try { if (navigator.share) { await navigator.share({ title: title, text: text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -890,13 +941,13 @@ function openCook(id) {
 }
 function renderCook() {
   const r = byId(cook.id); const el = $('#cook'); const n = (r.steps || []).length; const done = cook.i >= n;
-  const step = done ? '' : prettyFractions(r.steps[cook.i]);
+  const step = done ? '' : prettyFractions(polishText(r.steps[cook.i]));
   const timers = done ? [] : stepTimers(r.steps[cook.i]);
   el.innerHTML = '<div class="cook-top"><button class="ib" data-act="cook-close" aria-label="Close">✕</button><div class="t">' + esc(r.title) + '</div><button class="btn ghost small" data-act="cook-ings">' + (cook.ings ? 'Hide' : 'Ingredients') + '</button></div>' +
     '<div class="cook-dots">' + r.steps.map((s, k) => '<i class="' + (k === cook.i ? 'on' : k < cook.i ? 'past' : '') + '"></i>').join('') + '</div>' +
     '<div class="cook-main">' + (done ? '<div class="done-panel"><div class="e">🎉</div><div class="cook-step">All done. Enjoy!</div><p class="muted" style="margin:10px 0 18px">Mark it as made so the box remembers, and give it a score.</p><button class="btn" data-act="cook-made">✓ I made this</button></div>'
       : '<div class="cook-step-n">Step ' + (cook.i + 1) + ' of ' + n + '</div><div class="cook-step">' + esc(step) + '</div>' + (timers.length ? '<div class="cook-timers">' + timers.map(t => '<button data-act="timer" data-m="' + t.mins + '" data-l="' + esc(r.title + ': ' + t.label) + '">⏱ Start ' + esc(t.label) + ' timer</button>').join('') + '</div>' : '')) + '</div>' +
-    (cook.ings ? '<div class="cook-ings"><ul class="ings">' + (r.ingredients || []).map((i, k) => '<li class="' + (cook.got[k] ? 'got' : '') + '" data-act="cook-got" data-k="' + k + '"><span class="box">' + (cook.got[k] ? '✓' : '') + '</span><span class="lt">' + esc(scaleLine(i, cook.factor)) + '</span></li>').join('') + '</ul></div>' : '') +
+    (cook.ings ? '<div class="cook-ings">' + ingListHtml(r, cook, 'cook-got') + '</div>' : '') +
     '<div class="cook-bar"><button class="btn ghost" data-act="cook-prev"' + (cook.i === 0 ? ' disabled' : '') + '>‹ Back</button><button class="btn" data-act="cook-next"' + (done ? ' disabled' : '') + '>' + (cook.i === n - 1 ? 'Finish' : 'Next step ›') + '</button></div>';
 }
 function closeCook() { const el = $('#cook'); if (el) el.remove(); releaseAwake(); const id = cook && cook.id; cook = null; document.body.style.overflow = ''; if (id) { openRecipe(id); } }
@@ -1030,7 +1081,7 @@ const ACT = {
   mult: t => { cur.factor = +t.dataset.f; refreshIngs(); },
   got: t => { const k = t.dataset.k; cur.got[k] = !cur.got[k]; refreshIngs(); },
   cook: () => openCook(cur.id),
-  'to-list': () => { const r = byId(cur.id); const items = (r.ingredients || []).filter(i => !isStaple(i)).map(i => scaleLine(i, cur.factor)); const n = addToList(items, r.title); toast(n ? n + ' ingredient' + (n === 1 ? '' : 's') + ' added to the shopping list' : 'Those are already on the list'); },
+  'to-list': () => { const r = byId(cur.id); const items = (r.ingredients || []).filter(i => !isIngHeading(i) && !isStaple(i)).map(i => scaleLine(polishText(i), cur.factor)); const n = addToList(items, r.title); toast(n ? n + ' ingredient' + (n === 1 ? '' : 's') + ' added to the shopping list' : 'Those are already on the list'); },
   made: () => madeIt(cur.id),
   rate: () => rateModal(cur.id, false),
   edit: () => { const r = byId(cur.id); editingId = r.id; draft = upgradeDraft(r); closeOverlay(); view = 'form'; renderNav(); $('#main').innerHTML = viewForm(); window.scrollTo(0, 0); },
