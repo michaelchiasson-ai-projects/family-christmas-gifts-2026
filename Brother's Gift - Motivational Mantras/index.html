@@ -249,12 +249,88 @@ body.in-gallery { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .wq.flick { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .glitch { animation: none; } .qcard { transition: none; } }
+.linkbtn { background: none; border: 0; color: #9aa0b8; font: 700 11px var(--mono); letter-spacing: .5px; text-decoration: underline; padding: 6px 0; }
+/* Training Arc */
+.arcpick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+@media (min-width: 560px) { .arcpick { grid-template-columns: repeat(3, 1fr); } }
+.arcm { text-align: left; background: var(--panel); border: 1px solid var(--line); padding: 11px 12px; clip-path: var(--cut); }
+.arcm b { display: block; font: 800 16px var(--cond); color: #fff; text-shadow: 0 0 8px var(--acc); }
+.arcm span { display: block; font: 600 12px var(--sans); color: #b8bccc; margin-top: 2px; }
+.arcm.on { border-color: var(--acc); box-shadow: 0 0 14px -2px var(--acc), inset 0 0 0 1px var(--acc); }
+.arclen { display: flex; width: 100%; margin: 4px 0 8px; }
+.arcstep { font: 700 12px var(--mono); letter-spacing: 1.5px; color: var(--cy); margin: 22px 0 8px; } .arcstep span { color: #ff2a6d; margin-right: 6px; } .arcstep em { color: #9aa0b8; font-style: normal; letter-spacing: 0; }
+.arcdays { padding: 0 !important; display: flex; } .arcdays input { width: 100%; min-width: 64px; background: transparent; border: 0; color: inherit; font: inherit; text-align: center; padding: 9px 4px; }
+.arcdays input::placeholder { color: inherit; opacity: .8; }
+.arcwarn { color: #ff6b6b; font: 600 13px var(--mono); margin: 0 0 6px; }
+.arcmis { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.arcmi { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 8px 8px 8px 12px; }
+.arcmi .n { font: 800 14px var(--mono); color: var(--acc, var(--yel)); min-width: 18px; } .arcmi { border-left: 3px solid var(--acc, var(--line)); } .arcmi .t { flex: 1; color: #fff; font: 600 15px/1.35 var(--sans); }
+.arcmi .x { width: 34px; height: 34px; background: transparent; border: 1px solid var(--line); color: #b8bccc; font-size: 14px; flex: none; } .arcmi .x[disabled] { opacity: .3; }
+.arcempty { color: #9aa0b8; font: 600 13px var(--mono); padding: 10px 0; }
+.arcadd { display: flex; gap: 8px; } .arcadd input { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); color: #fff; padding: 12px; font: 15px var(--sans); }
+.arcideas { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; } .arcideas > span { width: 100%; font: 700 11px var(--mono); letter-spacing: 1px; color: #9aa0b8; }
+.chipb { background: transparent; border: 1px dashed var(--line); color: #d6d9e6; font: 600 13px var(--sans); padding: 6px 10px; text-align: left; }
+.chipb:hover { border-color: var(--cy); color: #fff; }
+.arcday { background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; }
+.arcdrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; flex-wrap: wrap; } .arcdrow > span { font: 700 12px var(--mono); letter-spacing: 1px; color: #b8bccc; text-transform: uppercase; }
+.arcpd .segb, .arcord .segb { min-width: 40px; } .arcpd .segb[disabled] { opacity: .3; }
+.arcm-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; } .arcm-row + .arcm-row { border-top: 1px dashed rgba(255,255,255,.12); }
+.arcm-row p { flex: 1; margin: 0; } .arcm-row.got p { color: #8b90a3; text-decoration: line-through; }
+.arctick { width: 30px; height: 30px; flex: none; border: 2px solid var(--acc, var(--cy)); background: transparent; color: #0b0c14; font-weight: 900; }
+.arcm-row.got .arctick { background: var(--acc, var(--cy)); }
+.arcswap { width: 34px; height: 34px; flex: none; border: 1px solid var(--line); background: transparent; color: #d6d9e6; font-size: 17px; }
+.arcswap:hover { border-color: var(--acc, var(--cy)); color: #fff; }
+.bmodes { margin: 0 0 10px; } .bmodes small { opacity: .65; font-size: 11px; margin-left: 2px; }
+.btoph { font: 700 13px var(--mono); letter-spacing: 1.5px; color: var(--cy); margin: 4px 0 10px; text-transform: uppercase; }
+.arcclear { display: block; margin: 12px auto 0; }
+.resets { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.btn.danger { background: #d42f3c; color: #fff; border-color: #ff5a64; box-shadow: 0 0 14px rgba(212,47,60,.45); } .btn.danger:hover { background: #b8232f; }
+.resets .btn, .resets #reset { margin-top: 0; }
+.mbtns .btn.danger { background: #c9323a; color: #fff; border-color: #c9323a; }
+.arcedit { width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); color: #fff; padding: 10px; font: 15px/1.5 var(--sans); margin: 8px 0 12px; }
+.btn[disabled] { opacity: .45; }
+.arch { font: 700 12px var(--mono); color: var(--cy); letter-spacing: 1px; margin: 26px 0 8px; }
+.arcpast { border-left: 3px solid var(--acc); background: var(--panel); padding: 9px 12px; margin: 6px 0; }
+.arcpast b { display: block; font: 800 15px var(--cond); color: #fff; } .arcpast span { font: 600 12px var(--mono); color: #b8bccc; }
+.arctop { display: flex; justify-content: space-between; font: 700 11.5px var(--mono); letter-spacing: 1px; color: var(--acc); text-shadow: 0 0 8px var(--acc); margin-bottom: 10px; }
+.arcdots { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+.arcdots i { flex: 1 0 14px; max-width: 26px; height: 7px; background: rgba(255,255,255,.1); }
+.arcdots i.part { background: linear-gradient(90deg, var(--acc) 50%, rgba(255,255,255,.1) 50%); }
+.arcdots i.done { background: var(--acc); box-shadow: 0 0 6px var(--acc); } .arcdots i.miss { background: rgba(255,90,90,.35); } .arcdots i.now { outline: 1px solid #fff; outline-offset: 1px; }
+.arcq { border-color: var(--acc); } .arcq blockquote { font-size: 1.18em; }
+.arcact { margin: 14px 0; background: rgba(7,7,12,.82); border: 1px dashed var(--acc); padding: 14px 16px; }
+.arclbl { font: 700 11px var(--mono); letter-spacing: 1.5px; color: var(--acc); margin-bottom: 4px; }
+.arcact p { margin: 0; font: 600 16px/1.45 var(--sans); color: #fff; }
+.arcnote { width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); color: #fff; padding: 12px; font: 15px var(--sans); margin-bottom: 10px; }
+.arcok { font: 700 14px var(--mono); color: var(--acc); padding: 12px 0 4px; text-shadow: 0 0 8px var(--acc); }
+.arcfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font: 600 12px var(--mono); color: #b8bccc; }
+.arcend { text-align: center; border: 1px solid var(--acc); background: rgba(7,7,12,.88); padding: 26px 18px; clip-path: var(--cut); box-shadow: 0 0 30px -8px var(--acc); }
+.arcend-k { font: 700 12px var(--mono); letter-spacing: 2px; color: var(--acc); }
+.arcend-t { font: 900 38px var(--cond); color: #fff; margin: 6px 0; }
+.arcend-n { font: 800 20px var(--cond); color: var(--acc); text-shadow: 0 0 10px var(--acc); }
+.arcend-s { font: 700 15px var(--mono); color: #fff; margin: 12px 0 6px; } .arcend-s span { color: var(--yel); }
+.arcnotes { text-align: left; margin: 14px 0; } .arcnotes div { font: 14px var(--sans); color: #e6e8f2; padding: 6px 0; border-top: 1px solid var(--line); } .arcnotes span { font: 700 11px var(--mono); color: var(--acc); margin-right: 6px; }
+/* Quote Battles */
+.qbattle { border-color: rgba(255,42,109,.6); } .qbattle b { color: #ff2a6d; }
+.bpair { display: grid; gap: 10px; margin: 12px 0; }
+@media (min-width: 620px) { .bpair { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+.bcard { text-align: left; background: var(--panel); border: 1px solid var(--line); padding: 16px; clip-path: var(--cut); display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.bcard:hover { border-color: var(--cy); } .bcard.won { border-color: var(--yel); box-shadow: 0 0 20px -4px var(--yel); transform: scale(1.02); }
+.bcard blockquote { margin: 0; color: #fff; font: 600 16px/1.45 var(--sans); }
+.bmeta { font: 700 10.5px var(--mono); letter-spacing: 1px; color: var(--cy); } .bwho { font: 600 13px var(--sans); color: #b8bccc; }
+.bvs { align-self: center; justify-self: center; font: 900 20px var(--cond); color: #ff2a6d; text-shadow: 0 0 10px #ff2a6d; }
+.bbar { display: flex; gap: 8px; } .bbar .btn { flex: 1; }
+.btop { list-style: none; padding: 0; margin: 10px 0 16px; }
+.btop li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.brank { font: 900 22px var(--cond); color: var(--yel); min-width: 26px; text-shadow: 0 0 8px rgba(252,238,10,.5); }
+.btext { color: #fff; font: 600 15px/1.4 var(--sans); }
 </style>
 </head>
 <body>
 <main id="main"></main>
 <nav class="tabs">
   <button class="tab on" data-tab="home"><span class="ti">◈</span>MOODS</button>
+  <button class="tab" data-tab="arc"><span class="ti">▲</span>ARC</button>
   <button class="tab" data-tab="quiz"><span class="ti">◇</span>QUIZ</button>
   <button class="tab" data-tab="saved"><span class="ti">♥</span>SAVED</button>
   <button class="tab" data-tab="about"><span class="ti">✎</span>ABOUT</button>
@@ -1288,9 +1364,10 @@ QUOTES.push(
   const S = {
     source: load('source', 'both'), favs: load('favs', []), seen: load('seen', []), notes: load('notes', {}),
     custom: load('custom', []), streak: load('streak', { last: null, count: 0, best: 0 }), quizBest: load('quizBest', {}),
-    echoes: load('echoes', 0), nightOwl: load('nightOwl', false), badges: load('badges', [])
+    echoes: load('echoes', 0), nightOwl: load('nightOwl', false), badges: load('badges', []),
+    arc: load('arc', null), arcs: load('arcs', []), battles: load('battles', { r: {}, n: 0 }), bmode: load('bmode', null)
   };
-  function persist() { ['source', 'favs', 'seen', 'notes', 'custom', 'streak', 'quizBest', 'echoes', 'nightOwl', 'badges'].forEach(function (k) { save(k, S[k]); }); }
+  function persist() { ['source', 'favs', 'seen', 'notes', 'custom', 'streak', 'quizBest', 'echoes', 'nightOwl', 'badges', 'arc', 'arcs', 'battles', 'bmode'].forEach(function (k) { save(k, S[k]); }); }
 
   // ---------- quote library ----------
   let QUOTES = [];
@@ -1342,7 +1419,10 @@ QUOTES.push(
     { id: 'echo', name: 'Echo Hunter', desc: 'Follow 10 echoes', test: function () { return S.echoes >= 10; } },
     { id: 'scribe', name: 'Scribe', desc: 'Write 5 journal entries', test: function () { return Object.keys(S.notes).length >= 5; } },
     { id: 'owl', name: 'Night Owl', desc: 'Open the app between midnight and 4 a.m.', test: function () { return S.nightOwl; } },
-    { id: 'maker', name: 'Quote Smith', desc: 'Add a quote of your own', test: function () { return S.custom.length >= 1; } }
+    { id: 'maker', name: 'Quote Smith', desc: 'Add a quote of your own', test: function () { return S.custom.length >= 1; } },
+    { id: 'arc1', name: 'Arc Cleared', desc: 'Finish a Training Arc', test: function () { return S.arcs.length >= 1; } },
+    { id: 'arcf', name: 'Main Character', desc: 'Finish a 14 or 30-day arc without missing a day', test: function () { return S.arcs.some(function (a) { return a.len >= 14 && a.done >= a.len; }); } },
+    { id: 'judge', name: 'The Judge', desc: 'Vote in 50 quote battles', test: function () { return S.battles.n >= 50; } }
   ];
   function checkBadges() {
     BADGES.forEach(function (b) { if (S.badges.indexOf(b.id) < 0 && b.test()) { S.badges.push(b.id); persist(); toast('<b>Badge unlocked</b> ' + esc(b.name)); } });
@@ -1539,8 +1619,9 @@ QUOTES.push(
     $$('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); });
     document.body.classList.toggle('in-quote', false);
     document.body.classList.toggle('page-tab', t !== 'home');
-    ['home', 'quiz', 'saved', 'about'].forEach(function (x) { document.body.classList.toggle('tab-' + x, x === t); });
-    ({ home: renderHome, quiz: renderQuiz, saved: renderSaved, about: renderAbout })[t]();
+    ['home', 'arc', 'quiz', 'saved', 'about'].forEach(function (x) { document.body.classList.toggle('tab-' + x, x === t); });
+    if (t === 'quiz') { battle = null; }
+    ({ home: renderHome, arc: renderArc, quiz: renderQuiz, saved: renderSaved, about: renderAbout })[t]();
     window.scrollTo(0, 0);
   }
   function sourceSeg(cls) {
@@ -1721,8 +1802,9 @@ QUOTES.push(
       main.innerHTML = '<div class="page"><h2>// QUIZ</h2><p class="muted">Ten rounds. Your best scores are kept.</p>' +
         '<button class="qmode" data-qm="side"><b>History or Anime?</b><span>A quote appears. Was it said by a real person or an anime character?</span><em>Best: ' + (S.quizBest.side || 0) + '/10</em></button>' +
         '<button class="qmode" data-qm="who"><b>Who Said It?</b><span>Pick the speaker from four choices.</span><em>Best: ' + (S.quizBest.who || 0) + '/10</em></button>' +
-        '<button class="qmode" data-qm="mood"><b>Name That Mood</b><span>Which of the twelve moods does this quote live in?</span><em>Best: ' + (S.quizBest.mood || 0) + '/10</em></button></div>';
-      $$('[data-qm]', main).forEach(function (b) { b.addEventListener('click', function () { startQuiz(b.dataset.qm); }); });
+        '<button class="qmode" data-qm="mood"><b>Name That Mood</b><span>Which of the twelve moods does this quote live in?</span><em>Best: ' + (S.quizBest.mood || 0) + '/10</em></button>' +
+        '<button class="qmode qbattle" data-qm="battle"><b>Quote Battles</b><span>Two quotes, one winner. History, Anime or Both, each with its own top 10.</span><em>' + S.battles.n + ' votes so far</em></button></div>';
+      $$('[data-qm]', main).forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.qm === 'battle') { renderBattle(); window.scrollTo(0, 0); } else startQuiz(b.dataset.qm); }); });
       return;
     }
     const r = quiz.rounds[quiz.i]; const q = r.q;
@@ -1765,6 +1847,257 @@ QUOTES.push(
     });
     quiz = { mode: mode, rounds: rounds, i: 0, score: 0, answered: false, pick: null };
     renderQuiz();
+  }
+
+  // ---------- Training Arc: a 7, 14 or 30-day challenge built around one mood ----------
+  const ARC_ACTIONS = {
+    rise: ['Be up 20 minutes earlier than usual and spend them on yourself, no phone.', 'Write down one thing you are looking forward to this week.', 'Make your bed and open the curtains before anything else.', 'Text someone good morning for no reason.', 'Take a 10-minute walk before noon.', 'Start the day with water before coffee.', 'Write one sentence about who you want to be by the end of this arc.', 'Do one small thing today that future you will thank you for.'],
+    lockin: ['Pick the one task you have been avoiding and give it 25 uninterrupted minutes.', 'Put your phone in another room for one focused hour.', 'Write tomorrow’s top three tasks before bed tonight.', 'Finish something you started instead of starting something new.', 'Do your hardest task first, before checking messages.', 'Clear one small backlog: an inbox, a drawer, a to-do list.', 'Train for 30 minutes, even if it’s light.', 'Track exactly how you spend two hours today.'],
+    never: ['Go back to something you quit and give it one more honest attempt.', 'When you want to stop today, do five more minutes.', 'Write down a time you came back from a setback.', 'Do the rep you don’t want to do: one extra set, page or lap.', 'Ask for help with something you are stuck on.', 'Break your hardest goal into a step you can finish today.', 'Show up even if today you can only give 60%.', 'Write what you would tell a friend who wanted to quit, then read it to yourself.'],
+    fire: ['Do one thing today that makes you a little nervous.', 'Say the honest thing you have been holding back, kindly.', 'Start a conversation with someone new.', 'Volunteer for the task nobody wants.', 'Post, share or show something you made.', 'Ask a question in a room where you’d usually stay quiet.', 'Make a decision you have been putting off.', 'Try something you are bad at, on purpose, for 15 minutes.'],
+    dark: ['Get outside for 15 minutes of daylight.', 'Message one person you trust, even just to say hi.', 'Do one small kind thing for your body: a meal, a shower, a stretch.', 'Write down three things that went okay today, however small.', 'Put on a song that has carried you before.', 'Go to bed 30 minutes earlier tonight.', 'Name the feeling out loud or on paper. It helps.', 'Do one five-minute task and let that count as a win.'],
+    still: ['Sit for five minutes with no input: no phone, no music.', 'Take ten slow breaths before your next hard thing.', 'Eat one meal today without a screen.', 'Walk somewhere without headphones and notice three things.', 'Tidy one surface completely.', 'Turn off notifications for the evening.', 'Write down what is actually in your control right now.', 'Stretch for ten minutes before bed.'],
+    bonds: ['Call a family member instead of texting.', 'Tell a friend specifically what you appreciate about them.', 'Make plans with someone you have not seen in a while.', 'Help someone with something without being asked.', 'Ask someone how they are really doing, and listen.', 'Send an old photo to the people in it.', 'Thank someone who helped you get where you are.', 'Spend an hour with someone with your phone put away.'],
+    dream: ['Write your five-year goal in one sentence.', 'Spend 30 minutes learning a skill your future needs.', 'Find someone already doing what you want and study one thing they did.', 'Save or invest a small amount toward something big.', 'Write the first step of a project you keep imagining.', 'Read 20 pages of something that makes you think bigger.', 'Plan one concrete action for next week toward the long game.', 'Write what success looks like, so you’ll know it when you see it.'],
+    heart: ['Do something thoughtful for someone you love, unannounced.', 'Write a short note to someone who matters to you.', 'Plan a small date, outing or surprise.', 'Notice and say one thing you admire about someone today.', 'Put your phone down and give someone your full attention.', 'Do one kind thing for yourself, the way you would for them.', 'Reach out first today.', 'Write down what you want from love, in your own words.'],
+    mind: ['Solve a puzzle, play a strategy game or learn one new opening.', 'Before a decision today, write the two best arguments against it.', 'Read about a battle, a chess game or a business move and find the key choice.', 'Plan your day the night before, like moves on a board.', 'Learn one new fact and explain it to someone.', 'Spot one assumption you make every day and question it.', 'Think three steps ahead on a problem you are facing.', 'Spend 20 minutes on something hard enough to make you think.'],
+    rebel: ['Do one thing today your way, not the expected way.', 'Drop one habit that exists only because everyone else does it.', 'Make something with no audience in mind.', 'Say no to one thing you don’t want to do.', 'Try a route, a meal or a style you have never tried.', 'Write the rule you’d break if no one judged you.', 'Spend an hour on something just because you love it.', 'Unfollow three accounts that make you feel worse.'],
+    count: ['Do one thing today you will still remember in a year.', 'Call someone you’d regret not calling.', 'Go somewhere new nearby, even for 20 minutes.', 'Write down what you want this year to have been about.', 'Spend an evening fully offline.', 'Finish the day by writing one good moment from it.', 'Say yes to something you’d normally skip.', 'Watch a sunrise or a sunset, start to finish.']
+  };
+  function dayNum(iso) { const p = iso.split('-').map(Number); return Math.round(new Date(p[0], p[1] - 1, p[2]).getTime() / 864e5); }
+  function arcDay(a) { return dayNum(today()) - dayNum(a.start); }   // 0 on the first day
+  function seeded(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function arcPlan(a) {
+    if (a._plan) return a._plan;
+    const rnd = seeded(hashStr(a.mood + a.start + a.len));
+    const qs = BASE.filter(function (q) { return q.mood === a.mood; }).map(function (q) { return q.key; });
+    for (let i = qs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = qs[i]; qs[i] = qs[j]; qs[j] = t; }
+    const acts = ARC_ACTIONS[a.mood].map(function (x, i) { return i; });
+    for (let i = acts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = acts[i]; acts[i] = acts[j]; acts[j] = t; }
+    Object.defineProperty(a, '_plan', { value: { q: qs, act: acts }, enumerable: false });
+    return a._plan;
+  }
+  function arcQuote(a, d) { const p = arcPlan(a); return byKey(p.q[d % p.q.length]); }
+  // his own missions rotate in the order he wrote them; older arcs without any use the mood's built-in list
+  function arcAction(a, d) { if (a.missions && a.missions.length) return a.missions[d % a.missions.length]; const p = arcPlan(a); return ARC_ACTIONS[a.mood][p.act[d % p.act.length]]; }
+  // Several missions a day: taken in his order (wrapping round), or shuffled fresh each day. A swapped mission overrides its slot for that day only.
+  function arcList(a) { return a.missions && a.missions.length ? a.missions : ARC_ACTIONS[a.mood]; }
+  function arcMissions(a, d) {
+    const L = arcList(a), n = Math.min(a.perDay || 1, L.length), out = [];
+    if (!a.missions || !a.missions.length) out.push(arcAction(a, d));
+    else if (a.order === 'shuffle') { const idx = L.map(function (_, i) { return i; }), rnd = seeded(hashStr(a.start + ':' + d)); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; } idx.slice(0, n).forEach(function (i) { out.push(L[i]); }); }
+    else for (let k = 0; k < n; k++) out.push(L[(d * n + k) % L.length]);
+    const sw = (a.swap || {}); return out.map(function (t, k) { return sw[d + ':' + k] || t; });
+  }
+  // the next mission for a slot: his others first, then the mood's ideas, skipping anything already on today's list
+  function arcSwap(a, d, k) {
+    const cur = arcMissions(a, d), pool = arcList(a).concat(ARC_ACTIONS[a.mood]).filter(function (t, i, arr) { return arr.indexOf(t) === i; });
+    const free = pool.filter(function (t) { return cur.indexOf(t) < 0; }); if (!free.length) return false;
+    const at = pool.indexOf(cur[k]); let next = free[0];
+    for (let s2 = 1; s2 <= pool.length; s2++) { const t = pool[(at + s2) % pool.length]; if (free.indexOf(t) >= 0) { next = t; break; } }
+    a.swap = a.swap || {}; a.swap[d + ':' + k] = next; return true;
+  }
+  function arcTitle(a) { return a.name || (MOOD[a.mood].name + ' Arc'); }
+  function arcDone(a) { return Object.keys(a.log).filter(function (k) { return a.log[k].done; }).length; }
+  function finishArc(a) {
+    const done = arcDone(a);
+    S.arcs.push({ mood: a.mood, len: a.len, start: a.start, done: done, end: today(), name: a.name || '' });
+    S.arc = null; persist(); checkBadges();
+    return done;
+  }
+  let arcPick = { mood: null, len: 14, custom: '', missions: [], draft: '', name: '', perDay: 1, order: 'list' };
+  function arcPlanLine(count, pd, order) {
+    if (!count) return 'Add missions above, then choose how many to take on each day.';
+    if (pd === 1) return order === 'shuffle' ? 'One mission a day, picked at random from your ' + count + '.' : 'One mission a day, in the order you listed them' + (count > 1 ? ', starting over after the last.' : '.');
+    return pd + ' missions a day, ' + (order === 'shuffle' ? 'a fresh random mix each day' : 'taken in your order and wrapping round') + '.';
+  }
+  function renderArc() {
+    const main = $('#main'); const a = S.arc;
+    let h = '<div class="page arc">';
+    if (!a) {
+      const P = arcPick, lenOk = P.len >= 3 && P.len <= 90, ready = P.mood && P.missions.length && lenOk;
+      h += '<h2>// TRAINING ARC</h2><p class="muted">Build your own arc. Pick the mood its quotes come from, how long it runs, and the missions you will hold yourself to. Every day brings one quote and one mission. Check in when it’s done.</p>';
+      h += '<div class="arcstep"><span>01</span> MOOD</div><div class="arcpick">' + MOODS.map(function (m) { return '<button class="arcm' + (P.mood === m.id ? ' on' : '') + '" data-am="' + m.id + '" style="--acc:' + m.accent + '"><b>' + esc(m.name) + '</b><span>' + esc(m.tag) + '</span></button>'; }).join('') + '</div>';
+      h += '<div class="arcstep"><span>02</span> LENGTH</div><div class="seg center arclen">' + [7, 14, 30].map(function (n) { return '<button class="segb' + (!P.custom && P.len === n ? ' on' : '') + '" data-al="' + n + '">' + n + ' DAYS</button>'; }).join('') +
+        '<label class="segb arcdays' + (P.custom ? ' on' : '') + '"><input id="arcdays" type="number" inputmode="numeric" min="3" max="90" placeholder="Custom" value="' + esc(P.custom) + '" aria-label="Custom number of days"></label></div>';
+      if (P.custom && !lenOk) h += '<p class="arcwarn">Pick between 3 and 90 days.</p>';
+      h += '<div class="arcstep"><span>03</span> YOUR MISSIONS</div><p class="muted small">Add one mission to do every day, or several to rotate through in order. Make them yours: “Gym before work”, “Read 20 pages”, “No phone after 11”.</p>';
+      h += '<div class="arcmis"' + (P.mood ? ' style="--acc:' + MOOD[P.mood].accent + '"' : '') + '>' + (P.missions.length ? P.missions.map(function (t, i) { return '<div class="arcmi"><span class="n">' + (i + 1) + '</span><span class="t">' + esc(t) + '</span><button class="x" data-up="' + i + '" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button class="x" data-rm="' + i + '" aria-label="Remove">✕</button></div>'; }).join('') : '<div class="arcempty">No missions yet.</div>') + '</div>';
+      h += '<div class="arcadd"><input id="arcnew" maxlength="120" placeholder="Type a mission and press Add" value="' + esc(P.draft) + '"><button class="btn primary" id="arcaddb">Add</button></div>';
+      if (P.mood) h += '<div class="arcideas"><span>IDEAS FOR ' + esc(MOOD[P.mood].name).toUpperCase() + ':</span>' + ARC_ACTIONS[P.mood].filter(function (t) { return P.missions.indexOf(t) < 0; }).map(function (t) { return '<button class="chipb" data-idea="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join('') + '</div>';
+      const pd = Math.max(1, P.perDay || 1);
+      h += '<div class="arcstep"><span>04</span> EACH DAY</div><div class="arcday"><div class="arcdrow"><span>Missions per day</span><div class="seg arcpd">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="segb' + (pd === n ? ' on' : '') + '" data-pd="' + n + '"' + (n > Math.max(1, P.missions.length) ? ' disabled' : '') + '>' + n + '</button>'; }).join('') + '</div></div>' +
+        '<div class="arcdrow"><span>Order</span><div class="seg arcord">' + [['list', 'My order'], ['shuffle', 'Shuffled']].map(function (o) { return '<button class="segb' + ((P.order || 'list') === o[0] ? ' on' : '') + '" data-ord="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+        '<p class="muted small">' + arcPlanLine(P.missions.length, pd, P.order) + ' You can swap any mission for a different one on the day.</p></div>';
+      h += '<div class="arcstep"><span>05</span> NAME IT <em>(optional)</em></div><input class="arcnote" id="arcname" maxlength="40" placeholder="' + esc(P.mood ? MOOD[P.mood].name + ' Arc' : 'e.g. Winter Grind Arc') + '" value="' + esc(P.name) + '">';
+      h += '<button class="btn primary big" id="arcgo"' + (ready ? '' : ' disabled') + '>' + (!P.mood ? 'Choose a mood' : !P.missions.length ? 'Add at least one mission' : !lenOk ? 'Pick a length' : 'Begin: ' + esc(P.name || MOOD[P.mood].name + ' Arc')) + '</button>';
+      if (S.arcs.length) {
+        h += '<h3 class="arch">// COMPLETED ARCS</h3><div class="arclist">' + S.arcs.slice().reverse().map(function (x) {
+          return '<div class="arcpast" style="--acc:' + MOOD[x.mood].accent + '"><b>' + esc(x.name || MOOD[x.mood].name + ' Arc') + '</b><span>' + x.len + ' days · ' + x.done + ' checked in' + (x.done >= x.len ? ' · flawless' : '') + '</span></div>';
+        }).join('') + '</div><button class="linkbtn arcclear" id="arcclear">Clear completed arcs</button>';
+      }
+      h += '</div>'; main.innerHTML = h;
+      const cl = $('#arcclear', main); if (cl) cl.addEventListener('click', function () {
+        const n = S.arcs.length, ov = sheet('<div class="mt">// CLEAR ARCS</div><p>Remove all ' + n + ' completed arc' + (n === 1 ? '' : 's') + ' from this list? Your badges stay.</p><div class="mbtns"><button class="btn ghost close">Keep them</button><button class="btn primary go">Clear</button></div>');
+        $('.close', ov).addEventListener('click', function () { ov.remove(); });
+        $('.go', ov).addEventListener('click', function () { S.arcs = []; persist(); ov.remove(); renderArc(); toast('Completed arcs cleared'); });
+      });
+      const keepScroll = function (fn) { return function () { const y = window.scrollY; fn.apply(this, arguments); renderArc(); window.scrollTo(0, y); }; };
+      $$('[data-am]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { P.mood = b.dataset.am; })); });
+      $$('[data-al]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { P.len = +b.dataset.al; P.custom = ''; })); });
+      const days = $('#arcdays', main);
+      // typing a custom length updates in place (no redraw), so moving on to the next box keeps focus
+      days.addEventListener('input', function () {
+        P.custom = days.value.replace(/\D/g, '').slice(0, 2); P.len = +P.custom || 14;
+        $$('[data-al]', main).forEach(function (b) { b.classList.toggle('on', !P.custom && +b.dataset.al === P.len); });
+        days.parentNode.classList.toggle('on', !!P.custom);
+        const ok = P.len >= 3 && P.len <= 90, g = $('#arcgo', main); g.disabled = !(P.mood && P.missions.length && ok);
+        g.textContent = !P.mood ? 'Choose a mood' : !P.missions.length ? 'Add at least one mission' : !ok ? 'Pick between 3 and 90 days' : 'Begin: ' + (P.name.trim() || MOOD[P.mood].name + ' Arc');
+      });
+      $$('[data-rm]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { P.missions.splice(+b.dataset.rm, 1); P.perDay = Math.min(P.perDay || 1, Math.max(1, P.missions.length)); })); });
+      $$('[data-pd]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { P.perDay = +b.dataset.pd; })); });
+      $$('[data-ord]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { P.order = b.dataset.ord; })); });
+      $$('[data-up]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { const i = +b.dataset.up; if (i) { const t = P.missions[i]; P.missions[i] = P.missions[i - 1]; P.missions[i - 1] = t; } })); });
+      $$('[data-idea]', main).forEach(function (b) { b.addEventListener('click', keepScroll(function () { if (P.missions.length < 30) P.missions.push(b.dataset.idea); })); });
+      const nw = $('#arcnew', main), add = function () { const t = nw.value.trim(); if (!t) return; if (P.missions.length < 30) P.missions.push(t); P.draft = ''; const y = window.scrollY; renderArc(); window.scrollTo(0, y); const n2 = $('#arcnew'); if (n2) n2.focus(); };
+      nw.addEventListener('input', function () { P.draft = nw.value; });
+      nw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+      $('#arcaddb', main).addEventListener('click', add);
+      const nm = $('#arcname', main); nm.addEventListener('input', function () { P.name = nm.value; const g = $('#arcgo', main); if (!g.disabled) g.textContent = 'Begin: ' + (P.name.trim() || MOOD[P.mood].name + ' Arc'); });
+      const go = $('#arcgo', main); if (go) go.addEventListener('click', function () {
+        if (!(P.mood && P.missions.length && P.len >= 3 && P.len <= 90)) return;
+        S.arc = { mood: P.mood, len: P.len, start: today(), log: {}, missions: P.missions.slice(), name: P.name.trim(), perDay: Math.min(P.perDay || 1, P.missions.length), order: P.order || 'list', swap: {} }; persist();
+        arcPick = { mood: null, len: 14, custom: '', missions: [], draft: '', name: '', perDay: 1, order: 'list' }; renderArc(); window.scrollTo(0, 0);
+      });
+      return;
+    }
+    const m = MOOD[a.mood]; const d = arcDay(a);
+    if (d >= a.len) { arcEnding(a); return; }
+    const q = arcQuote(a, d), list = arcMissions(a, d), entry = a.log[d] || {}, got = entry.got || (entry.done ? list.map(function (_, k) { return k; }) : []), multi = list.length > 1;
+    h += '<div class="arcwrap" style="--acc:' + m.accent + '"><div class="arctop"><span>// ' + esc(arcTitle(a)).toUpperCase() + '</span><span>EPISODE ' + (d + 1) + ' / ' + a.len + '</span></div>';
+    h += '<div class="arcdots">' + Array.from({ length: a.len }, function (_, i) { const e = a.log[i]; return '<i class="' + (i === d ? 'now ' : '') + (e && e.done ? 'done' : e && e.got && e.got.length ? 'part' : i < d ? 'miss' : '') + '"></i>'; }).join('') + '</div>';
+    h += '<div class="qzcard arcq"><blockquote>“' + esc(q.text) + '”</blockquote><div class="qzreveal">' + esc(q.who) + ' · ' + esc(q.type === 'anime' ? q.series : q.src) + '</div></div>';
+    h += '<div class="arcact"><div class="arclbl">TODAY’S MISSION' + (multi ? 'S · ' + got.length + ' / ' + list.length : '') + '</div>' + list.map(function (t, k) {
+      const ok = got.indexOf(k) >= 0;
+      return '<div class="arcm-row' + (ok ? ' got' : '') + '">' + (multi ? '<button class="arctick" data-tick="' + k + '"' + (entry.done ? ' disabled' : '') + ' aria-label="Mark done">' + (ok ? '✓' : '') + '</button>' : '') + '<p>' + esc(t) + '</p>' +
+        (entry.done || ok ? '' : '<button class="arcswap" data-swap="' + k + '" title="Swap for a different mission today" aria-label="Swap this mission">↻</button>') + '</div>';
+    }).join('') + '</div>';
+    if (entry.done) h += '<div class="arcok">✓ Checked in' + (entry.note ? ': “' + esc(entry.note) + '”' : '') + '</div><p class="muted center">Come back tomorrow for episode ' + (d + 2 <= a.len ? d + 2 : a.len) + '.</p>';
+    else h += '<input class="arcnote" id="arcnote" maxlength="140" placeholder="One line about how it went (optional)" value="' + esc(entry.note || '') + '"><button class="btn primary big" id="arcdone"' + (multi && got.length < list.length ? ' disabled' : '') + '>' + (multi ? (got.length < list.length ? 'Tick off all ' + list.length + ' to clear the day' : 'Day complete') : 'Mission complete') + '</button>';
+    h += '<div class="arcfoot"><span>' + arcDone(a) + ' of ' + (d + 1) + ' days checked in</span><span><button class="linkbtn" id="arcedit">Edit missions</button> · <button class="linkbtn" id="arcquit">End arc early</button></span></div></div></div>';
+    main.innerHTML = h;
+    const dn = $('#arcdone', main); if (dn) dn.addEventListener('click', function () {
+      a.log[d] = { done: true, got: list.map(function (_, k) { return k; }), note: ($('#arcnote', main).value || '').trim() }; markSeen(q); persist();
+      if (d === a.len - 1) { arcEnding(a); return; }
+      toast('<b>Episode ' + (d + 1) + ' cleared</b>'); renderArc();
+    });
+    const keepNote = function () { const n = $('#arcnote', main); if (n && n.value.trim()) { a.log[d] = Object.assign({}, a.log[d] || {}, { note: n.value.trim() }); } };
+    $$('[data-tick]', main).forEach(function (b) { b.addEventListener('click', function () {
+      keepNote(); const k = +b.dataset.tick, e = a.log[d] = Object.assign({ got: [] }, a.log[d] || {}); e.got = (e.got || []).slice();
+      const at = e.got.indexOf(k); if (at >= 0) e.got.splice(at, 1); else e.got.push(k); persist(); renderArc();
+    }); });
+    $$('[data-swap]', main).forEach(function (b) { b.addEventListener('click', function () {
+      keepNote(); if (!arcSwap(a, d, +b.dataset.swap)) { toast('No other missions to swap in. Add more with Edit missions.'); return; } persist(); renderArc();
+    }); });
+    $('#arcedit', main).addEventListener('click', function () {
+      const cur = (a.missions && a.missions.length ? a.missions : ARC_ACTIONS[a.mood]).join('\n'); let pd = a.perDay || 1, ord = a.order || 'list';
+      const ov = sheet('<div class="mt">// EDIT MISSIONS</div><p class="muted small">One mission per line.</p><textarea class="arcedit" rows="8">' + esc(cur) + '</textarea>' +
+        '<div class="arcdrow"><span>Per day</span><div class="seg arcpd">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="segb' + (pd === n ? ' on' : '') + '" data-epd="' + n + '">' + n + '</button>'; }).join('') + '</div></div>' +
+        '<div class="arcdrow"><span>Order</span><div class="seg arcord">' + [['list', 'My order'], ['shuffle', 'Shuffled']].map(function (o) { return '<button class="segb' + (ord === o[0] ? ' on' : '') + '" data-eord="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+        '<p class="muted small">Changes apply from tomorrow; today keeps its missions.</p><div class="mbtns"><button class="btn ghost close">Cancel</button><button class="btn primary go">Save</button></div>');
+      $$('[data-epd]', ov).forEach(function (b) { b.addEventListener('click', function () { pd = +b.dataset.epd; $$('[data-epd]', ov).forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+      $$('[data-eord]', ov).forEach(function (b) { b.addEventListener('click', function () { ord = b.dataset.eord; $$('[data-eord]', ov).forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+      $('.close', ov).addEventListener('click', function () { ov.remove(); });
+      $('.go', ov).addEventListener('click', function () {
+        const nl = $('textarea', ov).value.split('\n').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 30);
+        if (!nl.length) { toast('Keep at least one mission'); return; }
+        // today's list stays as it was: pin each of today's slots before the plan changes
+        const todayList = arcMissions(a, d); a.swap = a.swap || {}; todayList.forEach(function (t, k) { a.swap[d + ':' + k] = t; });
+        a.missions = nl; a.perDay = Math.min(pd, nl.length); a.order = ord; persist(); ov.remove(); renderArc();
+      });
+    });
+    $('#arcquit', main).addEventListener('click', function () {
+      const ov = sheet('<div class="mt">// END ARC</div><p>End this arc now? It will be saved with the days you checked in.</p><div class="mbtns"><button class="btn ghost close">Keep going</button><button class="btn primary go">End arc</button></div>');
+      $('.close', ov).addEventListener('click', function () { ov.remove(); });
+      $('.go', ov).addEventListener('click', function () { ov.remove(); finishArc(a); renderArc(); });
+    });
+  }
+  function arcEnding(a) {
+    const main = $('#main'); const m = MOOD[a.mood]; const done = arcDone(a); const flawless = done >= a.len;
+    const title = arcTitle(a);
+    let h = '<div class="page arc"><div class="arcend" style="--acc:' + m.accent + '"><div class="arcend-k">EPISODE ' + a.len + ' · FINAL</div><div class="glitch arcend-t" data-text="ARC COMPLETE">ARC COMPLETE</div>' +
+      '<div class="arcend-n">' + esc(title) + '</div><div class="arcend-s"><b>' + done + '</b> / ' + a.len + ' missions cleared' + (flawless ? ' · <span>FLAWLESS</span>' : '') + '</div>' +
+      '<p class="muted">' + (flawless ? 'Every single day. That’s a character arc.' : done >= a.len * 0.7 ? 'Strong run. The missed days don’t erase the work.' : 'You showed up more than you didn’t. Run it back?') + '</p>';
+    const notes = Object.keys(a.log).map(Number).sort(function (x, y) { return x - y; }).filter(function (k) { return a.log[k].note; }).slice(-4);
+    if (notes.length) h += '<div class="arcnotes">' + notes.map(function (k) { return '<div><span>EP ' + (k + 1) + '</span> ' + esc(a.log[k].note) + '</div>'; }).join('') + '</div>';
+    h += '<button class="btn primary big" id="arcfin">Save it and start another</button></div></div>';
+    main.innerHTML = h;
+    $('#arcfin', main).addEventListener('click', function () { finishArc(a); arcPick = { mood: a.mood, len: a.len, custom: [7, 14, 30].indexOf(a.len) < 0 ? String(a.len) : '', missions: (a.missions || []).slice(), draft: '', name: '', perDay: a.perDay || 1, order: a.order || 'list' }; renderArc(); window.scrollTo(0, 0); });
+  }
+
+  // ---------- Quote Battles: pick the stronger quote, build a personal top 10 ----------
+  // Three separate boards: history against history, anime against anime, and everything against everything.
+  const BMODES = [['history', 'History'], ['both', 'Both'], ['anime', 'Anime']];
+  function boards() {
+    const B = S.battles;
+    if (!B.modes) { B.modes = { history: { r: {}, n: 0 }, anime: { r: {}, n: 0 }, both: { r: B.r || {}, n: B.n || 0 } }; delete B.r; persist(); }   // earlier votes become the Both board
+    return B.modes;
+  }
+  function bmode() { return S.bmode || (S.source === 'history' || S.source === 'anime' ? S.source : 'both'); }
+  let battle = null, topMode = null;
+  function battlePool(m) { const p = m === 'both' ? QUOTES : QUOTES.filter(function (q) { return q.type === m; }); return p.length > 1 ? p : QUOTES; }
+  function rating(q, m) { const r = boards()[m || bmode()].r[q.key]; return r ? r[0] : 1000; }
+  function newBattle() {
+    const m = bmode(), p = battlePool(m), r = boards()[m].r;
+    let a = p[Math.floor(Math.random() * p.length)];
+    // half the time, bring back a quote that is already doing well so the top of the board gets tested
+    const ranked = p.filter(function (q) { return r[q.key] && r[q.key][1] >= 1; }).sort(function (x, y) { return rating(y, m) - rating(x, m); });
+    if (ranked.length >= 4 && Math.random() < 0.5) a = ranked[Math.floor(Math.random() * Math.min(12, ranked.length))];
+    let b; do { b = p[Math.floor(Math.random() * p.length)]; } while (b === a);
+    battle = { a: a, b: b, m: m };
+  }
+  function vote(win, lose, m) {
+    const B = boards()[m], r = B.r, ra = rating(win, m), rb = rating(lose, m);
+    const ea = 1 / (1 + Math.pow(10, (rb - ra) / 400)), k = 32;
+    r[win.key] = [Math.round(ra + k * (1 - ea)), ((r[win.key] || [0, 0])[1]) + 1];
+    r[lose.key] = [Math.round(rb - k * (1 - ea)), ((r[lose.key] || [0, 0])[1]) + 1];
+    B.n = (B.n || 0) + 1; S.battles.n++; markSeen(win); markSeen(lose); persist(); checkBadges();
+  }
+  function bmodeSeg(cur, attr) {
+    return '<div class="seg center bmodes">' + BMODES.map(function (o) { return '<button class="segb' + (cur === o[0] ? ' on' : '') + '" ' + attr + '="' + o[0] + '">' + o[1] + ' <small>' + (boards()[o[0]].n || 0) + '</small></button>'; }).join('') + '</div>';
+  }
+  function renderBattle() {
+    const main = $('#main'); if (!battle || battle.m !== bmode()) newBattle();
+    const card = function (q, side) {
+      return '<button class="bcard" data-pick="' + side + '"><span class="bmeta">' + (q.type === 'anime' ? 'ANIME' : 'HISTORY') + '</span><blockquote>“' + esc(q.text) + '”</blockquote><span class="bwho">' + esc(q.who) + '</span></button>';
+    };
+    const m = bmode();
+    let h = '<div class="page"><div class="qzhead"><span>// QUOTE BATTLES</span><span class="qzr">' + (boards()[m].n || 0) + ' votes<button class="qzquit" id="bback" aria-label="Back to the quiz menu">‹ Back</button></span></div>' +
+      bmodeSeg(m, 'data-bm') +
+      '<p class="muted">Which one hits harder? Tap it. Each mode keeps its own leaderboard.</p><div class="bpair">' + card(battle.a, 'a') + '<div class="bvs">VS</div>' + card(battle.b, 'b') + '</div>' +
+      '<div class="bbar"><button class="btn ghost" id="bskip">Skip</button><button class="btn ghost" id="btop">' + BMODES.filter(function (o) { return o[0] === m; })[0][1] + ' top 10</button></div></div>';
+    main.innerHTML = h;
+    $$('[data-bm]', main).forEach(function (b) { b.addEventListener('click', function () { S.bmode = b.dataset.bm; persist(); newBattle(); renderBattle(); }); });
+    $$('[data-pick]', main).forEach(function (b) { b.addEventListener('click', function () {
+      const w = b.dataset.pick === 'a' ? battle.a : battle.b, l = w === battle.a ? battle.b : battle.a;
+      vote(w, l, battle.m); b.classList.add('won'); setTimeout(function () { newBattle(); renderBattle(); }, 260);
+    }); });
+    $('#bskip', main).addEventListener('click', function () { newBattle(); renderBattle(); });
+    $('#btop', main).addEventListener('click', function () { topMode = bmode(); renderBattleTop(); });
+    $('#bback', main).addEventListener('click', function () { battle = null; renderQuiz(); });
+  }
+  function renderBattleTop() {
+    const main = $('#main'), m = topMode || bmode(), r = boards()[m].r, name = BMODES.filter(function (o) { return o[0] === m; })[0][1];
+    const list = QUOTES.filter(function (q) { return r[q.key] && r[q.key][1] >= 2; }).sort(function (x, y) { return rating(y, m) - rating(x, m); }).slice(0, 10);
+    let h = '<div class="page"><div class="qzhead"><span>// LEADERBOARDS</span><span class="qzr"><button class="qzquit" id="bret">‹ Battles</button></span></div>' + bmodeSeg(m, 'data-tm') +
+      '<h3 class="btoph">' + esc(name) + ' top 10</h3>';
+    if (list.length < 3) h += '<p class="muted">Vote in a few more ' + (m === 'both' ? '' : name.toLowerCase() + ' ') + 'battles and your favorites will rise to the top. A quote needs at least two battles to make the board.</p>';
+    else h += '<ol class="btop">' + list.map(function (q, i) { return '<li><span class="brank">' + (i + 1) + '</span><div><div class="btext">“' + esc(q.text) + '”</div><div class="bwho">' + esc(q.who) + ' · ' + rating(q, m) + ' · ' + r[q.key][1] + ' battles</div></div></li>'; }).join('') + '</ol>';
+    h += '<button class="btn primary big" id="bmore">Battle in ' + esc(name) + '</button></div>';
+    main.innerHTML = h;
+    $$('[data-tm]', main).forEach(function (b) { b.addEventListener('click', function () { topMode = b.dataset.tm; renderBattleTop(); }); });
+    $('#bret', main).addEventListener('click', renderBattle);
+    $('#bmore', main).addEventListener('click', function () { if (m !== bmode()) { S.bmode = m; persist(); battle = null; } renderBattle(); });
   }
 
   // ---------- saved, journal, stats, add your own ----------
@@ -1836,6 +2169,8 @@ QUOTES.push(
     '- A quote of the day that changes at midnight, with a daily streak.',
     '- A collection tracker with a progress bar for every mood, and badges for milestones, streaks, the quiz, echoes and a few secret-ish ones.',
     '- A quiz with three modes: History or Anime?, Who Said It? and Name That Mood. Keep ten rounds, save best scores, and don\'t give away the answer with colors.',
+    '- A Training Arc tab where he builds his own challenge: he picks the mood its quotes come from and a length (7, 14, 30 or any number up to 90), then writes his own missions (one to repeat daily or several to rotate), with suggested missions for each mood he can add in a tap. He also chooses how many missions to take on each day (1 to 5) and whether they come in his order or shuffled. Each day brings one quote and that day’s missions, each with a swap button for a different one that day, tick-offs, a check-in and an optional one-line note, and he can edit the missions mid-arc. Show the arc as episodes, and finish it with an anime-style end card and a record of past arcs.',
+    '- Quote Battles: two quotes side by side, he taps the one that hits harder, and the votes feed a rating for each quote. A selector on the battle screen switches between History, Anime and Both, and each mode keeps its own ratings and its own top-10 leaderboard.',
     '- "Echoes" that pair a historical quote with an anime quote saying the same thing, so he can see Musashi and Rock Lee agree.',
     '- A journal where he can write what a quote means to him, kept with his saved quotes.',
     '- Wikipedia links for every real person and every series, so he can go deeper.',
@@ -1843,6 +2178,7 @@ QUOTES.push(
     '- A way to add his own quotes, one at a time or pasted in bulk.',
     '- AI-generated artwork for every mood on both the history and anime side, with a full-screen gallery to browse it all.',
     '- On wider screens, columns of quotes drifting down both sides in mixed neon colors and fonts, pulling from all 480 with no repeats.',
+    '- Housekeeping: a way to clear his list of completed arcs, and two resets on the About tab: one that clears progress (streaks, discoveries, badges, quiz scores) but keeps what he saved, and one that erases everything and returns the app to how it was on day one.',
     '- An About tab with a note from me, how to use it, and prompts he can use to keep changing it with AI.',
     '',
     'Feel free to come up with your own features or add-ons that would make it even better.'
@@ -1865,16 +2201,28 @@ QUOTES.push(
       '<li><b>Echo</b> jumps to a quote from the other side that says the same thing, so you can see Musashi and Rock Lee agree.</li>' +
       '<li><b>Note</b> lets you write what a quote means to you. Your journal lives under Saved.</li>' +
       '<li><b>Share</b> makes a post image or a lock screen wallpaper.</li>' +
-      '<li><b>Quiz</b> has three modes, and Stats tracks your collection and badges. Some badges are secret-ish.</li></ol>';
+      '<li><b>Training Arc</b> (the ARC tab): build your own challenge. Pick the mood its quotes come from, how many days (7, 14, 30 or your own number), and write the missions you’ll hold yourself to, or borrow from the ideas. Choose how many missions a day and whether they come in your order or shuffled. Each day brings one quote and the day’s missions; tap ↻ to swap one for something different that day. Tick them off, check in, and finish the arc for its end card.</li>' +
+      '<li><b>Quiz</b> has three modes, plus <b>Quote Battles</b>: two quotes, tap the one that hits harder. Battle in History, Anime or Both, and each mode keeps its own top 10.</li>' +
+      '<li><b>Stats</b> tracks your collection and badges. Some badges are secret-ish.</li>' +
+      '<li><b>Starting over:</b> clear finished arcs at the bottom of the ARC tab. The buttons at the bottom of this page reset your progress, or wipe everything for a fresh start.</li></ol>';
     h += '<h2>// MAKE IT YOURS WITH AI</h2><p>Paste any of these into Claude (claude.ai).</p>';
     IDEAS.forEach(function (x, i) { h += '<div class="idea"><div class="it">' + esc(x.t) + '</div><p>' + esc(x.d) + '</p><div class="prompt"><button class="copybtn" data-copy="i' + i + '">Copy</button><pre id="i' + i + '">' + esc(x.p) + '</pre></div></div>'; });
-    h += '<p class="muted small">Anime quotes are short lines credited to their series; characters and series belong to their creators. History quotes come mostly from public-domain works and translations.</p><button class="btn ghost" id="reset">Reset progress</button></div>';
+    h += '<p class="muted small">Anime quotes are short lines credited to their series; characters and series belong to their creators. History quotes come mostly from public-domain works and translations.</p><div class="resets"><button class="btn ghost" id="reset">Reset progress</button><button class="btn danger" id="wipe">Start completely fresh</button></div><p class="muted small">Reset progress clears streaks, discoveries, badges and quiz scores but keeps what you saved. Start completely fresh erases everything: arcs, saved quotes, notes, your own quotes, Quote Battle leaderboards and settings.</p></div>';
     $('#main').innerHTML = h;
     $$('.copybtn').forEach(function (b) { b.addEventListener('click', function () { try { navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); } catch (e) { /* ignore */ } }); });
     $('#reset').addEventListener('click', function () {
       const ov = sheet('<div class="mt">// RESET</div><p>Clear your streak, discoveries, badges and quiz scores? Saved quotes, notes and your own quotes are kept.</p><div class="mbtns"><button class="btn ghost close">Cancel</button><button class="btn primary go">Reset</button></div>');
       $('.close', ov).addEventListener('click', function () { ov.remove(); });
       $('.go', ov).addEventListener('click', function () { S.seen = []; S.badges = []; S.quizBest = {}; S.echoes = 0; S.streak = { last: null, count: 0, best: 0 }; touchStreak(); persist(); ov.remove(); toast('Progress reset'); });
+    });
+    // back to the way the app was on Christmas morning: every saved key is removed and the app reloads
+    $('#wipe').addEventListener('click', function () {
+      const ov = sheet('<div class="mt">// START FRESH</div><p>This erases <b>everything</b> on this phone: your arc and completed arcs, saved quotes, journal notes, your own quotes, Quote Battle leaderboards, badges, streaks and settings. It can’t be undone.</p><div class="mbtns"><button class="btn ghost close">Cancel</button><button class="btn danger go">Erase everything</button></div>');
+      $('.close', ov).addEventListener('click', function () { ov.remove(); });
+      $('.go', ov).addEventListener('click', function () {
+        try { Object.keys(localStorage).filter(function (k) { return k.indexOf('sw2.') === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* ignore */ }
+        location.reload();
+      });
     });
   }
 
