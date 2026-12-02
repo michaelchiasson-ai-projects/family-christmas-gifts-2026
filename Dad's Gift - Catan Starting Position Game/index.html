@@ -317,7 +317,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     // T11: denial
     denial: 0.15,
     // Simulation
-    sims: 40, simsPair: 20, botTemp: 0.8, botTop: 6, pairShortlist: 22,
+    sims: 40, simsPair: 20, refineTop: 6, simsRefine: 200, refineTopPair: 8, simsRefinePair: 80, botTemp: 0.8, botTop: 6, pairShortlist: 22,
     // simulated opponents: share playing the full model, like the Regular, like the Rookie
     mixOpp: [0.4, 0.4, 0.2], reachTop: 12
   };
@@ -922,7 +922,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const lastPick = picks[picks.length - 1];
     const remaining = []; for (let i = lastPick + 1; i < 6; i++) remaining.push(i);
     const nSims = remaining.length === 0 ? 1 : (opts.sims || (verts.length > 1 ? W.simsPair : W.sims));
-    const log = opts.log ? { opp: {}, own: {}, targets: {}, targetF: {}, targetWait: {}, legal: [] } : null;
+    const log = opts.log ? { opp: {}, own: {}, targets: {}, targetF: {}, targetWait: {}, legal: [], seqs: [] } : null;
     // the user's own earlier settlements (seat 2/5 and 1/6 second picks): subtracted for "what this pick adds"
     const prior = sc.state.setl[seat].slice(); let priorParts = null;
     if (prior.length) { priorParts = {}; coreValue(b, prior, priorParts); }
@@ -958,14 +958,15 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const comboPriorExp = combos.map(function () { return 0; });
     for (let k = 0; k < nSims; k++) {
       const rng = mulberry32((sc.simSeed * 1000003 + k * 7777 + 1) >>> 0);
-      const s = cloneState(prov);
+      const s = cloneState(prov); const seq = [];
       for (let i = 0; i < remaining.length; i++) {
         const pk = remaining[i]; const owner = ORDER[pk];
         let v;
         if (owner === seat) v = greedyPlace(b, s, owner, roundOf(pk));
         else v = botPlace(b, s, owner, roundOf(pk), rng, W.botTemp, true);
-        if (log) { const bag = owner === seat ? log.own : log.opp; const key = pk + ':' + v; bag[key] = (bag[key] || 0) + 1; }
+        if (log) { const bag = owner === seat ? log.own : log.opp; const key = pk + ':' + v; bag[key] = (bag[key] || 0) + 1; seq.push(v); }
       }
+      if (log) log.seqs.push(seq);
       if (log) { const lg = new Uint8Array(GEO.nV); for (let v = 0; v < GEO.nV; v++) lg[v] = isLegal(s, v) ? 1 : 0; log.legal.push(lg); }
       // swap in each road combination for the user's roads from this action
       const userRoadIdx = [];
@@ -1049,11 +1050,29 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       }
     }
     cands.sort(function (x, y) { return y.value - x.value; });
+    // The front-runners are often within a fraction of a point, which 40 simulations can't separate reliably.
+    // Re-score the top few with many more simulations (same random draws for each, so the comparison is fair).
+    const pairMode = sc.userPicks.length > 1;
+    const K = Math.min(cands.length, pairMode ? W.refineTopPair : W.refineTop);
+    const nRef = pairMode ? W.simsRefinePair : W.simsRefine;
+    if (!only) for (let i = 0; i < K; i++) cands[i] = evalAction(sc, cands[i].verts, { denialBefore: denialBefore, sims: nRef });
+    cands.sort(function (x, y) { return y.value - x.value; });
     const refIdx = Math.min(sc.userPicks.length > 1 ? 50 : 14, cands.length - 1);
     const analysis = { sc: sc, cands: cands, best: cands[0], ref: cands[refIdx].value, range: Math.max(0.5, cands[0].value - cands[refIdx].value), legalCount: legal.length, denialBefore: denialBefore };
     return analysis;
   }
 
+  function likelyLine(L) {
+    const out = []; let pool = L.log.seqs.map(function (q, k) { return k; });
+    L.remaining.forEach(function (pk, i) {
+      const cnt = {}; pool.forEach(function (k) { const v = L.log.seqs[k][i]; cnt[v] = (cnt[v] || 0) + 1; });
+      let top = null, n = 0; Object.keys(cnt).forEach(function (v) { if (cnt[v] > n) { n = cnt[v]; top = +v; } });
+      if (top == null) return;
+      out.push({ pk: pk, owner: ORDER[pk], v: top, n: n, of: pool.length, share: n / Math.max(1, pool.length) });
+      pool = pool.filter(function (k) { return L.log.seqs[k][i] === top; });
+    });
+    return out;
+  }
   function findCandidate(an, verts) {
     for (let i = 0; i < an.cands.length; i++) {
       const c = an.cands[i]; if (c.verts.length !== verts.length) continue;
@@ -1147,7 +1166,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     emptyState: emptyState, cloneState: cloneState, isLegal: isLegal, legalVertices: legalVertices, freeEdges: freeEdges,
     placeSettlement: placeSettlement, placeRoad: placeRoad, otherEnd: otherEnd, edgeBetween: edgeBetween,
     coreValue: coreValue, positionValue: positionValue, prodOf: prodOf,
-    makeScenario: makeScenario, botOptions: botOptions, analyzeScenario: analyzeScenario, evalAction: evalAction, candidateFor: candidateFor,
+    makeScenario: makeScenario, botOptions: botOptions, analyzeScenario: analyzeScenario, evalAction: evalAction, candidateFor: candidateFor, findCandidate: findCandidate, likelyLine: likelyLine,
     scoreChoice: scoreChoice, rivalChoice: rivalChoice, roadTargetStats: roadTargetStats,
     _test: { buildTime: buildTime0, beatChance: beatChance0, raceCtx: raceCtx, raceFactor: raceFactor }, RIVALS: RIVALS, describeSpot: describeSpot, spotPips: spotPips, roundOf: roundOf
   };
@@ -1554,9 +1573,10 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const user = E.scoreChoice(an, verts, roads);
     let rival = null, rivalScore = null;
     if (rivalId) { rival = E.rivalChoice(sc, rivalId, sc.seed * 3 + 1); rivalScore = E.scoreChoice(an, rival.verts, rival.roads); }
-    const bestLog = E.evalAction(sc, an.best.verts, { log: true, denialBefore: an.denialBefore });
+    const bestLog = E.evalAction(sc, an.best.verts, { log: true, denialBefore: an.denialBefore, sims: an.best.sims });
     const same = an.best.verts.join() === verts.join();
-    const userLog = same ? bestLog : E.evalAction(sc, verts, { log: true, denialBefore: an.denialBefore });
+    const uf = E.findCandidate(an, verts);
+    const userLog = same ? bestLog : E.evalAction(sc, verts, { log: true, denialBefore: an.denialBefore, sims: uf ? uf.cand.sims : undefined });
     // runner-up for comparison when the user found the best spot
     const runner = an.cands[1];
     return { user: user, rival: rival, rivalScore: rivalScore, bestLog: bestLog, userLog: userLog, same: same, runner: runner, verts: verts, roads: roads };
@@ -1672,20 +1692,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     html += '</ul>';
 
     // lookahead
-    const log = r.bestLog.log;
     if (r.bestLog.remaining.length) {
-      html += '<h4>What the model expected to happen next ' + '<a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4><ul class="why">';
-      r.bestLog.remaining.forEach(function (pk) {
-        const owner = E.ORDER[pk];
-        const bag = owner === sc.seat ? log.own : log.opp;
-        let top = null, n = 0;
-        Object.keys(bag).forEach(function (k) { const p = k.split(':'); if (+p[0] === pk && bag[k] > n) { n = bag[k]; top = +p[1]; } });
-        if (top == null) return;
-        const pct = Math.round(100 * n / r.bestLog.sims);
-        if (owner === sc.seat) html += '<li>Pick ' + (pk + 1) + ' (you): your best follow-up was usually ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '% of simulations)</span>.</li>';
-        else html += '<li>Pick ' + (pk + 1) + ' (<span style="color:' + SEAT_COLORS[owner] + '">' + seatName(owner) + '</span>): most often took ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '% of ' + r.bestLog.sims + ' simulations)</span>.</li>';
-      });
-      html += '</ul>';
+      html += '<h4>What the model expected to happen next ' + '<a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4>' + forecastHtml(r.bestLog, sc, b, 'your best follow-up is');
     }
 
     // roads (from the user's own settlements)
@@ -1740,6 +1748,18 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     return acc;
   }
 
+  // the rest of the draft as one consistent line: each pick is the most common choice in the simulations that match the picks above it
+  function forecastHtml(L, sc, b, you) {
+    const line = E.likelyLine(L); if (!line.length) return '';
+    let h = '<p class="muted small">The most common way the rest of the draft played out in ' + L.sims + ' simulations. Each pick is the usual choice given the picks above it.</p><ul class="why">';
+    line.forEach(function (x, i) {
+      const pct = Math.round(100 * x.share);
+      const note = x.of >= 5 ? ' <span class="muted">(' + pct + '%' + (i ? ' of those' : '') + ')</span>' : '';
+      if (x.owner === sc.seat) h += '<li>Pick ' + (x.pk + 1) + ' (you): ' + you + ' ' + spotHtml(b, x.v) + note + '.</li>';
+      else h += '<li>Pick ' + (x.pk + 1) + ' (<span style="color:' + SEAT_COLORS[x.owner] + '">' + seatName(x.owner) + '</span>): ' + spotHtml(b, x.v) + note + '.</li>';
+    });
+    return h + '</ul>';
+  }
   function bestReasoningHtml(round) {
     const r = round.result; const an = round.an; const sc = round.sc; const b = sc.board;
     const best = an.best; const bp = best.best.parts; const pair = best.verts.length > 1;
@@ -1763,7 +1783,12 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     h += '<h4>Why it is the top choice</h4><p class="muted small">Compared with an average ' + (pair ? 'pair the model considered' : 'legal spot on this board') + ':</p><ul class="why">';
     if (!pos.length) h += '<li>It is solid across the board rather than outstanding on any single factor.</li>';
     pos.forEach(function (x) { h += '<li>' + x.s + ' ' + tenetChip(x.k) + '</li>'; });
-    if (neg.length) h += '<li class="muted">Its weak point is ' + FACTOR_LABEL[neg[0].k] + ' ' + tenetChip(neg[0].k) + ', which the rest more than makes up for.</li>';
+    if (neg.length && neg[0].k === 'ports') {
+      // "ports" here means the settlement itself is not on a port; a port its road leads to is counted under expansion
+      const ln0 = roadLine(round.result.bestLog, round.result.bestLog.combos[0].ci, 0, b);
+      const viaRoad = ln0 && /port/.test(ln0.html);
+      h += '<li class="muted">The settlement itself is not on a port, while many coastal spots are ' + tenetChip('ports') + '.' + (viaRoad ? ' Its road heads for one instead, and that value is counted under expansion ' + tenetChip('expansion') + '.' : ' The rest more than makes up for it.') + '</li>';
+    } else if (neg.length) h += '<li class="muted">Its weak point is ' + FACTOR_LABEL[neg[0].k] + ' ' + tenetChip(neg[0].k) + ', which the rest more than makes up for.</li>';
     const tr = tradeOffHtml(an, b);
     if (tr) h += '<li>' + tr + '</li>';
     h += '</ul>';
@@ -1792,19 +1817,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     h += '</ul>';
 
     // forecast
-    if (bl.remaining.length) {
-      h += '<h4>What it expects next <a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4><ul class="why">';
-      bl.remaining.forEach(function (pk) {
-        const owner = E.ORDER[pk]; const bag = owner === sc.seat ? bl.log.own : bl.log.opp;
-        let top = null, n = 0;
-        Object.keys(bag).forEach(function (k) { const p = k.split(':'); if (+p[0] === pk && bag[k] > n) { n = bag[k]; top = +p[1]; } });
-        if (top == null) return;
-        const pct = Math.round(100 * n / bl.sims);
-        if (owner === sc.seat) h += '<li>Pick ' + (pk + 1) + ' (you): best follow-up is usually ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '%)</span>.</li>';
-        else h += '<li>Pick ' + (pk + 1) + ' (<span style="color:' + SEAT_COLORS[owner] + '">' + seatName(owner) + '</span>): ' + spotHtml(b, top) + ' <span class="muted">(' + pct + '%)</span>.</li>';
-      });
-      h += '</ul>';
-    }
+    if (bl.remaining.length) h += '<h4>What it expects next <a class="chip" href="#how-sim" data-tenet="how-sim">sim</a></h4>' + forecastHtml(bl, sc, b, 'best follow-up is');
     return h;
   }
 
@@ -1891,7 +1904,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
         const sc2 = el('div', { class: 'card score' });
         let h = '<div class="score-row"><div class="score-big" style="--c:' + SEAT_COLORS[sc.seat] + '"><div class="n">' + r.user.total + '</div><div class="l">You</div></div>';
         if (r.rivalScore) h += '<div class="score-big rival"><div class="n">' + r.rivalScore.total + '</div><div class="l">' + E.RIVALS[ctrl.rivalId].name + '</div></div>';
-        h += '</div><div class="score-sub">Spot ' + r.user.settle + '/100 · Road ' + r.user.road + '/100 · ' + (r.user.rank === 1 ? '<b>the top choice</b>' : 'ranked #' + r.user.rank + ' of ' + (sc.userPicks.length > 1 ? 'the pairs considered' : round.an.legalCount + ' legal spots')) + '</div>';
+        h += '</div><div class="score-sub">Spot ' + r.user.settle + '/100 · Road ' + r.user.road + '/100 · ' + (r.user.rank === 1 ? '<b>the top choice</b>' : 'ranked #' + r.user.rank + ' of ' + (sc.userPicks.length > 1 ? 'the pairs considered' : round.an.legalCount + ' legal spots')) + '</div>' +
+          (r.user.rank > 1 && r.user.cand && round.an.best.value - r.user.cand.value < 0.25 ? '<div class="score-sub"><b>Effectively a tie</b> with the model\'s pick: the gap is smaller than the simulations can reliably tell apart.</div>' : '');
         h += view === 'rival' ? '<div class="legend"><span><i class="rivhouse"></i> ' + E.RIVALS[ctrl.rivalId].name + '\'s pick</span></div>' : '<div class="legend"><span><i class="ring"></i> model\'s best</span><span><i class="tgt"></i> where its road leads</span></div>';
         sc2.innerHTML = h;
         const btns = el('div', { class: 'btns' });
