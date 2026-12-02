@@ -8,8 +8,8 @@ Four small apps I designed and built with AI as Christmas gifts for my family, o
 |---|---|---|
 | [Catan Opening Trainer](#dad-catan-opening-trainer) | Dad | Practice three-player Catan openings against a simulation-based scoring model that explains every verdict. |
 | [Recipe Box](#mom-recipe-box) | Mom | Paste any recipe link or photo and get a clean, cookable recipe, with dinner ideas, a shopping list and a step-by-step cook mode. |
-| [Odie Studio](#sister-odie-studio) | Sister | A meme and GIF maker starring Odie (my sister's dog), with an animated cartoon Odie and an endless-runner minigame. |
-| [Motivational Mantras](#brother-motivational-mantras) | Brother | 480 verified quotes from history and anime across 12 moods, with a quiz, a journal and AI artwork, in a neon cyberpunk style. |
+| [Odie Studio](#sister-odie-studio) | Sister | A meme and GIF maker starring Odie (my sister's dog), with an animated cartoon Odie and an arcade of three minigames that earn him outfits. |
+| [Motivational Mantras](#brother-motivational-mantras) | Brother | 480 verified quotes from history and anime across 12 moods, with a quiz, quote battles, self-made training arcs and AI artwork, in a neon cyberpunk style. |
 
 ## How it was built
 
@@ -30,7 +30,7 @@ All four apps share the same simple, durable setup:
 - **Plain static files on GitHub Pages.** No frameworks, no accounts, no database and nothing to pay for. Each app is written as a handful of source files and combined by a small Python build script into one self-contained `index.html` with its fonts and code inlined.
 - **Installable and offline.** Each app is a progressive web app with a manifest and a service worker. On an iPhone it goes on the home screen from Safari; on a computer, Chrome or Edge can install it. After the first visit it works with no connection.
 - **Updates arrive on their own.** The service worker checks for a new version every time the app opens and switches over straight away, so nobody has to reinstall when I push a fix.
-- **Private by default.** Everything a person saves stays on their own device in browser storage. The only network calls are the ones the user asks for (reading a recipe link or photo, opening a Wikipedia link).
+- **Private by default.** Everything a person saves stays on their own device in browser storage. The only network calls are the ones the user asks for (reading a recipe link or photo, showing a saved recipe's photo from its website, opening a Wikipedia link).
 - **An About tab in every app** with a personal note, plain instructions, the prompt that produced the app, and ready-to-paste prompts the recipient can use to keep changing it with AI themselves.
 
 ---
@@ -91,9 +91,12 @@ A rebuild of my mom's earlier recipe app. The first version didn't stick because
 
 - **Kitchen page:** a greeting, a daily illustrated scene, and tonight's dinner idea, favoring her best-rated recipes and the ones she hasn't made in a while.
 - **What can I make?:** she lists what's in the fridge and the box ranks recipes by how much she already has (basics like salt, oil and flour are assumed), then adds the missing items to the list in one tap.
-- **Shopping list** that whole recipes add to, grouped by store section, with check-off and sharing.
+- **Shopping list** with two views. *By meal* keeps each recipe's ingredients under its name; *Combined* adds everything up across meals (½ lb pork plus 1 lb pork becomes 1½ lb), notes which meals each line is for, and checking a combined line checks off every item behind it. Each recipe group has a Remove button to take the whole dish off the list at once.
+- **Photos:** recipes saved from a website show the site's own photo (the link reader backfills any that are missing). A recipe with no photo gets a drawn place setting with an empty plate on gingham, in one of 50 tablecloth colours picked from its name. She can upload her own photo for any recipe, or switch back to the website's. The box starts empty so it's hers from the first recipe.
 - **Cook mode:** one large step at a time, with that step's ingredients alongside, the screen kept awake, and a timer button whenever a step mentions a time.
-- **Serving scaling** with tidy fractions, 1 to 10 ratings with notes, "I made this" history, search, tags and sorting.
+- **Meal planner:** plan meals on any day of the week, or let the box fill empty days from her favorites (never the same recipe twice in one week; with fewer recipes than days, the rest stay open). One tap sends the week to the shopping list, each meal as its own group, with the Combined view adding matching ingredients together. Tonight's planned meal shows on the Kitchen page.
+- **Serving scaling** with tidy fractions, and a **unit converter**: tap any amount to switch between cups and grams (using typical weights for flour, sugar, butter and the like), ounces and grams, and °F and °C in the steps.
+- **Ratings and history:** 1 to 10 ratings with notes, "I made this" history, search, tags and sorting.
 - **Backups** to a single small file, with a gentle reminder now and then.
 
 ### The look, and a few things just for her
@@ -114,10 +117,17 @@ The Worker is about 450 lines of JavaScript on Cloudflare's free tier, with no s
 
 A meme and GIF maker starring Odie (my sister's dog).
 
-- **Studio:** 19 built-in photos of Odie, or her own. There are seven layouts (classic top-and-bottom text, caption, speech bubble, Polaroid, wanted poster, magazine cover and more), text and stickers she can drag and pinch, photo filters, and caption ideas written in Odie's voice.
+- **Studio:** 19 built-in photos of Odie, or her own. There are fourteen layouts, from classic top-and-bottom text and a wanted poster to a breaking-news screen, trading card, movie poster, social post and holiday card. She can drag and pinch text and stickers, add photo filters, and use caption ideas written in Odie's voice.
+- **Quick looks:** 16 one-tap presets that set the layout, filter, motion, stickers and words together ("Deal with it", "Sad boi", "Blockbuster" and more).
 - **GIFs:** looping effects rendered frame by frame and encoded on the phone with a small GIF encoder (gifenc), then saved straight to Photos or shared to Messages.
 - **An animated cartoon Odie,** drawn to look like him, who blinks, wags, watches your finger, barks when tapped and naps at night.
-- **Zoomies:** an endless runner where Odie collects bones. Bones buy more than 25 outfits across head, face, neck, body and back slots in the Treat Shop, plus one very expensive grand prize. Outfits show up in the game, and each one unlocks a matching sticker.
+- **An Arcade of three games that all earn bones:**
+  - **Zoomies:** an endless runner past hydrants, gnomes, bathtubs, pigeons and the dreaded vacuum (which charges a little slower on phones), collecting bones and golden pupcakes.
+  - **Find Odie:** in the spirit of Wii Play's Find Mii. Odie hides in a crowd of look-alikes while the crowd stands still, wanders, parades, swirls, bounces or goes dark with only a flashlight. Round 1 uses her own dressed-up Odie; every round after gives him a fresh coat and outfit, shown large in a bar above the crowd, and the real one lands in a random spot. Look-alikes always differ by something easy to see (a clearly different coat, or a different hat, sweater, scarf or wings), never by a tiny accessory alone. Every pattern keeps a gap between dogs (grids, evenly spaced parade rows, rings spaced by the sprite's diagonal, and collision handling for wanderers), so nobody is ever hidden behind anyone else.
+    - *On phones* the crowd is smaller and never drops below a comfortable dog size (it thins out rather than shrinking), every fourth round is a small crowd of big dogs for variety, and in lights-out rounds the flashlight shines just above the finger: drag to look, lift, then tap.
+    - *Scoring:* the clock starts at 25 seconds, with +3 per find and −3 per wrong tap. Each find pays about 7 bones, plus 23 for reaching twelve, so it keeps pace with Zoomies.
+  - **Odie Says:** a memory game where Odie sits (with a slide-whistle drop), woofs (speech bubble and a short woof clip generated offline with a small Python formant synthesizer), spins and shakes a paw, each with its own animation and sound, while the buttons stay dark. Every round is a brand-new routine one trick longer (3, 4, 5…), and each cleared routine pays about 4.6 bones per trick, plus 23 for clearing seven. The four trick sounds were rendered offline and level-matched (A-weighted, phone-speaker filtered) so none is much louder than the others.
+- **The Treat Shop:** bones from any game buy more than 25 outfits across head, face, neck, body and back slots, plus one very expensive grand prize. Outfits show up in the games, and each one unlocks a matching sticker.
 - **A festive background** full of small Odies doing Odie things: shaking his lamb toy in a Santa hat, chasing a ball, begging, napping, sledding and popping out of a present. They're placed to stay clear of the scenery and the text.
 - **A gallery** of everything she makes.
 
@@ -132,6 +142,9 @@ A quote app in a neon cyberpunk style, inspired by his favorite anime, with glit
 - **A quote of the day** with a daily streak, plus Surprise Me.
 - **A quiz** with three modes (History or Anime?, Who Said It? and Name That Mood). Quotes are shown in a neutral frame so the mood's color doesn't give the answer away.
 - **Echoes,** which pair a historical quote with an anime quote saying the same thing.
+- **Training Arc:** he builds his own challenge. He picks the mood the quotes come from, a length (7, 14, 30 or any number from 3 to 90 days), writes his own missions (one to repeat or several to rotate, with tap-to-add ideas per mood), and can name the arc. He sets how many missions to take on each day (1 to 5) and whether they come in his order or shuffled, and any day's mission can be swapped (↻) for a different one. Each day brings one quote and that day's missions to tick off, with a check-in, a one-line note, mid-arc mission editing, and an anime-style end card when the arc is done.
+- **Quote Battles:** two quotes side by side. He taps the one that hits harder, and an Elo-style rating builds his personal top 10. A selector switches between History, Anime and Both, and each mode keeps its own ratings and leaderboard.
+- **Housekeeping:** completed arcs can be cleared from the ARC tab, and About has two resets: one for progress only, and one that erases everything and returns the app to how it was on day one.
 - **A journal,** a collection tracker per mood, and milestone badges.
 - **Share images and lock screen wallpapers** from any quote, with long quotes resized to fit.
 - **His own quotes,** added one at a time or pasted in bulk.

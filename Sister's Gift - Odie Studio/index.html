@@ -209,6 +209,10 @@ svg.odie .spk1 { animation-delay: -.4s; } svg.odie .spk2 { animation-delay: -.9s
 .ptabs button.on { background: var(--ink); color: #fff; }
 .panel h3 { font-size: 21px; margin-bottom: 10px; }
 .panel .sub { font-size: 15.5px; color: var(--muted); margin: -4px 0 12px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 4px; }
+.preset { border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#FFF8E6, #FFE9B8); padding: 7px 6px; text-align: center; font: 800 13.5px var(--body); box-shadow: 2px 2px 0 var(--ink); }
+.preset .ic { display: block; font-size: 24px; line-height: 1.1; }
+.preset:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
 .tpl { border: 3px solid var(--ink); border-radius: 14px; background: #fff; padding: 8px; text-align: center; font: 800 14.5px var(--body); }
 .tpl .ic { font-size: 30px; display: block; line-height: 1.3; }
@@ -339,6 +343,69 @@ svg.odie .spk1 { animation-delay: -.4s; } svg.odie .spk2 { animation-delay: -.9s
   .g-screen .btn { font-size: 16px; min-height: 42px; padding: 6px 12px; box-shadow: 3px 3px 0 var(--ink); border-width: 2.5px; }
   .unlock-next { font-size: 14px; padding: 4px 10px; }
 }
+.arc-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.arc-pick button { background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 10px 8px; text-align: center; box-shadow: 3px 3px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.arc-pick button .ic { font-size: 26px; line-height: 1; } .arc-pick button b { font: 400 18px var(--display); } .arc-pick button small { font-size: 12.5px; color: var(--ink2); line-height: 1.2; }
+.arc-pick button.on { background: var(--butter, #FFD166); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+@media (max-width: 520px) { .arc-pick button small { display: none; } .arc-pick button b { font-size: 16px; } }
+.arc-wrap { position: relative; border: 3px solid var(--ink); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; background: #BFE6F7; user-select: none; -webkit-user-select: none; }
+.find-wrap canvas { display: block; width: 100%; touch-action: none; cursor: pointer; }
+.f-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; background: #FFF8EC; border-bottom: 3px solid var(--ink); }
+.f-target { display: flex; align-items: center; gap: 6px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 3px 10px 3px 8px; box-shadow: 2px 2px 0 var(--ink); }
+.f-target span { font: 400 15px var(--display); writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 1px; color: #E9532F; }
+.f-target img { height: 76px; width: auto; display: block; } .f-target img:not([src]) { visibility: hidden; width: 68px; }
+.f-stats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 600px) {
+  .f-bar { padding: 6px 8px; } .f-target { padding: 2px 8px 2px 6px; border-radius: 12px; } .f-target img { height: 54px; } .f-target span { font-size: 13px; }
+  .f-stats .g-pill { font-size: 17px; padding: 2px 9px; border-width: 2.5px; }
+}
+}
+@media (min-width: 700px) { .f-target img { height: 92px; } }
+.arc-wrap .g-hud .g-pill { pointer-events: none; }
+.arc-wrap .g-hud { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; pointer-events: none; z-index: 2; }
+.g-pill.low { background: #E9532F; color: #fff; }
+.arc-over { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(35,31,28,.35); z-index: 3; padding: 14px; }
+.arc-over.show { display: flex; } .arc-over.intro { background: rgba(35,31,28,.25); }
+.arc-card { background: #FFFBF2; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; max-width: 360px; text-align: center; }
+.arc-card h3 { font: 400 26px var(--display); margin: 0 0 6px; } .arc-card p { margin: 6px 0; } .arc-card .small { font-size: 13.5px; color: var(--ink2); } .arc-card .big { font-size: 19px; }
+.arc-card .target { width: 96px; height: auto; display: block; margin: 4px auto; }
+.arc-card .btn { margin-top: 10px; }
+.says-wrap { background: linear-gradient(#FFF3DC, #FFE4C2); padding: 52px 14px 16px; }
+.says-stage { position: relative; width: min(240px, 60vw); margin: 0 auto; }
+.says-odie svg { width: 100%; height: auto; display: block; }
+.says-odie { perspective: 600px; }
+/* Odie Says tricks: each one reads differently even with the sound off */
+.says-odie svg.do-sit { transform-origin: 50% 100%; animation: odieSit var(--d, .7s) ease-in-out; }
+@keyframes odieSit { 0% { transform: none; } 28% { transform: translateY(-6%) scale(.97, 1.05); } 55% { transform: translateY(4%) scale(1.08, .82); } 80% { transform: translateY(3%) scale(1.06, .85); } 100% { transform: none; } }
+.says-odie svg.do-sit .earL { transform: rotate(14deg); } .says-odie svg.do-sit .earR { transform: rotate(-14deg); }
+.says-odie svg.do-spin { transform-origin: 50% 60%; animation: odieSpin var(--d, .7s) cubic-bezier(.45,.05,.4,1); }
+@keyframes odieSpin { 0% { transform: none; } 40% { transform: translateY(-10%) rotateY(160deg); } 70% { transform: translateY(-6%) rotateY(300deg); } 100% { transform: rotateY(360deg); } }
+.says-odie svg.do-woof .head { animation: odieWoof var(--d, .7s) ease-out; } .says-odie svg.do-woof .tongue { opacity: 1; }
+@keyframes odieWoof { 0% { transform: none; } 18% { transform: rotate(-8deg) translateY(-6px) scale(1.06); } 40% { transform: rotate(4deg) scale(1.02); } 100% { transform: none; } }
+.says-odie svg.do-shake .leg1 { transform-box: fill-box; transform-origin: 50% 4%; animation: odieShake var(--d, .7s) ease-in-out; }
+.says-odie svg.do-shake .head { transform: rotate(-9deg); }
+@keyframes odieShake { 0% { transform: none; } 22% { transform: rotate(-82deg); } 40% { transform: rotate(-66deg); } 58% { transform: rotate(-84deg); } 76% { transform: rotate(-66deg); } 100% { transform: none; } }
+.says-step { display: flex; justify-content: center; gap: 6px; height: 12px; margin-top: 4px; }
+.says-step i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; } .says-step i.on { background: var(--ink); }
+
+.says-bubble { position: absolute; right: -14px; top: -6px; z-index: 2; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 4px 12px; font: 400 20px var(--display); opacity: 0; transform: scale(.7); transition: .15s; }
+.says-bubble.show { opacity: 1; transform: scale(1); }
+.says-msg { text-align: center; font: 700 17px var(--sans, Nunito); margin: 8px 0 12px; min-height: 24px; }
+.pads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 460px; margin: 0 auto; }
+.pad { background: var(--pc); border: 3px solid var(--ink); border-radius: 22px; padding: 14px 8px; box-shadow: 4px 4px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; filter: saturate(.75) brightness(.97); transition: transform .08s, filter .08s, box-shadow .08s; touch-action: manipulation; }
+.pad .pi { font-size: 32px; line-height: 1; } .pad .pl { font: 400 20px var(--display); }
+.pad.press { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.pad.lit { filter: saturate(1.25) brightness(1.12); transform: translate(2px, 2px) scale(1.04); box-shadow: 0 0 0 4px #fff, 2px 2px 0 var(--ink); }
+.pads.locked .pad { pointer-events: none; }
+.says-cta { text-align: center; margin-top: 14px; } .says-cta.hide { visibility: hidden; }
+@media (max-width: 600px) {
+  /* Odie Says fits in about the same height as Zoomies */
+  .says-wrap { padding: 44px 10px 12px; } .says-stage { width: min(150px, 40vw); }
+  .says-msg { font-size: 15.5px; margin: 4px 0 8px; min-height: 20px; }
+  .pads { grid-template-columns: repeat(4, 1fr); gap: 7px; } .pad { padding: 8px 2px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .pad .pi { font-size: 24px; } .pad .pl { font-size: 15px; }
+  .says-cta { margin-top: 10px; } .says-cta .btn { padding: 8px 22px; }
+  .says-bubble { font-size: 16px; right: -26px; }
 </style>
 </head>
 <body>
@@ -1333,11 +1400,13 @@ const ODIE = (function () {
     s += '<g opacity=".55">' + curls(150, 250, 40, 9, Math.PI * 0.15, Math.PI * 0.85, 4, P.coatL) + '</g>';
     s += '<path d="M128 206 Q150 196 172 206 Q176 240 150 262 Q124 240 128 206 Z" fill="' + P.white + '"/>';
     s += it('body');
-    [126, 174].forEach(function (x) {
+    [126, 174].forEach(function (x, li) {
+      s += '<g class="leg leg' + li + '">';
       s += '<path d="M' + (x - 15) + ' 236 L' + (x - 13) + ' 300 Q' + x + ' 310 ' + (x + 13) + ' 300 L' + (x + 15) + ' 236 Z" fill="' + P.coat + '"' + S + '/>';
       s += '<path d="M' + (x - 14) + ' 270 L' + (x - 13) + ' 300 Q' + x + ' 310 ' + (x + 13) + ' 300 L' + (x + 14) + ' 270 Q' + x + ' 278 ' + (x - 14) + ' 270 Z" fill="' + P.tan + '"/>';
       s += '<ellipse cx="' + x + '" cy="306" rx="19" ry="10" fill="' + P.tanL + '"' + S + '/>';
       s += '<path d="M' + (x - 6) + ' 300 v8 M' + (x + 6) + ' 300 v8" stroke="' + K + '" stroke-width="2.5" stroke-linecap="round"/>';
+      s += '</g>';
     });
     s += it('body', 'after');
     s += '<path d="M108 188 Q150 206 192 188 L192 200 Q150 218 108 200 Z" fill="' + P.collar + '"' + S + '/>';
@@ -1533,6 +1602,16 @@ const STUDIO = (function () {
     ["Sleeping in my own bed", "Sleeping in YOUR bed"], ["Fetching the ball", "Watching you fetch the ball"], ["Being on time for dinner", "Being two hours early for dinner"],
     ["A walk in the rain", "Zoomies on the carpet"], ["The fancy new dog bed", "The box it came in"]
   ];
+  const POSTERS = [["PERSEVERANCE", "The treat is in the other room. Go get it."], ["TEAMWORK", "You open the fridge. I supervise."], ["PATIENCE", "Waiting by the door since you left. You left four minutes ago."],
+    ["LEADERSHIP", "Someone has to bark first."], ["AMBITION", "Today the couch. Tomorrow the bed."], ["SELF-CARE", "Nap. Snack. Nap again."], ["COURAGE", "Barking at the vacuum. From behind the couch."], ["FOCUS", "The cheese has not left my sight in nine minutes."]];
+  const HEADLINES = ["Local dog sees squirrel, chaos follows", "Sock goes missing; one suspect, zero remorse", "Area good boy declared 'very good' by experts", "Mail carrier escapes again, investigation ongoing",
+    "Dog refuses bath, negotiations stall", "Couch cushion found 'mysteriously' on floor", "Treat shortage reported in kitchen; dog demands answers", "Zoomies reach record speeds in living room"];
+  const CARDS = [["Good Boy type · HP 999", "⚡ Zoomies     120\n🧦 Sock Heist   90\n🥺 Puppy Eyes   ∞"], ["Floof type · HP 999", "💤 Power Nap     80\n🧀 Cheese Radar 150\n🐿️ Squirrel Alert 200"],
+    ["Snuggle type · HP 999", "🥺 Big Eyes       ∞\n🛋️ Couch Claim  110\n🎾 Fetch (once)  10"]];
+  const POSTS = ["just found out the treat jar is NOT empty. why was i lied to", "hot take: the couch is mine and always has been", "me and the squirrel are not on speaking terms",
+    "day 3 of asking for a walk. no response. considering legal action", "posting this because i look very good today", "they said 'one more treat' an hour ago. still waiting"];
+  const MOVIES = [["SOCK THIEF", "He took everything. Then he took a nap."], ["THE LAST BISCUIT", "One treat. Two humans. No mercy."], ["ZOOMIES", "This holiday season, nobody is safe."],
+    ["GOOD BOY", "Based on a true story. Every day."], ["MAIL CALL", "This time, it's personal."], ["HOME ALONE (4 MINUTES)", "The longest wait of his life."]];
   const CRIMES = ["For stealing socks & hearts", "For grand theft cheese", "For barking at nothing (again)", "For crimes against the couch", "For eating the homework", "For excessive cuteness"];
   const COVERS = [
     ["The Floof Issue", "Odie on fame, naps\n& the mail carrier", "Exclusive: 12 snacks\nto steal today"],
@@ -1585,7 +1664,78 @@ const STUDIO = (function () {
         T({ key: 'Masthead', text: 'DOGUE', y: .125, size: 240, font: 'serif', color: '#FFFFFF', stroke: null, shadow: true, maxW: .96 }),
         T({ key: 'Kicker', text: c[0].toUpperCase(), x: .06, y: .27, size: 54, font: 'display', color: '#FFD166', stroke: null, shadow: true, align: 'left', maxW: .6 }),
         T({ key: 'Cover line', text: c[1], x: .06, y: .72, size: 58, font: 'clean', color: '#FFFFFF', stroke: null, shadow: true, align: 'left', maxW: .62 }),
-        T({ key: 'Cover line 2', text: c[2], x: .06, y: .87, size: 44, font: 'clean', color: '#FFFFFF', stroke: null, shadow: true, align: 'left', maxW: .62 })]; } }
+        T({ key: 'Cover line 2', text: c[2], x: .06, y: .87, size: 44, font: 'clean', color: '#FFFFFF', stroke: null, shadow: true, align: 'left', maxW: .62 })]; } }    ,
+    poster: { name: 'Motivational', ic: '🏔️', W: 1080, H: 1350, slots: [[110, 100, 860, 800]], bg: '#0B0B0D',
+      bgDraw: function (ctx, W, H) { ctx.fillStyle = '#0B0B0D'; ctx.fillRect(0, 0, W, H); },
+      overDraw: function (ctx) { ctx.strokeStyle = '#F2F2F2'; ctx.lineWidth = 5; ctx.strokeRect(96, 86, 888, 828); },
+      texts: function () { const p = pick(POSTERS); return [T({ key: 'Title', text: p[0], y: 1030 / 1350, size: 118, font: 'serif', color: '#FFFFFF', stroke: null, maxW: .86 }), T({ key: 'Message', text: p[1], y: 1150 / 1350, size: 44, font: 'clean', color: '#D9D9D9', stroke: null, maxW: .8 })]; } },
+    news: { name: 'Breaking news', ic: '📺', W: 1080, H: 1080, slots: [[0, 0, 1080, 1080]],
+      overDraw: function (ctx, W, H) {
+        const g = ctx.createLinearGradient(0, H * .55, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.fillRect(0, H * .55, W, H * .45);
+        ctx.fillStyle = '#D7262E'; ctx.fillRect(0, 760, 470, 84); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 844, W, 128); ctx.fillStyle = '#121A2B'; ctx.fillRect(0, 972, W, 64);
+        ctx.font = fontCss('display', 56); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('BREAKING NEWS', 36, 804);
+        ctx.font = fontCss('clean', 30); ctx.fillStyle = '#FFD166'; ctx.fillText('ODIE NEWS NETWORK', 28, 1004); ctx.fillStyle = '#E8ECF4';
+        ctx.fillText('·  TREAT PRICES UP 3%  ·  MAIL CARRIER SPOTTED  ·  NAP FORECAST: HEAVY', 360, 1004);
+        ctx.fillStyle = '#D7262E'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(36, 36, 150, 62, 12) : ctx.rect(36, 36, 150, 62); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = fontCss('display', 40); ctx.fillText('● LIVE', 54, 68);
+      },
+      texts: function () { return [T({ key: 'Headline', text: pick(HEADLINES), x: .035, y: 908 / 1080, size: 50, font: 'clean', color: '#111111', stroke: null, maxW: .93, align: 'left' })]; } },
+    card: { name: 'Trading card', ic: '🃏', W: 1080, H: 1500, slots: [[100, 210, 880, 700]],
+      bgDraw: function (ctx, W, H) {
+        const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#FFD54A'); g.addColorStop(.35, '#FFF1A8'); g.addColorStop(.6, '#E8B92E'); g.addColorStop(1, '#FFE07A');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FFF8E6'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(60, 60, W - 120, H - 120, 36) : ctx.rect(60, 60, W - 120, H - 120); ctx.fill();
+        ctx.fillStyle = '#EAF3FF'; ctx.fillRect(100, 960, 880, 380);
+      },
+      overDraw: function (ctx) {
+        ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.strokeRect(100, 210, 880, 700); ctx.lineWidth = 5; ctx.strokeRect(100, 960, 880, 380);
+        ctx.fillStyle = '#E8B92E'; ctx.beginPath(); ctx.arc(900, 140, 52, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = INK; ctx.font = fontCss('display', 44); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('99', 900, 144);
+        ctx.font = fontCss('clean', 30); ctx.fillStyle = '#7A6A3A'; ctx.fillText('★ HOLO RARE ★  ·  1 of 1', 540, 1385);
+      },
+      texts: function () { const c = pick(CARDS); return [T({ key: 'Name', text: 'ODIE', x: .1, y: 140 / 1500, size: 104, font: 'display', color: INK, stroke: null, align: 'left', maxW: .6 }),
+        T({ key: 'Type', text: c[0], y: 935 / 1500, size: 40, font: 'clean', color: '#5A4A1A', stroke: null, maxW: .8 }),
+        T({ key: 'Moves', text: c[1], x: .12, y: 1150 / 1500, size: 56, font: 'clean', color: INK, stroke: null, align: 'left', maxW: .76 })]; } },
+    post: { name: 'Social post', ic: '📱', W: 1080, H: 1350, slots: [[60, 400, 960, 820]], bg: '#FFFFFF',
+      overDraw: function (ctx, W, H) {
+        ctx.save(); ctx.beginPath(); ctx.arc(120, 112, 58, 0, Math.PI * 2); ctx.clip();
+        const m = slotMap(0); if (m) { const f = m.ph.face, sz = (f.r || .3) * m.ph.cv.width * 1.3; ctx.drawImage(m.ph.cv, f.x * m.ph.cv.width - sz / 2, f.y * m.ph.cv.height - sz / 2, sz, sz, 62, 54, 116, 116); }
+        ctx.restore(); ctx.strokeStyle = '#E3E6EA'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(120, 112, 58, 0, Math.PI * 2); ctx.stroke();
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#0F1419'; ctx.font = fontCss('clean', 44); ctx.fillText('Odie', 200, 104);
+        ctx.fillStyle = '#1D9BF0'; ctx.beginPath(); ctx.arc(318, 90, 17, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = fontCss('clean', 24); ctx.fillText('✓', 307, 99);
+        ctx.fillStyle = '#536471'; ctx.font = '400 34px Nunito, system-ui, sans-serif'; ctx.fillText('@goodestboy · 2m', 200, 150);
+        ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(60, 400, 960, 820, 34) : ctx.rect(60, 400, 960, 820); ctx.lineWidth = 3; ctx.strokeStyle = '#E3E6EA'; ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#536471'; ctx.font = '400 34px Nunito, system-ui, sans-serif'; ctx.fillText('💬 214      🔁 1.2K      ❤️ 9.9K      🦴 12', 70, 1290);
+      },
+      texts: function () { return [T({ key: 'Post', text: pick(POSTS), x: .056, y: 270 / 1350, size: 56, font: 'clean', color: '#0F1419', stroke: null, maxW: .9, align: 'left' })]; } },
+    movie: { name: 'Movie poster', ic: '🎬', W: 1080, H: 1600, slots: [[0, 0, 1080, 1600]],
+      overDraw: function (ctx, W, H) {
+        let g = ctx.createLinearGradient(0, 0, 0, H * .22); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * .22);
+        g = ctx.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.65)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); ctx.fillStyle = g; ctx.fillRect(0, H * .5, W, H * .5);
+        ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.font = '400 22px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('A GOOD BOY PICTURES PRODUCTION · ODIE · ALSO ODIE · AND INTRODUCING THE VACUUM', W / 2, 1500);
+        ctx.fillText('MUSIC BY THE SQUEAKY TOY ORCHESTRA · DIRECTED BY HIS NOSE', W / 2, 1536);
+      },
+      texts: function () { const m = pick(MOVIES); return [T({ key: 'Tagline', text: m[1], y: .07, size: 46, font: 'clean', color: '#FFFFFF', stroke: null, shadow: true, maxW: .86 }),
+        T({ key: 'Title', text: m[0], y: .755, size: 150, font: 'meme', color: '#FFFFFF', stroke: null, shadow: true, maxW: .92 }),
+        T({ key: 'Release', text: pick(['COMING SOON', 'ONLY IN THEATERS', 'THIS CHRISTMAS', 'RATED G FOR GOOD BOY']), y: .895, size: 52, font: 'display', color: '#FFD166', stroke: null, shadow: true })]; } },
+    vs: { name: 'Expectation / Reality', ic: '🤔', W: 1080, H: 1200, slots: [[0, 150, 540, 1050], [540, 150, 540, 1050]], bg: '#FFFFFF',
+      overDraw: function (ctx) { ctx.fillStyle = INK; ctx.fillRect(537, 150, 6, 1050); },
+      texts: function () { return [T({ key: 'Left label', text: 'EXPECTATION', x: .25, y: 75 / 1200, size: 62, font: 'display', color: INK, stroke: null, maxW: .46 }), T({ key: 'Right label', text: 'REALITY', x: .75, y: 75 / 1200, size: 62, font: 'display', color: '#E9532F', stroke: null, maxW: .46 })]; } },
+    holiday: { name: 'Holiday card', ic: '🎄', W: 1080, H: 1350, slots: [[120, 120, 840, 840]],
+      bgDraw: function (ctx, W, H) {
+        ctx.fillStyle = '#B3261E'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 90; i++) { ctx.beginPath(); ctx.arc(hash(i) * W, hash(i + 99) * H, 3 + hash(i + 7) * 6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = '#FFF8EC'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(70, 70, W - 140, H - 140, 30) : ctx.rect(70, 70, W - 140, H - 140); ctx.fill();
+      },
+      overDraw: function (ctx) {
+        const holly = function (x, y, r) { ctx.save(); ctx.translate(x, y); ctx.rotate(r);
+          ctx.fillStyle = '#2E7D4F'; [-1, 1].forEach(function (s) { ctx.beginPath(); ctx.ellipse(s * 34, 0, 40, 18, s * .35, 0, Math.PI * 2); ctx.fill(); });
+          ctx.fillStyle = '#D7262E'; [[0, -6], [-12, 8], [12, 8]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 11, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); };
+        holly(130, 120, -.5); holly(950, 120, .5); holly(130, 950, .5); holly(950, 950, -.5);
+      },
+      texts: function () { return [T({ key: 'Greeting', text: pick(['Merry Christmas!', 'Happy Holidays!', 'Season\'s Greetings', 'Happy Howlidays!']), y: 1080 / 1350, size: 118, font: 'hand', color: '#B3261E', stroke: null, maxW: .86 }),
+        T({ key: 'From', text: pick(['Love, Odie 🐾', 'From the goodest boy', 'I was good. Mostly.']), y: 1190 / 1350, size: 50, font: 'clean', color: '#2E7D4F', stroke: null })]; } }
   };
   function stamp(ctx, x, y, color, ch) {
     ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1964,7 +2114,7 @@ const STUDIO = (function () {
   // ---------- UI ----------
   const h = function (tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) { if (k === 'onclick' || k === 'oninput' || k === 'onchange') e[k] = attrs[k]; else e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; };
   const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  function toast(m) { if (window.APP) APP.toast(m); }
+  function toast(m) { if (typeof APP !== 'undefined') APP.toast(m); }
   const PANELS = [['photo', '📷 Photo'], ['layout', '🧩 Layout'], ['text', '✏️ Text'], ['stickers', '🎀 Stickers'], ['filter', '🎨 Filter'], ['animate', '🎬 Animate']];
 
   function mount(el) {
@@ -2009,7 +2159,7 @@ const STUDIO = (function () {
     if (tpl().slots.length > 1) {
       const sp = h('div', { class: 'slotpick' });
       sp.appendChild(h('b', { style: 'align-self:center' }, 'Filling:'));
-      tpl().slots.forEach(function (_, i) { sp.appendChild(h('button', { class: 'chip' + (S.activeSlot === i ? ' on' : ''), onclick: function () { S.activeSlot = i; renderPanel(); } }, (S.tpl === 'nopeyep' ? (i ? 'Yep spot' : 'Nope spot') : 'Spot ' + (i + 1)))); });
+      tpl().slots.forEach(function (_, i) { sp.appendChild(h('button', { class: 'chip' + (S.activeSlot === i ? ' on' : ''), onclick: function () { S.activeSlot = i; renderPanel(); } }, (S.tpl === 'nopeyep' ? (i ? 'Yep spot' : 'Nope spot') : S.tpl === 'vs' ? (i ? 'Reality' : 'Expectation') : 'Spot ' + (i + 1)))); });
       b.appendChild(sp);
     }
     const cur = S.slots[S.activeSlot] ? S.slots[S.activeSlot].p : -1;
@@ -2056,8 +2206,42 @@ const STUDIO = (function () {
       b.appendChild(r2);
     }
   }
+  // one-tap looks: a layout, filter, motion, stickers and words together
+  const PRESETS = [
+    { name: 'Deal with it', ic: '😎', tpl: 'classic', anim: 'dealwithit', stk: ['shades'], words: ['When someone says “bath”', 'Deal with it.'] },
+    { name: 'Sad boi', ic: '🥲', tpl: 'caption', filter: 'noir', stk: ['tear'], words: ['When you said “walk” but meant “later”'] },
+    { name: 'Party animal', ic: '🥳', tpl: 'classic', filter: 'pop', anim: 'party', stk: ['party'], words: ['It\'s my party', 'and I\'ll zoom if I want to'] },
+    { name: 'Royalty', ic: '👑', tpl: 'polaroid', filter: 'vintage', stk: ['crown'], words: ['His Royal Floofness'] },
+    { name: 'Snow day', ic: '❄️', tpl: 'holiday', filter: 'frost', anim: 'snow', stk: ['santa'] },
+    { name: 'Breaking news', ic: '📺', tpl: 'news', anim: 'zoom' },
+    { name: 'Most wanted', ic: '🤠', tpl: 'wanted', filter: 'vintage' },
+    { name: 'Cover star', ic: '📰', tpl: 'dogue', filter: 'warm', stk: ['shades'] },
+    { name: '3 AM zoomies', ic: '💨', tpl: 'classic', filter: 'pop', anim: 'zoomies', words: ['Nobody:', 'Me at 3 AM:'] },
+    { name: 'Love bug', ic: '💕', tpl: 'polaroid', filter: 'warm', anim: 'hearts', stk: ['heart'], words: ['love of my life'] },
+    { name: 'Motivational', ic: '🏔️', tpl: 'poster', filter: 'noir' },
+    { name: 'Rookie card', ic: '🃏', tpl: 'card', filter: 'pop', stk: ['ten'] },
+    { name: 'Influencer', ic: '📱', tpl: 'post', filter: 'warm' },
+    { name: 'Blockbuster', ic: '🎬', tpl: 'movie', filter: 'vintage', anim: 'zoom' },
+    { name: 'Wizard', ic: '🧙', tpl: 'classic', filter: 'vapor', anim: 'wag', stk: ['wizard'], words: ['You shall not', 'pass (without a treat)'] },
+    { name: 'Deep fried', ic: '🍳', tpl: 'classic', filter: 'deepfry', anim: 'vibrate', stk: ['laser'], words: ['WHEN THE CHEESE', 'HITS DIFFERENT'] }
+  ];
+  function applyPreset(P) {
+    setTemplate(P.tpl);
+    if (P.words) P.words.forEach(function (w, i) { if (S.texts[i]) S.texts[i].text = w; });
+    S.filter = P.filter || 'none';
+    const missing = [];
+    S.stickers = [];
+    (P.stk || []).forEach(function (k) { const d = STK[k]; if (!d) return; if (d.item && !unlocked(d.item)) { missing.push(ODIE.ITEMS[d.item].name.toLowerCase()); return; } const s = { id: uid++, kind: k, x: .5, y: .5, s: .2, rot: 0 }; placeSticker(s); S.stickers.push(s); });
+    setAnim(P.anim || 'none'); S.sel = null; renderPanel(); dirty();
+    toast(missing.length ? 'Almost! Buy the ' + missing.join(' and ') + ' in the Treat Shop to finish this look.' : P.name + ' look applied. Tap “Odie says…” under Text for new words.');
+  }
   function panelLayout(b) {
-    b.appendChild(h('h3', null, 'Choose a layout'));
+    b.appendChild(h('h3', null, 'Quick looks'));
+    b.appendChild(h('p', { class: 'sub' }, 'One tap sets the layout, filter, motion, stickers and words. Change anything afterwards.'));
+    const pg = h('div', { class: 'preset-grid' });
+    PRESETS.forEach(function (P) { pg.appendChild(h('button', { class: 'preset', onclick: function () { applyPreset(P); } }, '<span class="ic">' + P.ic + '</span>' + P.name)); });
+    b.appendChild(pg);
+    b.appendChild(h('h3', { style: 'margin-top:16px' }, 'Choose a layout'));
     b.appendChild(h('p', { class: 'sub' }, 'Each one comes with its own starter words. Switching layouts keeps your photo and stickers.'));
     const g = h('div', { class: 'tpl-grid' });
     Object.keys(TEMPLATES).forEach(function (k) { const P = TEMPLATES[k]; g.appendChild(h('button', { class: 'tpl' + (S.tpl === k ? ' on' : ''), onclick: function () { setTemplate(k); } }, '<span class="ic">' + P.ic + '</span>' + P.name)); });
@@ -2118,6 +2302,11 @@ const STUDIO = (function () {
     else if (S.tpl === 'classic' && n >= 2) { const p = pick(PAIRS); S.texts[0].text = p[0]; S.texts[1].text = p[1]; }
     else if (S.tpl === 'wanted' && n >= 2) S.texts[1].text = pick(CRIMES);
     else if (S.tpl === 'dogue' && n >= 4) { const c = pick(COVERS); S.texts[1].text = c[0].toUpperCase(); S.texts[2].text = c[1]; S.texts[3].text = c[2]; }
+    else if (S.tpl === 'poster' && n >= 2) { const p = pick(POSTERS); S.texts[0].text = p[0]; S.texts[1].text = p[1]; }
+    else if (S.tpl === 'news' && n >= 1) S.texts[0].text = pick(HEADLINES);
+    else if (S.tpl === 'post' && n >= 1) S.texts[0].text = pick(POSTS);
+    else if (S.tpl === 'card' && n >= 3) { const c = pick(CARDS); S.texts[1].text = c[0]; S.texts[2].text = c[1]; }
+    else if (S.tpl === 'movie' && n >= 2) { const m = pick(MOVIES); S.texts[0].text = m[1]; S.texts[1].text = m[0]; }
     else if (S.tpl === 'polaroid') S.texts[0].text = pick(['best boy, est. forever', 'my roommate', 'certified good boy', 'the face of an angel', 'love of my life', 'nap champion']);
     else { const L = (S.sel && S.sel.type === 'text' && selObj()) || S.texts[0]; if (L) L.text = pick(LINES); }
     if (panel === 'text') renderPanel(); dirty();
@@ -2311,7 +2500,9 @@ const GAME = (function () {
     const pool = ['hydrant', 'hydrant', 'gnome', 'bath'];
     if (d > 2500) pool.push('vacuum', 'pigeon'); if (d > 6000) pool.push('vacuum', 'pigeon', 'bath');
     const k = pool[Math.floor(Math.random() * pool.length)], o = OBS[k];
-    G.obs.push({ k: k, x: W + 40, y: GROUND() - o.y, w: o.w, h: o.h, extra: o.extra || 0, ph: Math.random() * 6, dead: false });
+    // the vacuum charges a bit faster than the street scrolls; gentler on phones, where it has less room to be seen coming
+    const extra = k === 'vacuum' ? (W < 600 ? 35 : 60) : (o.extra || 0);
+    G.obs.push({ k: k, x: W + 40, y: GROUND() - o.y, w: o.w, h: o.h, extra: extra, ph: Math.random() * 6, dead: false });
     // sometimes a second obstacle right behind, once things get going
     if (d > 4000 && Math.random() < .25 && !o.fly) G.obs.push({ k: 'hydrant', x: W + 40 + 70 + Math.random() * 30, y: GROUND(), w: 34, h: 50, extra: 0, ph: 0, dead: false });
     const gap = Math.max(.75, 1.7 - d / 9000) + Math.random() * .9;
@@ -2565,6 +2756,463 @@ const GAME = (function () {
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden && visible) show(false), visible = true; });
   return { mount: mount, show: show };
+})();
+
+/* Odie Arcade: two more games that earn bones for the Treat Shop.
+   Find Odie: spot the real Odie in a crowd of look-alikes before time runs out (in the spirit of Wii Play's Find Mii).
+   Odie Says: watch the tricks Odie does, then repeat them back. Every round is a brand-new, longer routine. */
+const ARCADE = (function () {
+  const INK = '#231F1C';
+  let hooks = {};
+  const $ = function (s, r) { return (r || document).querySelector(s); };
+  const el = function (tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  // ---------- Sound ----------
+  let ac = null;
+  function beep(f1, f2, dur, type, vol) {
+    if (hooks.muted && hooks.muted()) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = type || 'triangle'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime((vol || .08) * .75, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+    } catch (e) { /* optional */ }
+  }
+
+  // ---------- Look-alike dogs ----------
+  // Odie's own drawing, recoloured: a different coat, or the same coat with different clothes.
+  const BASE = { coat: '#3E3936', coatD: '#2B2725', coatL: '#57504C', tan: '#C99460', tanL: '#DDB384' };
+  const COATS = [
+    { coat: '#7A4E2D', coatD: '#5E3A20', coatL: '#94663F', tan: '#D9A86E', tanL: '#E8C291' },   // brown
+    { coat: '#D8C29A', coatD: '#BFA67A', coatL: '#E8D6B4', tan: '#EAD7AE', tanL: '#F4E7C9' },   // cream
+    { coat: '#8E8A86', coatD: '#74706C', coatL: '#A8A49F', tan: '#C99460', tanL: '#DDB384' },   // grey
+    { coat: '#1E1B1A', coatD: '#121010', coatL: '#2E2A28', tan: '#2E2A28', tanL: '#3A3532' },   // all black
+    { coat: '#B5652E', coatD: '#8F4C1F', coatL: '#CB7E45', tan: '#E8B07A', tanL: '#F0C79B' },   // ginger
+    { coat: '#55504C', coatD: '#403B38', coatL: '#6B6560', tan: '#B98656', tanL: '#D0A272' }    // slightly lighter, for later rounds
+  ];
+  function recolor(svg, pal) { let s = svg; Object.keys(BASE).forEach(function (k) { s = s.split(BASE[k]).join(pal[k]); }); return s; }
+  function imgFrom(svg) { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return im; }
+  function odieSvg(wear) { return ODIE.svg(wear || {}, { mode: 'awake', flat: true }); }
+  function wearKey(w) { return ODIE.SLOTS.map(function (s) { return w[s] || ''; }).join('|'); }
+  // Look-alikes must be easy to tell apart at a glance, so every outfit change involves something big:
+  // a hat, the sweater, wings, or the scarf (a cape mostly hides behind him). Small things (glasses, a bell) can change too, but never on their own.
+  const BOLD = { head: 1, body: 1 }, BOLD_ITEMS = { scarf: 1, wings: 1 };
+  function isBold(id) { const d = ODIE.ITEMS[id]; return !!d && (BOLD[d.slot] || BOLD_ITEMS[id]); }
+  function otherWear(base, rnd) {
+    const ids = Object.keys(ODIE.ITEMS).filter(function (id) { return !ODIE.ITEMS[id].grand; });
+    const bold = ids.filter(isBold), small = ids.filter(function (id) { return !isBold(id); });
+    for (let k = 0; k < 30; k++) {
+      const w = Object.assign({}, base), id = bold[Math.floor(rnd() * bold.length)], slot = ODIE.ITEMS[id].slot;
+      if (w[slot] === id || (w[slot] && rnd() < .3)) delete w[slot]; else w[slot] = id;
+      if (rnd() < .35) { const sid = small[Math.floor(rnd() * small.length)], ss = ODIE.ITEMS[sid].slot; if (w[ss] === sid) delete w[ss]; else w[ss] = sid; }
+      // the bold part has to differ, whatever happened to the small things
+      const boldKey = function (x) { return Object.keys(x).filter(function (sl) { return isBold(x[sl]); }).sort().map(function (sl) { return sl + x[sl]; }).join('|'); };
+      if (boldKey(w) !== boldKey(base)) return w;
+    }
+    const w = Object.assign({}, base); w.head = base.head === 'santa' ? 'chef' : 'santa'; return w;
+  }
+
+  // ---------- Find Odie ----------
+  const F = { wrap: null, cv: null, ctx: null, W: 640, H: 420, dpr: 1, raf: 0, last: 0, visible: false, phase: 'ready', time: 0, round: 0, found: 0, dogs: [], mode: 'still', light: { x: 320, y: 210 }, flash: null, shake: 0, imgs: { odie: null, decoys: [] }, earned: 0 };
+  const MODES = [
+    ['still', 'Find Odie!'], ['drift', 'They\'re wandering around.'], ['march', 'Parade time!'], ['still', 'Bigger crowd.'],
+    ['swirl', 'Round and round.'], ['dark', 'Lights out! Drag to move the light, then tap.'], ['bounce', 'Everyone\'s excited.'], ['drift', 'Faster now.'],
+    ['march', 'Busy street.'], ['dark', 'Lights out again. Drag, then tap.'], ['swirl', 'Dizzy yet?'], ['bounce', 'Chaos.']
+  ];
+  function rng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  // Each round has its own target: round 1 is her Odie as she dressed him, later rounds pick a fresh coat and outfit.
+  const LOOK_SLOTS = ['head', 'face', 'neck', 'body', 'back'];
+  function randomLook(rnd) {
+    const coat = Math.floor(rnd() * 6) - 1, wear = {}, slots = LOOK_SLOTS.slice();
+    for (let k = slots.length - 1; k > 0; k--) { const q = Math.floor(rnd() * (k + 1)); const t = slots[k]; slots[k] = slots[q]; slots[q] = t; }
+    const count = 1 + Math.floor(rnd() * 3);
+    if (slots.slice(0, count).every(function (sl) { return !BOLD[sl]; })) slots.unshift('head');
+    slots.slice(0, count).forEach(function (sl) { const ids = Object.keys(ODIE.ITEMS).filter(function (id) { return ODIE.ITEMS[id].slot === sl && !ODIE.ITEMS[id].grand; }); if (ids.length) wear[sl] = ids[Math.floor(rnd() * ids.length)]; });
+    return { coat: coat, wear: wear };
+  }
+  function lookSvg(coat, wear) { const s = odieSvg(wear); return coat < 0 ? s : recolor(s, COATS[coat]); }
+  function buildImages(look) {
+    const rnd = rng(Date.now() ^ (F.round * 7919)), wear = look.wear, c = look.coat;
+    F.imgs.odie = imgFrom(lookSvg(c, wear));
+    // a golden Odie's look-alikes are recoloured from his ordinary coat, so none of them is golden
+    const plainWear = Object.assign({}, wear); delete plainWear.special;
+    // near-twin coats never stand in for each other: Odie's own black-and-tan vs all black, brown vs ginger
+    const NEAR = { '-1': 3, '3': -1, '0': 4, '4': 0 };
+    const others = [-1, 0, 1, 2, 3, 4].filter(function (x) { return x !== c && NEAR[c] !== x; });
+    // coat decoys wear the target's clothes; outfit decoys keep the target's coat
+    const coatDecoys = others.map(function (p) { return { kind: 'coat', img: imgFrom(lookSvg(p, plainWear)) }; });
+    const seen = {}; seen[wearKey(wear)] = 1; const outfit = [];
+    for (let k = 0; k < 20 && outfit.length < 6; k++) { const w = otherWear(wear, rnd), key = wearKey(w); if (seen[key]) continue; seen[key] = 1; outfit.push({ kind: 'outfit', img: imgFrom(lookSvg(c, w)) }); }
+    const mixed = others.slice(0, 4).map(function (p) { return { kind: 'mixed', img: imgFrom(lookSvg(p, otherWear(plainWear, rnd))) }; });
+    F.imgs.decoys = coatDecoys.concat(mixed, outfit);
+  }
+  function decoyPool(round) {
+    const d = F.imgs.decoys;
+    if (round < 3) return d.filter(function (x) { return x.kind === 'coat' || x.kind === 'mixed'; });
+    if (round < 7) return d;
+    return d.filter(function (x) { return x.kind === 'outfit' || x.kind === 'coat'; });
+  }
+  function mountFind(host) {
+    host.innerHTML = '';
+    F.wrap = el('div', 'arc-wrap find-wrap');
+    // the Odie to find sits in a bar above the field, big enough to check at a glance, and never covers the crowd
+    F.wrap.innerHTML = '<div class="f-bar"><div class="f-target" title="Find this Odie"><span>FIND</span><img id="f-tgt" alt="The Odie to find"></div><div class="f-stats"><span class="g-pill" id="f-time">⏱ 0</span><span class="g-pill" id="f-found">🔍 0</span><span class="g-pill" id="f-best">🏆 0</span></div></div><canvas aria-label="Find Odie game"></canvas><div class="arc-over" id="f-over"></div>';
+    host.appendChild(F.wrap);
+    F.cv = F.wrap.querySelector('canvas'); F.ctx = F.cv.getContext('2d');
+    const pt = function (e) { const r = F.cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * F.W, y: (e.clientY - r.top) / r.height * F.H }; };
+    // Lights-out rounds on a touch screen: drag to move the light, which shines a little above the finger so it isn't hidden;
+    // lift, then tap the dog you can see. With a mouse the light follows the pointer and a click picks.
+    let drag = null;
+    const lift = function () { return Math.min(110, F.H * .24); };
+    F.cv.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); const p = pt(e);
+      if (F.mode === 'dark' && e.pointerType === 'touch' && F.phase === 'play') { drag = { x: p.x, y: p.y, moved: false }; return; }
+      if (F.mode === 'dark') F.light = p;
+      if (F.phase === 'play') tapFind(p);
+    });
+    F.cv.addEventListener('pointermove', function (e) {
+      if (F.mode !== 'dark') return; const p = pt(e);
+      if (e.pointerType === 'touch') { if (!drag) return; if (Math.hypot(p.x - drag.x, p.y - drag.y) > 10) drag.moved = true; if (drag.moved) F.light = { x: p.x, y: Math.max(8, p.y - lift()) }; }
+      else F.light = p;
+    });
+    const endTouch = function (e) { if (!drag) return; const d = drag; drag = null; if (!d.moved && F.phase === 'play' && e.type === 'pointerup') tapFind(pt(e)); };
+    F.cv.addEventListener('pointerup', endTouch); F.cv.addEventListener('pointercancel', endTouch);
+    F.wrap.addEventListener('touchstart', function (e) { if (e.target === F.cv && (F.phase === 'play' || F.phase === 'found')) e.preventDefault(); }, { passive: false });
+    F.wrap.addEventListener('touchmove', function (e) { if (e.target === F.cv && F.phase === 'play') e.preventDefault(); }, { passive: false });
+    window.addEventListener('resize', sizeFind);
+    sizeFind(); findReady();
+  }
+  function sizeFind() {
+    if (!F.cv) return;
+    const w = Math.max(280, F.wrap.clientWidth || 640), h = Math.round(w < 600 ? Math.min(w * .9, window.innerHeight * .46) : Math.min(w * .66, Math.max(380, window.innerHeight * .66)));
+    F.dpr = Math.min(window.devicePixelRatio || 1, 2); F.W = w; F.H = h;
+    F.cv.width = w * F.dpr; F.cv.height = h * F.dpr; F.cv.style.height = h + 'px';
+    F.ctx.setTransform(F.dpr, 0, 0, F.dpr, 0, 0); drawFind();
+  }
+  function hudFind() {
+    const t = $('#f-time', F.wrap), f = $('#f-found', F.wrap), b = $('#f-best', F.wrap);
+    if (t) { t.textContent = '⏱ ' + Math.max(0, Math.ceil(F.time)); t.classList.toggle('low', F.time < 8 && F.phase === 'play'); }
+    if (f) f.textContent = '🔍 ' + F.found; if (b) b.textContent = '🏆 ' + ((hooks.best && hooks.best('find')) || 0);
+  }
+  function findReady() {
+    F.phase = 'ready'; F.dogs = []; F.mode = 'still'; hudFind(); drawFind();
+    const tg = $('#f-tgt', F.wrap); if (tg) tg.removeAttribute('src');
+    const o = $('#f-over', F.wrap); o.className = 'arc-over show';
+    o.innerHTML = '<div class="arc-card"><h3>🔍 Find Odie</h3><p>Odie is hiding in a crowd of look-alikes. Tap the one that matches before the clock runs out. Each find adds time, each wrong tap costs some.</p><p class="small">Odie changes his look every round, so check the card each time. About 7 bones for every find, plus 23 more for reaching 12.</p><button class="btn" id="f-go">Start</button></div>';
+    $('#f-go', o).onclick = function () { startFind(); };
+  }
+  function startFind() { F.time = 25; F.round = 0; F.found = 0; F.earned = 0; setTimeout(nextRound, 120); }
+  function nextRound() {
+    const m = MODES[F.round % MODES.length]; F.mode = m[0];
+    buildImages(F.round === 0 ? { coat: -1, wear: (hooks.wear && hooks.wear()) || {} } : randomLook(rng(Date.now() + F.round * 104729)));
+    const tg = $('#f-tgt', F.wrap); if (tg) tg.src = F.imgs.odie.src;
+    const o = $('#f-over', F.wrap); o.className = 'arc-over show intro';
+    o.innerHTML = '<div class="arc-card"><div class="small">Round ' + (F.round + 1) + (F.round ? ' · a new look!' : '') + '</div><h3>Find this Odie</h3><img class="target" alt="Odie" src="' + F.imgs.odie.src + '"><p>' + m[1] + '</p><button class="btn" id="f-ready">Go!</button></div>';
+    F.phase = 'intro'; const go = function () { if (F.phase !== 'intro') return; o.className = 'arc-over'; setupRound(); F.phase = 'play'; F.last = performance.now(); loopFind(); };
+    $('#f-ready', o).onclick = go; clearTimeout(F.introT); F.introT = setTimeout(go, F.round ? 3200 : 2400);
+    hudFind();
+  }
+  // Every layout keeps a clear gap between dogs, so no one ever hides behind (or on top of) anyone else.
+  const AR = 360 / 320;   // sprite height / width
+  function fitGrid(n, W, H, hop) {
+    let best = { cols: 1, rows: n, s: 0 };
+    for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols), s = Math.min(W / cols, H / (rows * AR * hop)); if (s > best.s) best = { cols: cols, rows: rows, s: s }; }
+    return best;
+  }
+  // Crowds grow round by round, but never so much that the dogs get hard to see: on phones there are fewer of them,
+  // and if a layout would shrink them below a comfortable size, the crowd thins until they fit.
+  function setupRound() {
+    const phone = F.W < 600, r = F.round, MIN = phone ? 50 : 62;
+    let n = phone ? Math.min(8 + r * 2, 24) : Math.min(10 + r * 3, 46);
+    // every few rounds is a small crowd of big dogs, so the size keeps changing
+    if (r % 4 === 3) n = Math.max(8, Math.round(n * .6));
+    for (let k = 0; k < 20; k++) { layoutRound(n); if (F.size >= MIN || n <= 8) break; n = Math.max(8, n - 2); }
+  }
+  function layoutRound(n) {
+    const TOP = 8, W = F.W, H = F.H, r = F.round, this_n = n, pool = decoyPool(r), rnd = rng(Date.now() + r * 7 + Math.floor(Math.random() * 1e9)), AH = H - TOP;
+    const speed = (F.mode === 'drift' || F.mode === 'dark' ? 46 : 34) * (1 + r * .06);
+    const pickImg = function () { return pool[Math.floor(rnd() * pool.length)].img; };
+    F.dogs = [];
+    if (F.mode === 'still' || F.mode === 'bounce' || F.mode === 'drift' || F.mode === 'dark') {
+      const hop = F.mode === 'bounce' ? 1.35 : 1, g = fitGrid(n, W, AH, hop);
+      const cw = W / g.cols, ch = AH / g.rows;
+      // moving crowds get smaller dogs so there is room to pass each other
+      let size = Math.min(96, g.s * (F.mode === 'drift' || F.mode === 'dark' ? .74 : .9));
+      F.size = size; const hgt = size * AR;
+      const cells = []; for (let k = 0; k < g.cols * g.rows; k++) cells.push(k);
+      for (let k = cells.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); const t = cells[k]; cells[k] = cells[j]; cells[j] = t; }
+      for (let i = 0; i < n; i++) {
+        const c = cells[i] % g.cols, row = Math.floor(cells[i] / g.cols);
+        const jx = (cw - size) / 2 * .9, jy = (ch - hgt * hop) / 2 * .9;
+        const d = { odie: i === 0, img: pickImg(i), ph: rnd() * Math.PI * 2, x: (c + .5) * cw + (rnd() * 2 - 1) * Math.max(0, jx), y: TOP + (row + .5) * ch + (F.mode === 'bounce' ? (hgt * (hop - 1)) / 2 : 0) + (rnd() * 2 - 1) * Math.max(0, jy) };
+        d.hop = F.mode === 'bounce' ? Math.max(0, Math.min(size * .3, ch - hgt - 2)) : 0;
+        if (F.mode === 'drift' || F.mode === 'dark') { const a = rnd() * Math.PI * 2, v = speed * (.6 + rnd() * .8); d.vx = Math.cos(a) * v; d.vy = Math.sin(a) * v; }
+        F.dogs.push(d);
+      }
+    } else if (F.mode === 'march') {
+      // rows a full dog-height apart; dogs in a row evenly spaced and moving together
+      let size = 96, rows, per, span;
+      for (; size > 24; size -= 2) { rows = Math.floor(AH / (size * AR * 1.06)); span = W + size * 2; per = Math.floor(span / (size * 1.18)); if (rows >= 1 && rows * per >= n) break; }
+      F.size = size; const rowH = AH / rows;
+      const counts = []; for (let k = 0; k < rows; k++) counts.push(Math.floor(n / rows) + (k < n % rows ? 1 : 0));
+      let i = 0;
+      for (let rI = 0; rI < rows; rI++) {
+        const cnt = counts[rI], v = (rI % 2 ? -1 : 1) * speed * (1.1 + rI * .07), off = rnd() * span;
+        for (let k = 0; k < cnt; k++, i++) F.dogs.push({ odie: i === 0, img: pickImg(i), ph: rnd() * Math.PI * 2, span: span, x: ((off + k * span / cnt) % span) - size, y: TOP + (rI + .5) * rowH, vx: v });
+      }
+    } else {   // swirl: rings spaced apart, each ring evenly spaced and turning as one (a slightly smaller crowd keeps dogs readable)
+      let size = 96, rings; const n = Math.min(this_n, 26);
+      const R = Math.min(W, AH) / 2;
+      for (; size > 22; size -= 2) {
+        // rings turn in opposite directions, so spacing uses the dog's full diagonal: no angle can bring two together
+        // fill from the outside ring inwards, so a small crowd makes one big wheel instead of a cramped one
+        const hgt = size * AR, D = Math.hypot(size, hgt) * 1.01; rings = []; let cap = 0, rad = R - hgt / 2;
+        while (rad >= 0 && cap < n) {
+          let c; if (rad < D * .55) { c = 1; rad = 0; } else c = Math.floor(2 * Math.PI * rad / (D * 1.05));
+          if (c >= 1) { rings.push({ rad: rad, cap: c }); cap += c; }
+          if (rad === 0) break; rad -= D;
+        }
+        if (cap >= n) break;
+      }
+      F.size = size; let left = n, i = 0; const cx = W / 2, cy = TOP + AH / 2;
+      rings.forEach(function (rg, k) {
+        const cnt = Math.min(rg.cap, left); left -= cnt; const w = (k % 2 ? -1 : 1) * (.22 + .05 * k) * (1 + r * .04), a0 = rnd() * Math.PI * 2;
+        for (let q = 0; q < cnt; q++, i++) { const ang = a0 + q * 2 * Math.PI / cnt; F.dogs.push({ odie: i === 0, img: pickImg(i), ph: 0, rad: rg.rad, ang: ang, w: w, cx: cx, cy: cy, x: cx + Math.cos(ang) * rg.rad, y: cy + Math.sin(ang) * rg.rad }); }
+      });
+    }
+    // Odie can be any one of them: centre of the swirl, any parade row, any grid cell
+    F.dogs.forEach(function (d) { d.odie = false; });
+    const od = F.dogs[Math.floor(rnd() * F.dogs.length)]; od.odie = true; od.img = F.imgs.odie;
+    F.light = { x: W / 2, y: TOP + AH / 2 };
+  }
+  function stepDogs(dt, t) {
+    const W = F.W, H = F.H, s = F.size, hgt = s * AR, TOP = 8;
+    F.dogs.forEach(function (d) {
+      if (F.mode === 'march') { d.x += d.vx * dt; if (d.vx > 0 && d.x > d.span - s) d.x -= d.span; if (d.vx < 0 && d.x < -s) d.x += d.span; d.oy = Math.abs(Math.sin(t * 6 + d.ph)) * -3; }
+      else if (F.mode === 'swirl') { d.ang += d.w * dt; d.x = d.cx + Math.cos(d.ang) * d.rad; d.y = d.cy + Math.sin(d.ang) * d.rad; }
+      else if (F.mode === 'drift' || F.mode === 'dark') {
+        d.x += d.vx * dt; d.y += d.vy * dt;
+        if (d.x < s / 2) { d.x = s / 2; d.vx = Math.abs(d.vx); } if (d.x > W - s / 2) { d.x = W - s / 2; d.vx = -Math.abs(d.vx); }
+        if (d.y < TOP + hgt / 2) { d.y = TOP + hgt / 2; d.vy = Math.abs(d.vy); } if (d.y > H - hgt / 2) { d.y = H - hgt / 2; d.vy = -Math.abs(d.vy); }
+      }
+      else if (F.mode === 'bounce') d.oy = -Math.abs(Math.sin(t * 5 + d.ph)) * d.hop;
+      else d.oy = Math.sin(t * 2 + d.ph) * 1.5;
+    });
+    if (F.mode === 'drift' || F.mode === 'dark') {   // wandering dogs bump off each other instead of overlapping
+      const mx = s * 1.02, my = hgt * 1.0, D = F.dogs;
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) {
+        const a = D[i], b = D[j], dx = b.x - a.x, dy = b.y - a.y, ox = mx - Math.abs(dx), oy = my - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        if (ox < oy) { const p = ox / 2 * (dx < 0 ? -1 : 1); a.x -= p; b.x += p; if ((b.vx - a.vx) * dx < 0) { const t2 = a.vx; a.vx = b.vx; b.vx = t2; } }
+        else { const p = oy / 2 * (dy < 0 ? -1 : 1); a.y -= p; b.y += p; if ((b.vy - a.vy) * dy < 0) { const t2 = a.vy; a.vy = b.vy; b.vy = t2; } }
+      }
+    }
+  }
+  function loopFind() {
+    cancelAnimationFrame(F.raf);
+    const tick = function (now) {
+      if (!F.visible) { F.last = now; F.raf = requestAnimationFrame(tick); return; }
+      const dt = Math.min(.05, (now - F.last) / 1000); F.last = now;
+      if (F.phase === 'play') { F.time -= dt; if (F.time <= 0) { F.time = 0; endFind(); } }
+      if (F.phase === 'play' || F.phase === 'found') stepDogs(F.phase === 'found' ? 0 : dt, now / 1000);
+      F.shake = Math.max(0, F.shake - dt * 3);
+      drawFind(now / 1000); hudFind();
+      if (F.phase === 'play' || F.phase === 'found') F.raf = requestAnimationFrame(tick);
+    };
+    F.raf = requestAnimationFrame(tick);
+  }
+  function drawFind(t) {
+    const c = F.ctx, W = F.W, H = F.H; if (!c) return;
+    c.save(); if (F.shake) c.translate((Math.random() - .5) * 10 * F.shake, 0);
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#BFE6F7'); g.addColorStop(1, '#D8F0C6'); c.fillStyle = g; c.fillRect(-10, 0, W + 20, H);
+    c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc((i * 173) % W, 30 + (i * 97) % (H - 60), 26 + (i % 3) * 10, 0, Math.PI * 2); c.fill(); }
+    const s = F.size || 70, hgt = s * 360 / 320;
+    F.dogs.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (d) {
+      if (!d.img.complete) return;
+      const yy = d.y + (d.oy || 0);
+      const big = F.phase === 'found' && d.odie ? 1.15 : 1;
+      c.drawImage(d.img, d.x - s * big / 2, yy - hgt * big / 2, s * big, hgt * big);
+    });
+    if (F.mode === 'dark' && (F.phase === 'play')) {
+      const L = F.light, R = Math.max(80, Math.min(W, H) * (W < 600 ? .28 : .2));
+      const gr = c.createRadialGradient(L.x, L.y, R * .55, L.x, L.y, R);
+      gr.addColorStop(0, 'rgba(10,12,24,0)'); gr.addColorStop(1, 'rgba(10,12,24,.96)');
+      c.fillStyle = gr; c.fillRect(-10, 0, W + 20, H);
+    }
+    if (F.flash) {
+      const f = F.flash, a = Math.max(0, 1 - (performance.now() - f.t) / 900);
+      c.globalAlpha = a; c.lineWidth = 6; c.strokeStyle = f.ok ? '#FFD166' : '#E9532F';
+      if (f.ok) { c.beginPath(); c.arc(f.x, f.y, s * .9, 0, Math.PI * 2); c.stroke(); }
+      else { c.beginPath(); c.moveTo(f.x - 16, f.y - 16); c.lineTo(f.x + 16, f.y + 16); c.moveTo(f.x + 16, f.y - 16); c.lineTo(f.x - 16, f.y + 16); c.stroke(); }
+      c.font = '700 22px Nunito, system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = f.ok ? INK : '#E9532F'; c.fillText(f.ok ? '+3s' : '−3s', f.x, f.y - s * .75); c.globalAlpha = 1;
+      if (!a) F.flash = null;
+    }
+    c.restore();
+  }
+  function tapFind(p) {
+    const s = F.size, hgt = s * 360 / 320; let hit = null;
+    // a tap on Odie counts even if a look-alike overlaps him a little
+    const od = F.dogs.find(function (d) { return d.odie; }), oy = od.y + (od.oy || 0);
+    if (Math.abs(p.x - od.x) < s * .34 && p.y > oy - hgt * .36 && p.y < oy + hgt * .4) hit = od;
+    if (!hit) F.dogs.slice().sort(function (a, b) { return b.y - a.y; }).some(function (d) { const yy = d.y + (d.oy || 0); if (Math.abs(p.x - d.x) < s * .4 && p.y > yy - hgt * .42 && p.y < yy + hgt * .45) { hit = d; return true; } return false; });
+    if (!hit) return;
+    if (hit.odie) {
+      F.found++; F.time = Math.min(60, F.time + 3); F.flash = { ok: true, x: hit.x, y: hit.y + (hit.oy || 0), t: performance.now() };
+      beep(660, 1320, .12, 'triangle', .08); setTimeout(function () { beep(990, 1480, .14, 'triangle', .07); }, 90);
+      F.phase = 'found'; setTimeout(function () { if (F.phase !== 'found') return; F.round++; nextRound(); }, 850);
+    } else {
+      F.time -= 3; F.shake = 1; F.flash = { ok: false, x: p.x, y: p.y, t: performance.now() }; beep(220, 110, .2, 'square', .05);
+      if (F.time <= 0) { F.time = 0; endFind(); }
+    }
+  }
+  function endFind() {
+    if (F.phase === 'over') return; F.phase = 'over'; cancelAnimationFrame(F.raf);
+    const bones = Math.round(F.found * 6.9) + (F.found >= 12 ? 23 : 0);
+    const best = Math.max((hooks.best && hooks.best('find')) || 0, F.found); hooks.setBest && hooks.setBest('find', best);
+    if (bones) hooks.award && hooks.award(bones);
+    hudFind(); drawFind();
+    const o = $('#f-over', F.wrap); o.className = 'arc-over show';
+    o.innerHTML = '<div class="arc-card"><h3>Time\'s up!</h3><p class="big">You found Odie <b>' + F.found + '</b> time' + (F.found === 1 ? '' : 's') + '.</p>' + (bones ? '<p>🦴 +' + bones + ' bones' + (F.found >= 12 ? ' (with a 12-find bonus)' : '') + '</p>' : '<p>Odie was hiding well. Try again?</p>') + (F.found >= best && F.found ? '<p class="small">New best!</p>' : '') + '<button class="btn" id="f-again">Play again</button></div>';
+    $('#f-again', o).onclick = startFind;
+  }
+
+  // ---------- Odie Says ----------
+  // Each trick has its own move and sound, so the routine is read from Odie himself, not from lit-up buttons.
+  const PADS = [
+    { id: 'sit', label: 'Sit', ic: '🐾', color: '#4FB3E8', cls: 'do-sit' },
+    { id: 'bark', label: 'Woof', ic: '🗯️', color: '#FFD166', cls: 'do-woof', say: 'WOOF!' },
+    { id: 'spin', label: 'Spin', ic: '🌀', color: '#FF9EBB', cls: 'do-spin' },
+    { id: 'paw', label: 'Shake', ic: '🤝', color: '#6CCB8E', cls: 'do-shake' }
+  ];
+  let acTest = null;
+  // every trick plays through its own level, set so the four sound about equally loud (measured, see tools/levels)
+  const LEVEL = { sit: 0.47, bark: 0.25, spin: 2.0, paw: 2.95 };
+  function lvl(a, name) { const g = a.createGain(); g.gain.value = LEVEL[name]; g.connect(a.destination); return g; }
+  function audio() { if (acTest) return acTest; if (hooks.muted && hooks.muted()) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch (e) { return null; } }
+  function noise(a, dur) { const b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = a.createBufferSource(); n.buffer = b; return n; }
+  const SFX = {
+    // a cartoon slide-whistle drop, then a bump as he lands
+    sit: function () {
+      const a = audio(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(260, t + .24);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.setValueAtTime(.16, t + .18); g.gain.exponentialRampToValueAtTime(.0001, t + .26);
+      o.connect(g); g.connect(lvl(a, 'sit')); o.start(t); o.stop(t + .28);
+      const o2 = a.createOscillator(), g2 = a.createGain(), t2 = t + .25; o2.type = 'sine'; o2.frequency.setValueAtTime(150, t2); o2.frequency.exponentialRampToValueAtTime(48, t2 + .16);
+      g2.gain.setValueAtTime(.0001, t2); g2.gain.exponentialRampToValueAtTime(.5, t2 + .008); g2.gain.exponentialRampToValueAtTime(.0001, t2 + .2);
+      o2.connect(g2); g2.connect(lvl(a, 'sit')); o2.start(t2); o2.stop(t2 + .22);
+    },
+    sitOld: function () { const a = audio(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(190, t + .12); o.frequency.exponentialRampToValueAtTime(70, t + .32); g.gain.setValueAtTime(.0001, t); g.gain.setValueAtTime(.22, t + .12); g.gain.exponentialRampToValueAtTime(.0001, t + .36); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .4); },
+    // a real-sounding woof: a short recorded-style clip (built offline in tools/woof.py), pitched a touch differently each time
+    bark: function () {
+      const a = audio(); if (!a) return;
+      if (woofBuf) { const src = a.createBufferSource(), g = a.createGain(); src.buffer = woofBuf; src.playbackRate.value = .94 + Math.random() * .1; g.gain.value = .9; src.connect(g); g.connect(lvl(a, 'bark')); src.start(); return; }
+      loadWoof(a); const t = a.currentTime, f = a.createBiquadFilter(), g = a.createGain(), o = a.createOscillator(), o2 = a.createOscillator(), n = noise(a, .22), ng = a.createGain();
+      f.type = 'lowpass'; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(500, t + .2); f.Q.value = 6;
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(420, t + .03); o.frequency.exponentialRampToValueAtTime(150, t + .2);
+      o2.type = 'square'; o2.frequency.setValueAtTime(165, t); o2.frequency.exponentialRampToValueAtTime(80, t + .2);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+      ng.gain.setValueAtTime(.12, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .12);
+      o.connect(f); o2.connect(f); n.connect(ng); ng.connect(f); f.connect(g); g.connect(lvl(a, 'bark'));
+      o.start(t); o2.start(t); n.start(t); o.stop(t + .25); o2.stop(t + .25); n.stop(t + .25);
+    },
+    // a rising whoosh for the spin
+    spin: function () { const a = audio(); if (!a) return; const t = a.currentTime, n = noise(a, .5), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2600, t + .3); f.frequency.exponentialRampToValueAtTime(900, t + .48); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + .5); n.connect(f); f.connect(g); g.connect(lvl(a, 'spin')); n.start(t); n.stop(t + .52); },
+    // two light pats for the handshake
+    paw: function () { [0, .16].forEach(function (d) { const a = audio(); if (!a) return; const t = a.currentTime + .12 + d, o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(380, t + .07); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g); g.connect(lvl(a, 'paw')); o.start(t); o.stop(t + .1); }); }
+  };
+  const WOOF_WAV = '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';
+  let woofBuf = null, woofLoading = false;
+  function loadWoof(a) {
+    if (woofBuf || woofLoading || !a) return; woofLoading = true;
+    try { const bin = atob(WOOF_WAV), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); a.decodeAudioData(arr.buffer, function (b) { woofBuf = b; }, function () { woofLoading = false; }); } catch (e) { woofLoading = false; }
+  }
+  const Z = { host: null, seq: [], i: 0, phase: 'ready', round: 0, cleared: 0, earned: 0, busy: false, timers: [] };
+  function later(fn, ms) { Z.timers.push(setTimeout(fn, ms)); }
+  function mountSays(host) {
+    Z.host = host; host.innerHTML = '';
+    const w = el('div', 'arc-wrap says-wrap');
+    w.innerHTML = '<div class="g-hud"><span class="g-pill" id="z-round">Round 0</span><span class="g-pill" id="z-best">🏆 0</span></div>' +
+      '<div class="says-stage"><div class="says-odie" id="z-odie"></div><div class="says-bubble" id="z-bub"></div><div class="says-step" id="z-step"></div></div>' +
+      '<div class="says-msg" id="z-msg">Watch what Odie does, then do it back.</div>' +
+      '<div class="pads">' + PADS.map(function (p, i) { return '<button class="pad" data-i="' + i + '" style="--pc:' + p.color + '" aria-label="' + p.label + '"><span class="pi">' + p.ic + '</span><span class="pl">' + p.label + '</span></button>'; }).join('') + '</div>' +
+      '<div class="says-cta"><button class="btn" id="z-go">Start</button></div>';
+    host.appendChild(w);
+    w.querySelectorAll('.pad').forEach(function (b) { b.addEventListener('pointerdown', function (e) { e.preventDefault(); padTap(+b.dataset.i, b); }); });
+    $('#z-go', w).onclick = startSays;
+    drawSaysOdie(); hudSays();
+  }
+  function drawSaysOdie() { const o = $('#z-odie', Z.host); if (o) o.innerHTML = ODIE.svg((hooks.wear && hooks.wear()) || {}, { mode: 'awake' }); }
+  function hudSays() { const r = $('#z-round', Z.host), b = $('#z-best', Z.host); if (r) r.textContent = 'Round ' + Z.round + (Z.seq.length ? ' · ' + Z.seq.length + ' tricks' : ''); if (b) b.textContent = '🏆 ' + ((hooks.best && hooks.best('says')) || 0); }
+  function msg(t) { const m = $('#z-msg', Z.host); if (m) m.textContent = t; }
+  // Odie performs one trick. The class is removed and re-added so the same trick twice in a row plays twice.
+  function act(i, ms) {
+    const p = PADS[i], box = $('#z-odie', Z.host), svg = box && box.querySelector('svg'), bub = $('#z-bub', Z.host);
+    if (!svg) return;
+    PADS.forEach(function (q) { svg.classList.remove(q.cls); }); bub.classList.remove('show');
+    void svg.getBoundingClientRect();
+    svg.style.setProperty('--d', ms + 'ms'); svg.classList.add(p.cls);
+    if (p.say) { bub.textContent = p.say; bub.classList.add('show'); }
+    SFX[p.id]();
+    later(function () { svg.classList.remove(p.cls); bub.classList.remove('show'); }, ms);
+  }
+  function startSays() {
+    Z.timers.forEach(clearTimeout); Z.timers = []; Z.seq = []; Z.round = 0; Z.cleared = 0; Z.earned = 0; Z.phase = 'show';
+    $('#z-go', Z.host).parentNode.classList.add('hide'); drawSaysOdie(); loadWoof(audio()); nextSays();
+  }
+  // A brand-new routine every round, one trick longer than the last (3, 4, 5…), never the same trick three times running.
+  function nextSays() {
+    Z.round++; const len = Z.round + 2, seq = [];
+    while (seq.length < len) { const n = Math.floor(Math.random() * 4); if (seq.length >= 2 && seq[seq.length - 1] === n && seq[seq.length - 2] === n) continue; seq.push(n); }
+    Z.seq = seq; hudSays(); playSeq();
+  }
+  function stepDots(done) { const s = $('#z-step', Z.host); if (s) s.innerHTML = Z.seq.map(function (_, k) { return '<i' + (k < done ? ' class="on"' : '') + '></i>'; }).join(''); }
+  function playSeq() {
+    Z.phase = 'show'; msg('Watch Odie… (' + Z.seq.length + ' tricks)'); Z.host.querySelector('.pads').classList.add('locked'); stepDots(0);
+    const ms = Math.max(520, 820 - Z.round * 30), gap = Math.max(200, 320 - Z.round * 12);
+    Z.seq.forEach(function (n, k) { later(function () { act(n, ms); stepDots(k + 1); }, 900 + k * (ms + gap)); });
+    later(function () { Z.phase = 'input'; Z.i = 0; stepDots(0); msg('Your turn!'); Z.host.querySelector('.pads').classList.remove('locked'); }, 900 + Z.seq.length * (ms + gap));
+  }
+  function bonesFor(len) { return Math.round(len * 4.6) + (len === 7 ? 23 : 0); }
+  function padTap(i, btn) {
+    if (Z.phase !== 'input') return;
+    btn.classList.add('press'); setTimeout(function () { btn.classList.remove('press'); }, 140);
+    act(i, 420);
+    if (i !== Z.seq[Z.i]) { endSays(); return; }
+    Z.i++; stepDots(Z.i);
+    if (Z.i === Z.seq.length) {
+      Z.phase = 'show'; Z.cleared++; Z.earned += bonesFor(Z.seq.length);
+      msg(['Good boy!', 'Nailed it!', 'Treat earned!', 'Woof!'][Z.round % 4] + ' Next routine is all new.');
+      later(nextSays, 1300);
+    }
+  }
+  function endSays() {
+    Z.phase = 'over'; beep(260, 90, .45, 'sawtooth', .06); Z.host.querySelector('.pads').classList.add('locked');
+    const done = Z.cleared, bones = Z.earned, longest = done ? done + 2 : 0;
+    const best = Math.max((hooks.best && hooks.best('says')) || 0, done); hooks.setBest && hooks.setBest('says', best);
+    if (bones) hooks.award && hooks.award(bones);
+    const svg = Z.host.querySelector('#z-odie svg'); if (svg) svg.classList.add('tilt2');
+    msg(done ? 'Oops! You cleared ' + done + ' routine' + (done === 1 ? '' : 's') + ', up to ' + longest + ' tricks long. 🦴 +' + bones + ' bones' + (done >= best ? ' · New best!' : '') : 'Oops! That wasn\'t it. Try again?');
+    Z.seq = []; hudSays();
+    const cta = $('#z-go', Z.host); cta.textContent = 'Play again'; cta.parentNode.classList.remove('hide');
+  }
+
+  function show(which, on) {
+    F.visible = on && which === 'find';
+    if (!F.visible && F.phase === 'play') { /* the clock pauses while hidden */ }
+    if (F.visible && (F.phase === 'play' || F.phase === 'found')) { F.last = performance.now(); loopFind(); }
+    if (F.visible) sizeFind();
+    if (!(on && which === 'says')) { Z.timers.forEach(clearTimeout); Z.timers = []; if (Z.phase === 'show' || Z.phase === 'input') { Z.phase = 'ready'; if (Z.host) { msg('Paused. Start again whenever you like.'); const cta = $('#z-go', Z.host); if (cta) { cta.textContent = 'Start'; cta.parentNode.classList.remove('hide'); } } } }
+    if (on && which === 'says' && Z.host) drawSaysOdie();
+  }
+  return { mountFind: mountFind, mountSays: mountSays, show: show, _f: F, _z: Z, _setup: function (m, r) { F.mode = m; F.round = r; setupRound(); }, _step: stepDogs, _next: nextRound,
+    // test hook: render one trick sound offline and hand back the samples
+    _render: function (name) {
+      const oc = new OfflineAudioContext(1, 44100, 44100);
+      const go = function () { acTest = oc; SFX[name](); acTest = null; return oc.startRendering().then(function (b) { return Array.from(b.getChannelData(0)); }); };
+      if (name !== 'bark' || woofBuf) return go();
+      return new Promise(function (res) { const bin = atob(WOOF_WAV), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); oc.decodeAudioData(arr.buffer, function (b) { woofBuf = b; res(go()); }); });
+    }, setHooks: function (h) { hooks = h || {}; } };
 })();
 
 /* The festive background: a snowy neighborhood behind the whole app, full of Odies doing Odie things.
@@ -2915,7 +3563,7 @@ const APP = (function () {
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
 
   // ---------- Tabs ----------
-  const TABS = [['home', '🏠', 'Home'], ['studio', '🎨', 'Studio'], ['play', '🎮', 'Zoomies'], ['gallery', '🖼️', 'Gallery'], ['about', '💌', 'About']];
+  const TABS = [['home', '🏠', 'Home'], ['studio', '🎨', 'Studio'], ['play', '🎮', 'Arcade'], ['gallery', '🖼️', 'Gallery'], ['about', '💌', 'About']];
   let tab = 'home'; const views = {};
   function buildNav() {
     const top = $('#tabs-top'), bot = $('#tabs-bottom'); top.innerHTML = ''; bot.innerHTML = '';
@@ -2927,7 +3575,7 @@ const APP = (function () {
   function go(t, opts) {
     tab = t; buildNav();
     Object.keys(views).forEach(function (k) { views[k].classList.toggle('hidden', k !== t); });
-    STUDIO.show(t === 'studio'); GAME.show(t === 'play');
+    STUDIO.show(t === 'studio'); GAME.show(t === 'play' && arcadeGame === 'zoomies'); ARCADE.show(arcadeGame, t === 'play');
     if (t === 'home') renderHome(); if (t === 'gallery') renderGallery();
     if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
   }
@@ -3147,10 +3795,31 @@ const APP = (function () {
     let msg = canBuy.length ? '🛍️ You can afford ' + (canBuy.length === 1 ? 'the ' + ITEMS[canBuy[0]].name.toLowerCase() : canBuy.length + ' things') + ' in the Treat Shop!' : nxt ? '🦴 ' + (ITEMS[nxt].price - st.bones) + ' more bones for the ' + ITEMS[nxt].name.toLowerCase() : '🏆 Odie owns everything. Legend.';
     return { best: best, bestScore: st.best, total: st.bones, next: msg };
   }
-  let playCloset = null;
+  let playCloset = null, arcadeGame = 'zoomies';
+  const ARC_GAMES = [['zoomies', '💨', 'Zoomies', 'Run, jump, grab bones'], ['find', '🔍', 'Find Odie', 'Spot him in the crowd'], ['says', '🔁', 'Odie Says', 'Repeat his tricks']];
+  function pickGame(id) {
+    arcadeGame = id;
+    document.querySelectorAll('.arc-pick button').forEach(function (b) { b.classList.toggle('on', b.dataset.g === id); });
+    ['zoomies', 'find', 'says'].forEach(function (k) { const e = document.getElementById('arc-' + k); if (e) e.classList.toggle('hidden', k !== id); });
+    GAME.show(tab === 'play' && id === 'zoomies'); ARCADE.show(id, tab === 'play');
+    document.querySelectorAll('.howto').forEach(function (e) { e.classList.toggle('hidden', e.dataset.g !== id); });
+  }
+  function award(n) {
+    st.treats += n; st.bones += n; save();
+    const pill = document.getElementById('shop-bones'); if (pill) pill.textContent = '🦴 ' + st.bones;
+    if (playCloset) closet(playCloset, {});
+  }
   function renderPlay() {
     const v = views.play; v.innerHTML = '';
-    const g = h('div'); v.appendChild(g);
+    const pick = h('div', { class: 'arc-pick', role: 'tablist' });
+    ARC_GAMES.forEach(function (x) { pick.appendChild(h('button', { class: arcadeGame === x[0] ? 'on' : '', 'data-g': x[0], onclick: function () { pickGame(x[0]); } }, '<span class="ic">' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3] + '</small>')); });
+    v.appendChild(pick);
+    const g = h('div', { id: 'arc-zoomies' }); v.appendChild(g);
+    const fbox = h('div', { id: 'arc-find', class: 'hidden' }); v.appendChild(fbox);
+    const sbox = h('div', { id: 'arc-says', class: 'hidden' }); v.appendChild(sbox);
+    ARCADE.setHooks({ wear: function () { return st.wear; }, muted: function () { return st.muted; }, award: award, toast: toast,
+      best: function (k) { return (st.arcade || {})[k] || 0; }, setBest: function (k, v) { st.arcade = st.arcade || {}; st.arcade[k] = v; save(); } });
+    ARCADE.mountFind(fbox); ARCADE.mountSays(sbox);
     GAME.mount(g, {
       golden: function () { return st.wear.special === 'golden'; },
       wear: function () { return st.wear; },
@@ -3162,7 +3831,13 @@ const APP = (function () {
     [['👆', 'Jump', 'Tap, click or press Space. Tap again mid-air for a double jump.'], ['🦴', 'Collect bones', 'Bones are 1, cheese is 3. Spend them in the Treat Shop below on outfits for Odie.'], ['🧁', 'Golden pupcake', 'Grab it for zoomies: super speed, and you bonk right through anything.'], ['🐦', 'Watch out', 'Pigeons fly at head height. Sometimes it\'s smarter to stay on the ground.']].forEach(function (x) {
       how.appendChild(h('div', { class: 'card' }, '<span class="ic">' + x[0] + '</span><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'));
     });
-    v.appendChild(how);
+    how.dataset.g = 'zoomies'; v.appendChild(how);
+    [['find', [['👀', 'Look closely', 'Round 1 is Odie in his closet outfit. After that he gets a new coat and outfit every round, shown on the card and in the bar above the crowd. Look-alikes have a clearly different coat, or a different hat, sweater, scarf or wings.'], ['🔦', 'Lights out', 'Some rounds go dark. On a phone, drag to move the light (it shines just above your finger), lift, then tap the Odie you can see.'], ['⏱', 'Beat the clock', 'You start with 25 seconds. Every find adds 3, and a wrong tap takes 3 away.'], ['🦴', 'Earn bones', 'About 7 bones per find, plus 23 more if you find him 12 times in one game.']]],
+     ['says', [['👁️', 'Watch Odie', 'He sits, woofs, spins and shakes a paw. Each trick has its own move and sound, and the buttons stay dark, so watch him.'], ['🔁', 'Repeat', 'Tap the tricks in the same order. Every round is a brand-new routine, one trick longer: 3, then 4, then 5.'], ['🦴', 'Earn bones', 'Each routine you clear pays bones by length (14, 18, 23…), plus 23 more for clearing a 7-trick routine.']]]].forEach(function (G) {
+      const hw = h('div', { class: 'howto hidden' }); hw.dataset.g = G[0];
+      G[1].forEach(function (x) { hw.appendChild(h('div', { class: 'card' }, '<span class="ic">' + x[0] + '</span><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div>')); });
+      v.appendChild(hw);
+    });
     const shop = h('section', { id: 'shop' });
     shop.appendChild(h('h2', { class: 'sec-title' }, '🛍️ Treat Shop <span class="pill" id="shop-bones">🦴 ' + st.bones + '</span>'));
     playCloset = h('div', { class: 'card' });
@@ -3171,7 +3846,7 @@ const APP = (function () {
   }
 
   // ---------- About ----------
-  const PROMPT = "Make a meme and GIF maker app for my little sister's dog, Odie (reference photo attached). It should match the depth, polish and fun of the other gifts I've made: an installable iPhone web app, hosted on GitHub Pages, that works offline and keeps everything on her phone.\n\nWhat it needs:\n- A cartoon Odie drawn to look like him (charcoal curls, tan eyebrows and beard, white chest, collar with a bone tag). Animate him: he blinks, wags, watches your finger, barks when tapped and naps at night.\n- A Studio for memes and GIFs: several layouts (classic top and bottom text, caption, speech bubble, Polaroid, wanted poster, magazine cover), text and stickers you can drag and pinch, photo filters, caption ideas written in Odie's voice, looping GIF effects, and a one-tap button to start over with the original photo.\n- A minigame starring Odie: an endless runner called Zoomies where he collects bones.\n- A Treat Shop where bones buy 20+ wardrobe items across head, face, neck, body and back slots, plus one grand prize that takes a real grind. Items only go on Odie once they're bought, whatever he's wearing also shows up in the game, and each outfit unlocks a matching sticker.\n- A festive animated background full of Odies doing Odie things: shaking his favorite lamb toy in his teeth while wearing a Santa hat, chasing a ball, begging for a treat, napping on a couch, cuddling a teddy, popping out of a present and sledding. Keep them clear of the scenery and the text.\n- A gallery of everything she makes, easy sharing to Messages, and an About tab with a note from me, how to use it, and how she could change it with AI.\n\nFeel free to come up with your own features or add-ons that would make it even better.";
+  const PROMPT = "Make a meme and GIF maker app for my little sister's dog, Odie (reference photo attached). It should match the depth, polish and fun of the other gifts I've made: an installable iPhone web app, hosted on GitHub Pages, that works offline and keeps everything on her phone.\n\nWhat it needs:\n- A cartoon Odie drawn to look like him (charcoal curls, tan eyebrows and beard, white chest, collar with a bone tag). Animate him: he blinks, wags, watches your finger, barks when tapped and naps at night.\n- A Studio for memes and GIFs: several layouts (classic top and bottom text, caption, speech bubble, Polaroid, wanted poster, magazine cover), text and stickers you can drag and pinch, photo filters, caption ideas written in Odie's voice, looping GIF effects, and a one-tap button to start over with the original photo.\n- An Arcade of minigames that all earn bones: Zoomies, an endless runner where he collects bones; Find Odie, in the spirit of Wii Play's Find Mii, where he hides in a moving crowd of look-alikes with rounds that stand still, wander, march, swirl, bounce and go dark. Every round gives him a new look, shown large above the crowd; look-alikes differ by something easy to see (a clearly different coat, or a different hat, sweater, scarf or wings); the real Odie lands in a random spot; no two dogs ever overlap; and on phones the crowd stays small enough that every dog is easy to see, with a flashlight that shines just above her finger in the dark rounds. And Odie Says, a memory game where he sits, woofs (with a speech bubble and a bark), spins and shakes a paw, each with its own move and an evenly matched sound, and every round is a brand-new routine one trick longer. Balance the bones so all three games pay about the same for the time spent.\n- More layouts (motivational poster, breaking news, trading card, social post, movie poster, expectation vs reality, holiday card) and one-tap Quick looks that set the layout, filter, motion, stickers and words together.\n- A Treat Shop where bones buy 20+ wardrobe items across head, face, neck, body and back slots, plus one grand prize that takes a real grind. Items only go on Odie once they're bought, whatever he's wearing also shows up in the game, and each outfit unlocks a matching sticker.\n- A festive animated background full of Odies doing Odie things: shaking his favorite lamb toy in his teeth while wearing a Santa hat, chasing a ball, begging for a treat, napping on a couch, cuddling a teddy, popping out of a present and sledding. Keep them clear of the scenery and the text.\n- A gallery of everything she makes, easy sharing to Messages, and an About tab with a note from me, how to use it, and how she could change it with AI.\n\nFeel free to come up with your own features or add-ons that would make it even better.";
   const IDEAS = [
     ['A new meme layout', 'Add a layout to the Studio, like a trading card, a weather report or a "Dog of the Month" certificate.', 'Here is my Odie Studio app (index.html attached). Add a new layout to the Studio called [name] that looks like [describe it], with its own starter text. Keep everything else the same and send back the full file.'],
     ['More outfits for Odie', 'Give the cartoon Odie a new hat or costume, and decide how many treats it takes to unlock.', 'Here is my Odie Studio app (index.html attached). Add a new outfit to Odie\'s wardrobe: [describe it]. It should unlock at [number] treats and also be available as a sticker. Send back the full file.'],
@@ -3184,9 +3859,9 @@ const APP = (function () {
     a.appendChild(h('div', { class: 'card note' }, '<div class="hand">' + GIFT_NOTE + '</div>'));
     const how = h('div', { class: 'card' }, '<h2>How to use it</h2><ol style="margin-top:10px">' +
       '<li><b>Put it on your home screen.</b> In Safari, tap the Share button, then "Add to Home Screen". It opens like a real app and works offline.</li>' +
-      '<li><b>Make a meme.</b> Open Studio, pick a photo of Odie, choose a layout and type your words. "Odie says" will suggest captions if you\'re stuck.</li>' +
+      '<li><b>Make a meme.</b> Open Studio, pick a photo of Odie, choose a layout and type your words. "Odie says" will suggest captions if you\'re stuck. For a shortcut, the Layout panel has Quick looks that set everything in one tap.</li>' +
       '<li><b>Make a GIF.</b> In Studio, open Animate, pick a motion and tap Make GIF. Tap "Mark Odie\'s face" first so the zooms and sunglasses land in the right spot.</li>' +
-      '<li><b>Play Zoomies.</b> Every bone Odie collects goes into the Treat Shop, which has more than 25 outfits, from a Santa hat to a space helmet. Save up 3,000 bones for the grand prize. Crash at a funny moment? Turn it into a meme.</li>' +
+      '<li><b>Play in the Arcade.</b> Zoomies, Find Odie (spot the right Odie in a crowd of look-alikes; his look changes every round) and Odie Says (watch his tricks and repeat each new routine) all earn bones. Every bone goes into the Treat Shop, which has more than 25 outfits, from a Santa hat to a space helmet. Save up 3,000 bones for the grand prize. Crash at a funny moment? Turn it into a meme.</li>' +
       '<li><b>Share.</b> Everything you make is saved in the Gallery, where you can send it to anyone.</li></ol>');
     a.appendChild(how);
     const mk = h('div', { class: 'card' }, '<h2>How I made it</h2><p style="margin:8px 0 12px">I described the app I wanted to an AI model (Claude) and attached a photo of Odie. It wrote the whole app: the cartoon Odie is drawn in code, not a picture, and so is the game. This is the request, with the changes I asked for along the way folded in:</p>');
