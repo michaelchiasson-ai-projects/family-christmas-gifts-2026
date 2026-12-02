@@ -305,6 +305,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     // you build a third settlement somewhere anyway: a target only earns credit for how much
     // better it is than an ordinary fallback spot of this value
     expBase: 6,
+    // road points: a direction this much worse than the best (in value points) scores 0
+    roadScale: 0.75,
     // The race for a spot once the game starts. Each player's time (in rounds) to collect the
     // roads plus a settlement comes from their production, starting hand and ports.
     tradeRate: 3.5, tradeRate31: 3, raceSpread: 0.5, raceOrder: 0.15,
@@ -1082,7 +1084,9 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       const vals = Object.keys(byEdge).map(function (e) { return byEdge[e]; });
       const mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
       const mine = byEdge[roads[j]];
-      roadPts.push(mx - mn < 0.05 ? 100 : Math.round(100 * (mine - mn) / (mx - mn)));
+      // points fall with the value your direction gives up, measured against the spread of the
+      // options or W.roadScale, whichever is larger, so a near-tie is not scored as a miss
+      roadPts.push(Math.max(0, Math.round(100 * (1 - (mx - mine) / Math.max(mx - mn, W.roadScale)))));
     }
     const road = Math.round(roadPts.reduce(function (a, x) { return a + x; }, 0) / roadPts.length);
     const combo = c.combos.filter(function (cm) { return cm.roads.every(function (e, j) { return e === roads[j]; }); })[0] || c.best;
@@ -2081,7 +2085,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<p>The same random draws are used for every choice on a board, so differences between spots come from the spots, not from luck in the simulation.</p>';
     h += '<h3>How points are awarded</h3><ul>' +
       '<li><b>Spot (75%)</b>: 100 for the model\'s best. Points fall in proportion to how far your choice is below it, measured against the spread among the top 15 choices (top 50 pairs for the double pick). Picking the 15th-best spot earns about 40.</li>' +
-      '<li><b>Road (25%)</b>: from the settlement you chose, 100 for the best direction and 0 for the worst, scaled between.</li></ul>';
+      '<li><b>Road (25%)</b>: from the settlement you chose, 100 for the best direction. Points fall with how much value your direction gives up compared with the best one, measured against the spread between the best and worst directions or ' + E.W.roadScale + ' points, whichever is larger. A direction that is nearly as good as the best scores close to 100, and only a clearly worse one drops toward 0.</li></ul>';
     h += '<h3>What it does not model</h3><ul>' +
       '<li>Development cards and the knight strategy, trading behaviour, and how the robber actually gets moved during play.</li>' +
       '<li>Longest Road races beyond the next spot, and the personalities at your table (the Rookie, the Regular and the Shark are the only personalities it knows).</li>' +
