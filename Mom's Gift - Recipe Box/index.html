@@ -802,7 +802,7 @@ function viewAdd() {
     '<div class="status" id="link-status">' + (ready ? '' : '<span class="muted small">The link reader isn’t switched on yet. Michael can turn it on under ⚙ settings. Pasting the text works meanwhile.</span>') + '</div></div>' +
     '<div class="panel way"><h3>📋 Paste the text</h3><p>Select the recipe on any page or email, copy it, and paste it here. Messy is fine.</p>' +
     '<textarea class="inp" id="paste-text" style="min-height:150px" placeholder="Title, ingredients and steps…"></textarea><div style="margin-top:10px"><button class="btn" data-act="paste-read">Read the recipe</button></div></div>' +
-    '<div class="panel way"><h3>📷 From photos</h3><p>A screenshot, a cookbook page or a recipe card. Add several if the recipe spans pages. Photos are read on this device.</p>' +
+    '<div class="panel way"><h3>📷 From photos</h3><p>A handwritten card, a cookbook page or a screenshot. Add several if the recipe spans pages. Hold the phone straight over the card in good light.</p>' +
     '<div class="drop" data-act="pick-photos" role="button" tabindex="0">📷 Choose photos or screenshots</div><input type="file" id="photo-inp" accept="image/*" multiple hidden>' +
     '<div id="photo-queue"></div><div class="status" id="ocr-status"></div></div>' +
     '<div class="panel way wide"><h3>✍️ Type it in</h3><p>For family recipes that only live in your head (or on a stained card).</p><button class="btn ghost" data-act="blank-form">Start a blank recipe</button></div></div>';
@@ -883,18 +883,67 @@ function renderPhotoQueue() {
   const q = $('#photo-queue'); if (!q) return;
   q.innerHTML = photoQueue.length ? '<div class="thumbs">' + photoQueue.map((p, i) => '<span><img src="' + p.url + '" alt="Photo ' + (i + 1) + '"><button data-act="photo-rm" data-i="' + i + '" aria-label="Remove">✕</button></span>').join('') + '</div><button class="btn" data-act="read-photos">Read ' + photoQueue.length + ' photo' + (photoQueue.length > 1 ? 's' : '') + '</button>' : '';
 }
+// Photos are read by the recipe reader's AI (it handles handwriting). Without a connection, or if
+// photo reading isn't switched on, they're read on this device instead (fine for printed text).
+function photoDataUrl(file, max) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    img.src = url;
+  });
+}
+async function readPhotosAI(batch, st) {
+  const w = workerUrl(); if (!w || !navigator.onLine) return null;
+  const parts = [];
+  for (let i = 0; i < batch.length; i++) {
+    st.innerHTML = '<span class="spin"></span>Reading ' + (batch.length > 1 ? 'photo ' + (i + 1) + ' of ' + batch.length : 'the photo') + '. This takes up to a minute…';
+    let data;
+    try {
+      const image = await photoDataUrl(batch[i].file, 1600);
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 120000);
+      const res = await fetch(w + '/photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: image }), signal: ctl.signal });
+      clearTimeout(t); data = await res.json();
+    } catch (e) { return null; }
+    if (data && data.code === 'no-ai') return null;
+    if (!data || !data.ok || !data.recipe) { if (data && data.tried) console.warn('Photo reader tried:', data.tried); continue; }
+    parts.push(data.recipe);
+  }
+  if (!parts.length) return { failed: true };
+  const m = { title: '', ingredients: [], steps: [], tags: [], servings: '', time: '', source: '', notes: '', image: '' };
+  parts.forEach(p => {
+    m.title = m.title || p.title || '';
+    m.ingredients = m.ingredients.concat((p.ingredients || []).map(standardizeIngredient).filter(Boolean));
+    m.steps = m.steps.concat(splitSteps((p.steps || []).map(polishText)).filter(Boolean));
+    m.servings = m.servings || (String(p.servings || '').match(/\d+/) || [''])[0];
+    m.time = m.time || p.time || '';
+    if (p.notes) m.notes = (m.notes ? m.notes + '\n' : '') + p.notes;
+  });
+  return m;
+}
 async function readPhotos() {
   const st = $('#ocr-status'); const batch = photoQueue.slice();
+  const ai = await readPhotosAI(batch, st);
+  if (ai && !ai.failed) {
+    batch.forEach(p => URL.revokeObjectURL(p.url)); photoQueue = [];
+    return review(ai, 'Read from your photo' + (batch.length > 1 ? 's' : '') + '. Check the amounts against the card before saving. Anything the reader wasn’t sure of is marked [?].');
+  }
+  if (ai && ai.failed) { st.textContent = 'Couldn’t find a recipe in that photo. Try again closer and straighter, in good light, with the whole card in view.'; return; }
   try {
     st.innerHTML = '<span class="spin"></span>Getting the photo reader ready…'; await loadTesseract();
     const worker = await Tesseract.createWorker('eng'); let text = '';
-    for (let i = 0; i < batch.length; i++) { st.innerHTML = '<span class="spin"></span>Reading photo ' + (i + 1) + ' of ' + batch.length + '. This can take a minute…'; const r = await worker.recognize(batch[i].file); text += (r.data.text || '') + '\n\n'; }
+    for (let i = 0; i < batch.length; i++) { st.innerHTML = '<span class="spin"></span>Reading photo ' + (i + 1) + ' of ' + batch.length + ' on this device. This can take a minute…'; const r = await worker.recognize(batch[i].file); text += (r.data.text || '') + '\n\n'; }
     await worker.terminate();
     if (text.trim().length < 20) { st.textContent = 'Couldn’t make out the words. Try closer, straighter, well-lit shots.'; return; }
     batch.forEach(p => URL.revokeObjectURL(p.url)); photoQueue = [];
     const p = parseRecipeText(text, ''); if (!p.ingredients.length && !p.steps.length) { st.textContent = 'Couldn’t find a recipe in those photos.'; return; }
-    review(p, 'Read from your photos. Photo reading is never perfect, so check the numbers carefully.');
-  } catch (e) { st.textContent = 'The photo reader needs an internet connection the first time. Pasting the text works offline.'; }
+    review(p, 'Read on this device, which only handles printed text well, so check every line carefully.');
+  } catch (e) { st.textContent = 'The photo reader needs an internet connection. Pasting the text works offline.'; }
 }
 
 /* ---------- Recipe page ---------- */
@@ -1146,7 +1195,7 @@ const ACT = {
     db.workerUrl = v; save();
     if (!v) { st.textContent = 'Cleared.'; return; }
     st.innerHTML = '<span class="spin"></span>Checking…';
-    try { const r = await fetch(v + '/'); const j = await r.json(); st.textContent = j && j.ok ? '✓ The link reader is working.' : 'Saved, but it didn’t answer as expected.'; }
+    try { const r = await fetch(v + '/'); const j = await r.json(); st.textContent = j && j.ok ? '✓ The link reader is working.' + (j.photos ? ' Photo reading is on too.' : ' Photo reading isn’t switched on yet, so photos are read on this device.') : 'Saved, but it didn’t answer as expected.'; }
     catch (e) { st.textContent = 'Saved, but couldn’t reach it. Check the address.'; }
   },
   welcome: () => welcomeModal(),
