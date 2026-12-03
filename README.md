@@ -6,7 +6,7 @@ Four small apps I designed and built with AI as Christmas gifts for my family, o
 
 | Gift | For | In one line |
 |---|---|---|
-| [Catan Opening Trainer](#dad-catan-opening-trainer) | Dad | Practice three-player Catan openings against a simulation-based scoring model that explains every verdict. |
+| [Catan Opening Trainer](#dad-catan-opening-trainer) | Dad | Practice three-player Catan openings against a simulation-based scoring model that explains every verdict, then photograph the real board on game night and grade the actual draft. |
 | [Recipe Box](#mom-recipe-box) | Mom | Paste any recipe link or photo and get a clean, cookable recipe, with dinner ideas, a shopping list and a step-by-step cook mode. |
 | [Odie Studio](#sister-odie-studio) | Sister | A meme and GIF maker starring Odie (my sister's dog), with an animated cartoon Odie and an arcade of three minigames that earn him outfits. |
 | [Motivational Mantras](#brother-motivational-mantras) | Brother | 480 verified quotes from history and anime across 12 moods, with a quiz, quote battles, self-made training arcs and AI artwork, in a neon cyberpunk style. |
@@ -30,7 +30,7 @@ All four apps share the same simple, durable setup:
 - **Plain static files on GitHub Pages.** No frameworks, no accounts, no database and nothing to pay for. Each app is written as a handful of source files and combined by a small Python build script into one self-contained `index.html` with its fonts and code inlined.
 - **Installable and offline.** Each app is a progressive web app with a manifest and a service worker. On an iPhone it goes on the home screen from Safari; on a computer, Chrome or Edge can install it. After the first visit it works with no connection.
 - **Updates arrive on their own.** The service worker checks for a new version every time the app opens and switches over straight away, so nobody has to reinstall when I push a fix.
-- **Private by default.** Everything a person saves stays on their own device in browser storage. The only network calls are the ones the user asks for (reading a recipe link or photo, showing a saved recipe's photo from its website, opening a Wikipedia link).
+- **Private by default.** Everything a person saves stays on their own device in browser storage. The only network calls are the ones the user asks for (reading a recipe link or photo, reading a photo of a Catan board, showing a saved recipe's photo from its website, opening a Wikipedia link).
 - **An About tab in every app** with a personal note, plain instructions, the prompt that produced the app, and ready-to-paste prompts the recipient can use to keep changing it with AI themselves.
 
 ---
@@ -46,11 +46,15 @@ A training game for the opening of three-player Catan: where to put your first t
 - **Five situations:** the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th picks taken together (the hardest one).
 - **Views after each round:** Compare (your pick, the model's and the rival's on one board), Model's best (placed as real pieces), Your pick, and a Heatmap that colors every legal spot from weak to strong.
 - **Explanations tagged to rules:** every reason carries a tag such as T3 or T10 that opens the rule behind it, plus a factor breakdown and a forecast of how the rest of the draft is likely to go.
+- **Upload your board (game night):** photograph the real table before anyone places. The photo goes to the family's Cloudflare Worker, which asks Claude to read the 19 tiles, 18 numbers and 9 harbors (each harbor as the hex and side it faces). The app rebuilds that exact board, harbors included wherever they sit on the coast, and shows it beside the photo in an editor where any tile or harbor can be fixed with a tap, with a checklist against the standard counts.
+- **Follow the real draft:** for whoever is up, the model shows its top spots and a heatmap; then you enter the spot and road they actually chose. Brown's back-to-back 3rd and 4th picks are judged as a pair.
+- **Draft report:** every pick scored out of 100 against the model's best at that moment, an opening score per player, and a deliberately modest forecast of who the board favours (calibrated so a typical lead reads around 50%, never above 70%).
+- **Our colours:** pieces use the family's own colours: Green for picks 1 and 6, Blue for 2 and 5, Brown for 3 and 4.
 - **A warm tabletop look** with a festive background of holiday tiles, which follows the real rule that two red numbers never touch.
 
 ### How the model works
 
-There is no AI service and nothing is computed in advance. The boards, the opponents and the scoring are all rules in the code, and they run in the browser:
+The verdicts use no AI service and nothing is computed in advance (the only AI step is reading a board photo). The boards, the opponents and the scoring are all rules in the code, and they run in the browser:
 
 1. **Boards come from their number.** A seeded random generator lays out a standard base-game board (19 tiles, 18 number tokens, 9 ports, no adjacent 6s and 8s), so board #73 is identical on every device.
 2. **Eleven tenets.** Opening strategy from player guides and strategy writing was turned into eleven weighted rules: production, resource value, scarcity on this board, variety (scaled by how much of each resource you actually produce), balance, number spread, robber exposure, ports, starting hand, road direction and denial. Each one lists its sources in the app.
@@ -109,7 +113,7 @@ A rebuild of my mom's earlier recipe app. The first version didn't stick because
 
 ### The link reader
 
-The Worker is about 450 lines of JavaScript on Cloudflare's free tier, with no storage. It has two routes, one for links and one for photos, and a small test suite that covers recipe-plugin groups, groups recovered from page text, and photo reading.
+The Worker is about 500 lines of JavaScript on Cloudflare's free tier, with no storage. It has three routes: one for recipe links, one for recipe photos, and one that sends a Catan board photo to Claude (using an Anthropic API key stored as a Worker secret, about a cent or two per photo) for Dad's trainer. A small test suite covers recipe-plugin groups, groups recovered from page text, and photo reading.
 
 ---
 

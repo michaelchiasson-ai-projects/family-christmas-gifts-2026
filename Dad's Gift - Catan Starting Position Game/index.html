@@ -86,7 +86,41 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .house-label { font: 700 10px var(--sans); fill: #fff; pointer-events: none; }
 .house-label.dark { fill: #1b130c; }
 .heat-rank { font: 700 9px var(--sans); fill: #fff; pointer-events: none; }
+/* Upload your board */
+.live-start { max-width: 760px; margin: 0 auto; } .live-start h2 { margin-top: 2px; font-family: var(--serif); }
+.live-colors { display: flex; gap: 18px; flex-wrap: wrap; margin: 6px 0 16px; font-size: 14px; }
+.live-upload { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.live-alt { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+#live-codebox textarea { width: 100%; font: 13px ui-monospace, Menlo, monospace; margin: 8px 0; }
+.live-wait { max-width: 640px; margin: 20px auto; text-align: center; }
+.live-photo { display: block; max-width: 100%; max-height: 240px; margin: 12px auto 4px; border-radius: 8px; cursor: zoom-in; }
+.live-photo.big { max-height: none; cursor: zoom-out; }
+.live-photo-card { text-align: center; padding: 8px 12px; }
+.live-notes { background: #fff7e0; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; } .live-notes ul { margin: 4px 0 0; padding-left: 18px; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--pine); margin: 6px auto 10px; animation: spin .9s linear infinite; }
+.spinner.sm { display: inline-block; width: 16px; height: 16px; border-width: 3px; margin: 0 6px -3px 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.board.editor .ed-hex { cursor: pointer; } .board.editor .ed-hex:hover polygon { filter: brightness(1.08); }
+.ed-q { font: 700 34px var(--serif); fill: rgba(255,255,255,.85); pointer-events: none; }
+.coast-hit { stroke: transparent; stroke-width: 18; cursor: pointer; } .coast-hit2 { fill: transparent; cursor: pointer; }
+.coast-empty { fill: rgba(255,255,255,.18); stroke: rgba(255,255,255,.55); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.coast-slot:hover .coast-empty, .coast-empty.on { fill: rgba(255,212,71,.6); stroke: #ffd447; }
+.picker h3 { margin: 0 0 8px; } .pk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pk { border: 2px solid rgba(0,0,0,.18); background: var(--c, #fff); color: #1b130c; border-radius: 8px; padding: 7px 10px; font: 600 13.5px var(--sans); cursor: pointer; }
+.pk.on { outline: 3px solid #1b130c; outline-offset: 1px; } .pk.num { min-width: 40px; background: #f6edd7; font-family: var(--serif); font-size: 16px; } .pk.num.hot { color: #b3261e; }
+.pk-nav { display: flex; justify-content: space-between; }
+.live-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .live-counts span { font-size: 12.5px; padding: 3px 8px; border-radius: 99px; background: #fde4df; color: #8d2a1e; } .live-counts span.ok { background: #e3f3e6; color: #1f5a37; }
+.err { color: #b3261e; margin: 4px 0; } .warn { color: #8a5a00; margin: 4px 0; }
+.live-order { display: flex; flex-wrap: wrap; gap: 6px; } .lo { font-size: 13px; padding: 4px 9px; border-radius: 99px; background: var(--paper2); }
+.lo.cur { background: #ffefb3; font-weight: 700; } .lo.done { opacity: .75; }
+.live-top { padding-left: 20px; margin: 6px 0; } .live-top li { margin-bottom: 6px; line-height: 1.45; }
+.badge { font-size: 11px; background: var(--pine); color: #fff; padding: 1px 7px; border-radius: 99px; }
+.fc-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; } .fc-bar span { color: #fff; font: 700 13px var(--sans); display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.fc-lead { margin: 4px 0 0; }
+.pl-card { border-left: 6px solid var(--c); } .pl-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pl-head > span:first-child { flex: 1; min-width: 150px; } .pl-score, .pl-win { text-align: center; line-height: 1.05; } .pl-score b, .pl-win b { font: 700 24px var(--serif); display: block; } .pl-score small, .pl-win small { font-size: 11px; color: var(--muted); }
 .spot { fill: rgba(255,255,255,0.88); stroke: #1b130c; stroke-width: 1.5; cursor: pointer; transition: r 0.1s; }
+.with-heat .spot { fill: rgba(255,255,255,0.08); stroke: rgba(27,19,12,0.55); }
 .spot:hover { r: 12; fill: #fff6c9; stroke-width: 2.5; }
 .edge-pick { stroke: rgba(255,244,200,0.55); stroke-width: 12; stroke-linecap: round; cursor: pointer; }
 .edge-pick:hover { stroke: #fff2b0; }
@@ -224,6 +258,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   <nav>
     <button class="tab on" data-tab="match">Match</button>
     <button class="tab" data-tab="practice">Practice</button>
+    <button class="tab" data-tab="board">Upload your board</button>
     <button class="tab" data-tab="how">How it thinks</button>
     <button class="tab" data-tab="about">About this gift</button>
   </nav>
@@ -266,7 +301,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
 
   // Snake draft for 3 players: seats 0,1,2 then 2,1,0
   const ORDER = [0, 1, 2, 2, 1, 0];
-  const SEAT_NAMES = ['Red', 'Blue', 'Orange'];
+  const SEAT_NAMES = ['Green', 'Blue', 'Brown'];
   const SEAT_LABEL = ['1st / 6th', '2nd / 5th', '3rd / 4th'];
 
   const SCENARIO_TYPES = {
@@ -407,14 +442,16 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const expectedPips = TILE_COUNTS.map(function (c) { return c / 18 * TOTAL_PIPS; });
     const rw = scar.map(function (s, r) { return s * W.res[r]; });
     const vPort = new Int8Array(GEO.nV).fill(-1);
-    const ports = GEO.portEdges.map(function (e, i) {
+    // ports sit on the standard spots unless the board says otherwise (a photographed table can differ)
+    const pEdges = (meta && meta.portEdges) || GEO.portEdges;
+    const ports = pEdges.map(function (e, i) {
       const t = portTypes[i];
       vPort[GEO.edges[e][0]] = t; vPort[GEO.edges[e][1]] = t;
       return { edge: e, type: t, vertices: GEO.edges[e].slice() };
     });
     // per-vertex land hex lists
     const vLand = GEO.vHex.map(function (hs) { return hs.filter(function (h) { return hexRes[h] >= 0; }); });
-    return Object.assign({ hexRes: hexRes, hexNum: hexNum, hexPips: hexPips, resPips: resPips, expectedPips: expectedPips, scar: scar, rw: rw, ports: ports, portTypes: portTypes, vPort: vPort, vLand: vLand }, meta);
+    return Object.assign({ hexRes: hexRes, hexNum: hexNum, hexPips: hexPips, resPips: resPips, expectedPips: expectedPips, scar: scar, rw: rw, ports: ports, portTypes: portTypes, portEdges: pEdges.slice(), vPort: vPort, vLand: vLand }, meta);
   }
 
   function generateBoard(seed) {
@@ -442,10 +479,13 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     return true;
   }
 
-  // Board codes: "O10 S2 L9 ... | ? S ? ..." (tiles in reading order, then ports clockwise from top-left)
+  // Board codes: "O10 S2 L9 ... | ? S ? ..." (tiles in reading order, then ports clockwise from top-left).
+  // Ports on non-standard spots carry their coastline position, 0-29 clockwise from the top-left: "S@4".
+  function isStdPorts(pe) { return !pe || (pe.length === GEO.portEdges.length && pe.every(function (e, i) { return e === GEO.portEdges[i]; })); }
   function boardToCode(b) {
     const t = b.hexRes.map(function (r, h) { return r < 0 ? 'D' : RES_LETTER[r] + b.hexNum[h]; }).join(' ');
-    const p = b.portTypes.map(function (x) { return x === PORT_ANY ? '?' : RES_LETTER[x]; }).join(' ');
+    const std = isStdPorts(b.portEdges);
+    const p = b.portTypes.map(function (x, i) { return (x === PORT_ANY ? '?' : RES_LETTER[x]) + (std ? '' : '@' + GEO.coast.indexOf(b.portEdges[i])); }).join(' ');
     return t + ' | ' + p;
   }
   function boardFromCode(code) {
@@ -463,23 +503,31 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       hexRes.push(r); hexNum.push(n); counts[r]++; nums.push(n);
     });
     if (deserts !== 1) throw new Error('Expected exactly one desert (D).');
-    let portTypes;
+    let portTypes, portEdges = null;
     if (parts[1] && parts[1].trim()) {
       const pt = parts[1].trim().split(/[\s,]+/).filter(Boolean);
       if (pt.length !== 9) throw new Error('Expected 9 ports, found ' + pt.length + '.');
+      const at = [];
       portTypes = pt.map(function (x) {
+        const m = x.match(/^(.*?)@(\d{1,2})$/); if (m) { x = m[1]; at.push(+m[2]); }
         if (x === '?' || x === '3' || x === '3:1') return PORT_ANY;
         if (x === 'W') x = 'L';
         const r = RES_LETTER.indexOf(x); if (r < 0) throw new Error('Could not read port "' + x + '".');
         return r;
       });
+      if (at.length) {
+        if (at.length !== 9) throw new Error('Give a position for every port, or for none.');
+        if (at.some(function (i) { return i < 0 || i >= GEO.coast.length; })) throw new Error('Port positions run from 0 to ' + (GEO.coast.length - 1) + '.');
+        if (new Set(at).size !== 9) throw new Error('Two ports share the same spot.');
+        portEdges = at.map(function (i) { return GEO.coast[i]; });
+      }
     } else {
       portTypes = [PORT_ANY, 0, PORT_ANY, 1, PORT_ANY, 2, 3, PORT_ANY, 4];
     }
     const warn = [];
     TILE_COUNTS.forEach(function (c, r) { if (counts[r] !== c) warn.push(RES_LABEL[r] + ': ' + counts[r] + ' tiles (standard is ' + c + ')'); });
     if (nums.slice().sort(function (a, b) { return a - b; }).join() !== NUMBERS.join()) warn.push('Number tokens differ from the standard set');
-    return finishBoard(hexRes, hexNum, portTypes, { seed: null, custom: true, warnings: warn });
+    return finishBoard(hexRes, hexNum, portTypes, { seed: null, custom: true, warnings: warn, portEdges: portEdges });
   }
 
   // ---------- State ----------
@@ -900,6 +948,40 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   }
   function roundOf(pick) { return pick < 3 ? 1 : 2; }
 
+  // ---------- A real draft ----------
+  // `placements`: the picks already made at the table, in order: {pick, owner, v, e}.
+  // The analysis is for pick `pick`; Brown's back-to-back 3rd and 4th picks are judged together.
+  function buildLive(board, placements, pick, seed) {
+    const s = emptyState(); const preset = [];
+    placements.forEach(function (p) {
+      placeSettlement(s, p.owner, p.v, roundOf(p.pick));
+      if (p.e != null && p.e >= 0) placeRoad(s, p.owner, p.v, p.e);
+      preset.push({ pick: p.pick, owner: p.owner, v: p.v });
+    });
+    const picks = pick === 2 ? [2, 3] : [pick];
+    seed = seed || 1;
+    return { board: board, type: 'live' + pick, seat: ORDER[pick], userPicks: picks, state: s, preset: preset, seed: seed, simSeed: (seed * 131 + 11 + pick * 17) >>> 0, live: true };
+  }
+  // Who the opening favours. Each player's position value (production, resources, ports, room to grow)
+  // becomes a share of the win; the spread is kept modest because dice, trades and the robber still decide a lot.
+  const FORECAST_T = 3.5, FORECAST_CAP = 0.7;
+  function forecast(board, s) {
+    const rows = [0, 1, 2].map(function (o) {
+      const parts = {}; const v = positionValue(board, s, o, parts);
+      const pips = s.setl[o].reduce(function (a, x) { return a + spotPips(board, x.v); }, 0);
+      const prod = prodOf(board, s.setl[o]); const has = prod.map(function (p) { return p > 0; });
+      const ports = s.setl[o].map(function (x) { return board.vPort[x.v]; }).filter(function (t) { return t >= 0; });
+      return { owner: o, value: v, pips: pips, prod: prod, missing: RES_LABEL.filter(function (_, r) { return !has[r]; }), ports: ports };
+    });
+    const mx = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    let tot = 0; rows.forEach(function (r) { r.w = Math.exp((r.value - mx) / FORECAST_T); tot += r.w; });
+    rows.forEach(function (r) { r.win = r.w / tot; });
+    // keep the favourite from looking like a sure thing
+    const top = rows.slice().sort(function (a, c) { return c.win - a.win; })[0];
+    if (top.win > FORECAST_CAP) { const extra = top.win - FORECAST_CAP, rest = 1 - top.win; top.win = FORECAST_CAP; rows.forEach(function (r) { if (r !== top) r.win += rest > 0 ? extra * r.win / rest : extra / 2; }); }
+    return rows;
+  }
+
   // ---------- Analysis ----------
   function zeroParts() { return { pips: 0, resValue: 0, scarcity: 0, variety: 0, balance: 0, numbers: 0, robber: 0, ports: 0, hand: 0, expansion: 0, denial: 0 }; }
   const PART_KEYS = ['pips', 'resValue', 'scarcity', 'variety', 'balance', 'numbers', 'robber', 'ports', 'hand', 'expansion', 'denial'];
@@ -1162,7 +1244,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     mulberry32: mulberry32, RES: RES, RES_LABEL: RES_LABEL, RES_LETTER: RES_LETTER, PIPS: PIPS, PORT_ANY: PORT_ANY,
     ORDER: ORDER, SEAT_NAMES: SEAT_NAMES, SEAT_LABEL: SEAT_LABEL, SCENARIO_TYPES: SCENARIO_TYPES, TYPE_IDS: TYPE_IDS,
     W: W, GEO: GEO, TILE_COUNTS: TILE_COUNTS, TOTAL_PIPS: TOTAL_PIPS, PART_KEYS: PART_KEYS,
-    generateBoard: generateBoard, boardToCode: boardToCode, boardFromCode: boardFromCode,
+    generateBoard: generateBoard, boardToCode: boardToCode, boardFromCode: boardFromCode, finishBoard: finishBoard, numbersOk: numbersOk, buildLive: buildLive, forecast: forecast, NUMBERS: NUMBERS, DESERT: DESERT,
     emptyState: emptyState, cloneState: cloneState, isLegal: isLegal, legalVertices: legalVertices, freeEdges: freeEdges,
     placeSettlement: placeSettlement, placeRoad: placeRoad, otherEnd: otherEnd, edgeBetween: edgeBetween,
     coreValue: coreValue, positionValue: positionValue, prodOf: prodOf,
@@ -1183,7 +1265,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   // Edit this note before wrapping the gift.
   const GIFT_NOTE = 'Merry Christmas, Dad! I wanted to make a gift that both served to improve our Catan skills while also gamifying the process in a Wordle/Krillion style way. Below is exactly how I made it, along with ways you can add additional functionality yourself!\n\nLove, Michael';
 
-  const SEAT_COLORS = ['#c0392b', '#2f6fb5', '#e8892b'];
+  // the family's own piece colours: Green has picks 1 and 6, Blue 2 and 5, Brown 3 and 4
+  const SEAT_COLORS = ['#26a74b', '#2f6fb5', '#7a4a22'];
   const TERRAIN = ['#3f7a3a', '#b6573a', '#a6cf63', '#e7bf45', '#8a929b'];
   const DESERT_COLOR = '#d9c597';
   const RES_ICON = ['🌲', '🧱', '🐑', '🌾', null];
@@ -1247,7 +1330,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
         self.onmessage = function (ev) {
           const d = ev.data; const E2 = self.CatanEngine;
           const board = d.code ? E2.boardFromCode(d.code) : E2.generateBoard(d.boardSeed);
-          const sc = E2.makeScenario(board, d.type, d.seed, d.forced);
+          const sc = d.live ? E2.buildLive(board, d.placements, d.pick, d.seed) : E2.makeScenario(board, d.type, d.seed, d.forced);
           const an = E2.analyzeScenario(sc);
           self.postMessage({ id: d.id, cands: an.cands, ref: an.ref, range: an.range, legalCount: an.legalCount, denialBefore: an.denialBefore });
         };
@@ -1549,7 +1632,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const color = '<span class="seat-dot" style="background:' + SEAT_COLORS[seat] + '"></span>' + seatName(seat);
     let txt = 'You are ' + color + ', seat ' + E.SEAT_LABEL[seat] + '. ';
     if (sc.type === 'p1') txt += 'You place first. Everyone else places after you, and you get one more settlement at pick 6.';
-    if (sc.type === 'p2') txt += 'This is your first settlement (2nd overall). Red has placed; Orange places twice, then you get one more at pick 5, and Red takes the last spot.';
+    if (sc.type === 'p2') txt += 'This is your first settlement (2nd overall). Green has placed; Brown places twice, then you get one more at pick 5, and Green takes the last spot.';
     if (sc.type === 'p5') txt += 'This is your second settlement (5th overall). Red still places one more after you.';
     if (sc.type === 'p6') txt += 'This is the last settlement of the setup (6th overall). Nobody places after you, but other players\' roads still matter.';
     if (sc.type === 'p34') txt += 'You place twice in a row: picks 3 and 4. Your starting hand comes from the second one. Blue and Red place after you.';
@@ -2080,13 +2163,17 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     let h = '<div class="doc">';
     h += '<h2>How the model thinks</h2><p class="lead">Every score in this app comes from the rules on this page. Each explanation you see after a round is tagged with the rule it came from (T1 to T11), so you can trace any verdict back to an assumption and decide whether you agree with it.</p>';
     h += '<h3>Where the answers come from</h3><ul>' +
-      '<li>Nothing is worked out in advance and nothing is looked up online. The boards, the opponents and the scoring are all rules written into the app, and they run on your own computer, which is why it works offline and can judge any board, including your own table loaded from a board code.</li>' +
+      '<li>Nothing is worked out in advance and nothing is looked up online. The boards, the opponents and the scoring are all rules written into the app, and they run on your own computer, which is why it works offline and can judge any board, including your own table. The one exception is reading a photo on the Upload your board tab: the photo goes to a small reader that asks Claude to describe the tiles, numbers and harbors. The verdicts themselves still come from these rules.</li>' +
       '<li>Each of the ' + LIB_SIZE + ' library boards is built from its number, so board #73 is the same layout on every device. Practice opens on a random one.</li>' +
       '<li>The simulations use their own fixed random draws, so the same board and seat always get the same verdict.</li>' +
       '<li>It is not machine learning and it does not learn from games. It is a weighted checklist (the tenets below) combined with a lot of simulated drafting, about 2,000 simulated setups per round.</li></ul>';
+    h += '<h3>Game night: a real draft</h3><ul>' +
+      '<li>On the Upload your board tab, each pick is judged exactly like a Practice round, except that the pieces already on the board are the ones your family actually placed, roads included. Brown’s back-to-back 3rd and 4th picks are judged together as a pair.</li>' +
+      '<li>The draft report scores every pick out of 100 against the model’s best at that moment, and averages each player’s picks into an opening score.</li>' +
+      '<li>The forecast turns each player’s finished position (production, resource value and scarcity, variety, ports and room to grow) into a share of the win. It is deliberately modest: on typical boards the strongest opening comes out around 45 to 55 percent and never above 70, because dice, trades and the robber still decide a lot of games. It does not know who is good at trading.</li></ul>';
     h += '<h3>Ground rules it assumes</h3><ul>' +
       '<li>Three players, standard base-game board: 19 tiles (4 wood, 4 sheep, 4 wheat, 3 brick, 3 ore, 1 desert), the standard 18 number tokens, 9 ports (four 3:1 and one 2:1 of each resource). Boards never put two red numbers (6 and 8) next to each other.</li>' +
-      '<li>Snake draft: picks go Red, Blue, Orange, Orange, Blue, Red. Seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. The trainer covers five situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th together.</li>' +
+      '<li>Snake draft: picks go Green, Blue, Brown, Brown, Blue, Green (our family’s colours). Seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. The trainer covers five situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th together.</li>' +
       '<li>Distance rule: no settlement next to another. Each settlement gets one road on one of its edges.</li>' +
       '<li>Starting resources come from your second settlement only.</li>' +
       '<li>The model judges the opening only: what your two settlements and two roads are worth when the dice start rolling.</li></ul>';
@@ -2124,7 +2211,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     'Build a Catan opening trainer for my dad, as an offline web app he can install on his PC. Everything should run inside the app itself: no server, no AI service, no stored answers. The boards, the opponents and the scoring are all rules in the code, so it can judge any board, including our real table.',
     '',
     'THE SETUP',
-    '- We play three-player Catan, so the setup is a snake draft: seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4.',
+    '- We play three-player Catan, so the setup is a snake draft: seat 1 gets picks 1 and 6, seat 2 gets 2 and 5, seat 3 gets 3 and 4. Use our family’s piece colours: Green for seat 1, Blue for seat 2, Brown for seat 3.',
     '- Generate standard base-game boards (no adjacent 6s and 8s, randomized ports) from their number, so there is a library of 250 repeatable boards that look the same on every device. Practice opens on a random one.',
     '- Situations: the 1st, 2nd, 5th and 6th overall picks, and the 3rd and 4th picks together. Earlier picks are made by simulated players. The player clicks a legal spot for a settlement and an edge for the road, then locks in.',
     '',
@@ -2141,11 +2228,16 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     '- Show what the model expected to happen next as one consistent line of picks: each pick is the most common choice given the picks above it, so no spot appears twice.',
     '- Add a page listing every tenet, its weight and its sources, how the simulation works, and what the model does not consider.',
     '',
+    'GAME NIGHT',
+    '- Add an "Upload your board" tab. A photo of the real board goes to our Cloudflare Worker, which asks Claude to read the tiles, numbers and harbors as rows of 3, 4, 5, 4 and 3, with each harbor given as the hex and side it faces. Rebuild that board in the app, with harbors wherever they sit on the coast, and show it next to the photo in an editor where every tile and harbor can be fixed with a tap, plus a checklist against the standard tile, number and harbor counts.',
+    '- Then follow the real draft: for whoever is up, show the model’s top spots and a heatmap, then let us enter the spot and road they actually chose. Judge Brown’s back-to-back picks as a pair.',
+    '- After pick 6, show a draft report: each pick scored out of 100 against the model’s best at that moment, an opening score per player, and a modest forecast of who the board favours (no one above 70 percent).',
+    '',
     'THE GAME',
     'Make it a 5, 10 or 20 round match against a flawed AI rival with three difficulty levels. Add a practice mode with a board picker, a “show me the best” button, and a way to type in a real board from a code. Keep the look warm and tabletop-like, readable on a laptop, with a decorative hex-tile background whose red 6s and 8s never touch, just like the real rules, and make updates arrive on their own.'
   ].join('\n');
   const IDEAS = [
-    { t: 'Play our actual board on game night', d: 'Take a photo of the table before anyone places, and have Claude turn it into a board code. Paste it under Practice → Board code, choose "1st overall pick" and press "Show me the best".', p: 'Here is a photo of our Catan board. Convert it to this format: 19 tiles row by row from the top (rows of 3, 4, 5, 4, 3 tiles), each written as a letter plus its number (L = lumber/wood, B = brick, S = sheep, G = grain/wheat, O = ore, D = desert with no number), then a "|" and the 9 ports clockwise starting from the top-left, using ? for a 3:1 port or the resource letter for a 2:1 port. Reply with only the code.' },
+    { t: 'Keep score of the forecasts', d: 'The draft report predicts who the opening favours. Add a way to record who actually won each game night, and see over time how often the favourite wins.', p: 'I have an HTML file for a Catan opening trainer. Its Upload your board tab ends with a draft report that gives each player (Green, Blue, Brown) a win chance. Add a small "Who won?" button to that report that saves the board code, the three forecasts and the actual winner in localStorage, and a history page that lists past games and shows how often the predicted favourite won. Keep the existing style, and give me back the whole file.' },
     { t: 'Teach it your own style', d: 'If you think the model undervalues brick, or overrates ports, change the weights. The file is plain text, and Claude can edit it for you.', p: 'I have an HTML file for a Catan opening trainer. In it there is a JavaScript object called W that holds the scoring weights. I think [describe what you disagree with, for example "brick is worth more early than the model thinks"]. Please adjust the weights to reflect that, explain each change in one line, and give me the full updated file.' },
     { t: 'Add four-player games', d: 'With four players the seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, and 4th and 5th, so there are more seat situations to practice.', p: 'Extend this Catan opening trainer to support four players (seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, 4th and 5th overall). Add the new seat situations to practice and match modes, keep the scoring model the same, and give me the full updated file.' },
     { t: 'Set up a position from a real game', d: 'Right now the earlier picks are made by the computer. A placement editor would let you recreate a real setup and ask what you should have done.', p: 'Add a "set up position" mode to this Catan trainer: I click spots to place settlements and roads for each color in draft order, then choose whose pick it is, and the app scores every option for that pick using the existing model. Give me the full updated file.' },
@@ -2164,7 +2256,8 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<li><b>Check the reasons.</b> Each reason has a tag such as T3. Click it to see the rule behind it. The Heatmap view colors every legal spot from red (weak) to green (strong).</li>' +
       '<li><b>Close calls count.</b> If your spot is within a whisker of the model\'s, the score card says it is effectively a tie. On boards like that, either choice is a good one.</li>' +
       '<li><b>See how the draft might go.</b> Under "What it expects next", the model shows the most likely way the remaining picks play out, so you can see which spots it expects the others to take and what is left for you.</li>' +
-      '<li><b>Practice the hard ones.</b> The Practice tab lets you pick any of the 250 boards (it opens on a random one) and any seat situation, deal again, or load your real board from a code.</li></ol>';
+      '<li><b>Practice the hard ones.</b> The Practice tab lets you pick any of the 250 boards (it opens on a random one) and any seat situation, deal again, or load your real board from a code.</li>' +
+      '<li><b>Bring the real board.</b> On game night, open Upload your board and take a photo before anyone places. Check the board it builds (tap any tile or harbor to fix it), then follow the draft: tap “Show the model’s best” for whoever is up, then enter the spot and road they actually chose. After pick 6, the draft report scores every opening and says who the board favours. Green has picks 1 and 6, Blue 2 and 5, Brown 3 and 4.</li></ol>';
     h += '<h2>Make it yours with AI</h2><p>None of these are built in. Each one is a prompt you can paste into Claude (claude.ai), along with this app\'s file if the prompt asks for it. To get the file, open the app in Chrome or Edge and press Ctrl+S.</p><div class="ideas">';
     IDEAS.forEach(function (x, i) {
       h += '<div class="idea"><div class="it">' + esc(x.t) + '</div><p>' + esc(x.d) + '</p><div class="prompt small"><button class="btn ghost sm copy" data-copy="idea' + i + '">Copy prompt</button><pre id="idea' + i + '">' + esc(x.p) + '</pre></div></div>';
@@ -2182,9 +2275,345 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   }
   function fallbackCopy(text) { const t = el('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) { /* ignore */ } t.remove(); }
 
+  // ---------- Upload your board: read a real table, follow the real draft, grade it ----------
+  // The reader is the family's Cloudflare Worker, which hands the photo to Claude. Everything after the photo runs here.
+  const READER_URL = 'https://recipe-reader.michael-a-chiasson.workers.dev';
+  const ROW_LENS = [3, 4, 5, 4, 3];
+  const SIDES = { 'top-right': [0, 1], 'right': [1, 2], 'bottom-right': [2, 3], 'bottom-left': [3, 4], 'left': [4, 5], 'top-left': [5, 0] };
+  const RES_WORDS = { wood: 0, lumber: 0, forest: 0, brick: 1, clay: 1, hills: 1, sheep: 2, wool: 2, pasture: 2, wheat: 3, grain: 3, fields: 3, ore: 4, mountains: 4, rock: 4, stone: 4, desert: -1 };
+  const live = Object.assign({ stage: 'start', edit: null, placements: [], notes: [], from: '' }, load('live', {}));
+  live.photo = null; live.cache = {}; live.sel = null; live.pend = null; live.busy = false; live.err = null; live.show = null; live.report = null;
+  function saveLive() { save('live', { stage: live.stage === 'reading' || live.stage === 'report' ? (live.placements.length ? 'draft' : live.edit ? 'edit' : 'start') : live.stage, edit: live.edit, placements: live.placements, notes: live.notes, from: live.from }); }
+  function hexAt(row, col) { let h = 0; for (let r = 0; r < row; r++) h += ROW_LENS[r]; return h + col; }
+  function hexRowCol(h) { for (let r = 0, a = 0; r < 5; a += ROW_LENS[r], r++) if (h < a + ROW_LENS[r]) return [r, h - a]; return [0, 0]; }
+  function edgeMid(e) { const ed = GEO.edges[e]; return { x: (GEO.verts[ed[0]].x + GEO.verts[ed[1]].x) / 2, y: (GEO.verts[ed[0]].y + GEO.verts[ed[1]].y) / 2 }; }
+  // the coastal side nearest to where the reading says a harbor is, skipping sides already taken
+  function snapToCoast(h, side, used) {
+    const c = GEO.hexCorners[h], pr = SIDES[side] || [5, 0];
+    const want = E.edgeBetween(c[pr[0]], c[pr[1]]);
+    const target = want >= 0 ? edgeMid(want) : { x: GEO.hexes[h].x, y: GEO.hexes[h].y };
+    let best = -1, bd = Infinity;
+    GEO.coast.forEach(function (e) { if (used.indexOf(e) >= 0) return; const m = edgeMid(e), d = Math.hypot(m.x - target.x, m.y - target.y); if (d < bd) { bd = d; best = e; } });
+    return best;
+  }
+  function blankEdit() { return { res: Array(19).fill(null), num: Array(19).fill(null), ports: [] }; }
+  function editFromBoard(b) { return { res: b.hexRes.slice(), num: b.hexNum.map(function (n) { return n || null; }), ports: b.ports.map(function (p) { return { edge: p.edge, type: p.type }; }) }; }
+  function editFromReading(rd) {
+    const ed = blankEdit();
+    (rd.rows || []).forEach(function (row, r) { (row || []).forEach(function (t, c) {
+      const h = hexAt(r, c); if (h >= 19 || !t) return;
+      const res = RES_WORDS[String(t.res || '').toLowerCase().trim()];
+      ed.res[h] = res === undefined ? null : res;
+      const n = parseInt(t.num, 10); ed.num[h] = res === -1 ? null : (E.PIPS[n] ? n : null);
+    }); });
+    const used = [];
+    (rd.ports || []).slice(0, 9).forEach(function (p) {
+      const r = Math.max(0, Math.min(4, parseInt(p.row, 10) || 0)), c = Math.max(0, Math.min(ROW_LENS[r] - 1, parseInt(p.col, 10) || 0));
+      const e = snapToCoast(hexAt(r, c), String(p.side || '').toLowerCase(), used); if (e < 0) return; used.push(e);
+      const t = String(p.type || '').toLowerCase(); const res = RES_WORDS[t];
+      ed.ports.push({ edge: e, type: res >= 0 ? res : E.PORT_ANY });
+    });
+    return ed;
+  }
+  function editIssues(ed) {
+    const errors = [], warns = []; const counts = [0, 0, 0, 0, 0]; let deserts = 0, unknown = 0, noNum = 0; const nums = [];
+    for (let h = 0; h < 19; h++) {
+      const r = ed.res[h];
+      if (r == null) { unknown++; continue; }
+      if (r < 0) { deserts++; continue; }
+      counts[r]++; if (ed.num[h] == null) noNum++; else nums.push(ed.num[h]);
+    }
+    if (unknown) errors.push(unknown + ' tile' + (unknown === 1 ? ' still needs' : 's still need') + ' a terrain.');
+    if (noNum) errors.push(noNum + ' tile' + (noNum === 1 ? ' needs' : 's need') + ' a number.');
+    if (deserts !== 1) errors.push('A board has exactly one desert (this one has ' + deserts + ').');
+    if (ed.ports.length !== 9) errors.push('Harbors: ' + ed.ports.length + ' of 9 placed.');
+    if (!unknown) E.TILE_COUNTS.forEach(function (c, r) { if (counts[r] !== c) warns.push(E.RES_LABEL[r] + ': ' + counts[r] + ' tiles (a standard board has ' + c + ').'); });
+    if (!noNum && !unknown && nums.slice().sort(function (a, b) { return a - b; }).join() !== E.NUMBERS.join()) warns.push('The numbers differ from the standard set (one 2, one 12, two of everything else). Worth a second look.');
+    const pc = {}; ed.ports.forEach(function (p) { pc[p.type] = (pc[p.type] || 0) + 1; });
+    if (ed.ports.length === 9 && ((pc[E.PORT_ANY] || 0) !== 4 || [0, 1, 2, 3, 4].some(function (r) { return (pc[r] || 0) !== 1; }))) warns.push('Harbors: a standard board has four 3:1 harbors and one of each resource.');
+    if (!unknown && !noNum) { const hn = ed.res.map(function (r, h) { return r < 0 ? 0 : ed.num[h]; }); if (!E.numbersOk(hn)) warns.push('Two red numbers (6 or 8) touch. That is fine if it is what is on the table.'); }
+    return { errors: errors, warns: warns, counts: counts };
+  }
+  function editToBoard(ed) {
+    const ports = ed.ports.slice().sort(function (a, b) { return GEO.coast.indexOf(a.edge) - GEO.coast.indexOf(b.edge); });
+    return E.finishBoard(ed.res.slice(), ed.res.map(function (r, h) { return r < 0 ? 0 : ed.num[h]; }), ports.map(function (p) { return p.type; }), { seed: null, custom: true, portEdges: ports.map(function (p) { return p.edge; }) });
+  }
+  function liveBoard() { return live.edit ? editToBoard(live.edit) : null; }
+
+  // shrink the photo before sending: plenty for reading tokens, quick to upload
+  function shrinkPhoto(file) {
+    return new Promise(function (res, rej) {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('That file could not be opened as a picture.')); };
+      img.src = url;
+    });
+  }
+  function readPhoto(dataUrl, host) {
+    live.photo = dataUrl; live.err = null;
+    if (!READER_URL) { live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; live.err = 'The board reader isn’t connected in this copy of the app, so fill the board in by hand from the photo.'; saveLive(); renderBoardTab(host); return; }
+    live.stage = 'reading'; renderBoardTab(host);
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 100000);
+    fetch(READER_URL.replace(/\/+$/, '') + '/catan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (!d || !d.ok) throw new Error((d && d.error) || 'The reader didn’t answer.');
+        live.edit = editFromReading(d.board); live.notes = (d.board.unsure || []).slice(0, 6).map(String);
+        if (d.board.turned && d.board.turned !== 'none') live.notes.unshift('Claude turned the board ' + d.board.turned + ' to line up the rows, so the picture below may look rotated against your photo.');
+        live.from = 'photo'; live.stage = 'edit'; live.placements = []; live.cache = {}; saveLive(); renderBoardTab(host);
+      })
+      .catch(function (e) {
+        clearTimeout(timer);
+        live.err = (e && e.name === 'AbortError') ? 'Reading the board took too long.' : (e && e.message) || 'Couldn’t read the board.';
+        live.err += ' You can fill it in by hand below, with your photo alongside.';
+        live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; saveLive(); renderBoardTab(host);
+      });
+  }
+
+  // analysis for one pick of the real draft, using the pieces actually on the table before it
+  function requestLive(board, pick, cb) {
+    const before = live.placements.filter(function (p) { return p.pick < pick; });
+    const key = pick + '|' + E.boardToCode(board) + '|' + JSON.stringify(before);
+    if (live.cache[key]) { cb(live.cache[key]); return; }
+    const sc = E.buildLive(board, before, pick, 7);
+    const done = function (data) { const an = { sc: sc, cands: data.cands, best: data.cands[0], ref: data.ref, range: data.range, legalCount: data.legalCount, denialBefore: data.denialBefore }; live.cache[key] = an; cb(an); };
+    if (worker) { const id = ++reqId; pending[id] = { done: done, sc: sc }; worker.postMessage({ id: id, live: true, code: E.boardToCode(board), placements: before, pick: pick, seed: 7 }); }
+    else setTimeout(function () { done(E.analyzeScenario(sc)); }, 30);
+  }
+  function liveState(board, upto) {
+    const s = E.emptyState();
+    live.placements.forEach(function (p) { if (upto != null && p.pick >= upto) return; E.placeSettlement(s, p.owner, p.v, E.roundOf(p.pick)); if (p.e != null) E.placeRoad(s, p.owner, p.v, p.e); });
+    return s;
+  }
+  function dot(seat) { return '<span class="seat-dot" style="background:' + SEAT_COLORS[seat] + '"></span>'; }
+  function seatTag(seat) { return dot(seat) + '<b>' + seatName(seat) + '</b>'; }
+
+  // ---------- the board editor ----------
+  function editorSvg(ed, onHex, onCoast) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    GEO.verts.forEach(function (p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+    const pad = 62, vb = [minX * S - pad, minY * S - pad, (maxX - minX) * S + 2 * pad, (maxY - minY) * S + 2 * pad];
+    const svg = svgEl('svg', { viewBox: vb.join(' '), class: 'board editor', role: 'img', 'aria-label': 'Board editor' });
+    const seaR = (maxX - minX) * S / 2 + pad * 0.9, sea = [];
+    for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i); sea.push((Math.cos(a) * seaR) + ',' + (Math.sin(a) * seaR)); }
+    svg.appendChild(svgEl('polygon', { points: sea.join(' '), fill: '#2a6d93', stroke: '#c9a86a', 'stroke-width': 6, 'stroke-linejoin': 'round' }));
+    // coast sides: tap to place, change or remove a harbor
+    GEO.coast.forEach(function (e) {
+      const ed2 = GEO.edges[e], m = edgeMid(e), len = Math.hypot(m.x, m.y), px = m.x * S + m.x / len * 34, py = m.y * S + m.y / len * 34;
+      const port = ed.ports.filter(function (p) { return p.edge === e; })[0], on = live.sel && live.sel.coast === e;
+      const g = svgEl('g', { class: 'coast-slot' + (on ? ' on' : '') });
+      if (port) {
+        [ed2[0], ed2[1]].forEach(function (v) { g.appendChild(svgEl('line', { x1: vx(v), y1: vy(v), x2: px, y2: py, stroke: '#e9dcc0', 'stroke-width': 4, 'stroke-linecap': 'round' })); });
+        g.appendChild(svgEl('circle', { cx: px, cy: py, r: 17, fill: port.type === E.PORT_ANY ? '#f3ead6' : TERRAIN[port.type], stroke: on ? '#ffd447' : '#5a4126', 'stroke-width': on ? 4 : 2 }));
+        const t = svgEl('text', { x: px, y: py + (port.type === E.PORT_ANY ? 4.5 : 0), 'text-anchor': 'middle', class: 'port-text' }); t.textContent = port.type === E.PORT_ANY ? '3:1' : '2:1'; g.appendChild(t);
+        if (port.type !== E.PORT_ANY) g.appendChild(iconEl(port.type, px, py + 12, 10));
+      } else g.appendChild(svgEl('circle', { cx: px, cy: py, r: 9, class: 'coast-empty' + (on ? ' on' : '') }));
+      g.appendChild(svgEl('line', { x1: vx(ed2[0]), y1: vy(ed2[0]), x2: vx(ed2[1]), y2: vy(ed2[1]), class: 'coast-hit' }));
+      g.appendChild(svgEl('circle', { cx: px, cy: py, r: 20, class: 'coast-hit2' }));
+      g.addEventListener('click', function () { onCoast(e); });
+      svg.appendChild(g);
+    });
+    GEO.hexes.forEach(function (hx, i) {
+      const r = ed.res[i], n = ed.num[i], on = live.sel && live.sel.hex === i;
+      const g = svgEl('g', { class: 'ed-hex' + (on ? ' on' : '') });
+      g.appendChild(svgEl('polygon', { points: GEO.hexCorners[i].map(function (v) { return vx(v) + ',' + vy(v); }).join(' '), fill: r == null ? '#a9a395' : r < 0 ? DESERT_COLOR : TERRAIN[r], stroke: on ? '#ffd447' : '#f1e3c2', 'stroke-width': on ? 6 : 3, 'stroke-linejoin': 'round' }));
+      const cx = hx.x * S, cy = hx.y * S;
+      if (r == null) { const q = svgEl('text', { x: cx, y: cy + 12, 'text-anchor': 'middle', class: 'ed-q' }); q.textContent = '?'; g.appendChild(q); }
+      else g.appendChild(r < 0 ? iconEl(r, cx, cy + 11, 32) : iconEl(r, cx, cy - 25, 15));
+      if (r != null && r >= 0) {
+        const hot = n === 6 || n === 8;
+        g.appendChild(svgEl('circle', { cx: cx, cy: cy + 3, r: 17.5, fill: n ? '#f6edd7' : '#fff', stroke: n ? '#8c6a3f' : '#c0392b', 'stroke-width': n ? 1.5 : 2.5, 'stroke-dasharray': n ? '' : '4 3' }));
+        const t = svgEl('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', class: 'num' + (hot ? ' hot' : '') }); t.textContent = n || '?'; g.appendChild(t);
+      }
+      g.addEventListener('click', function () { onHex(i); });
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  // ---------- the tab ----------
+  function renderBoardTab(host) {
+    host.innerHTML = '';
+    if (live.stage === 'start' || !live.edit && live.stage !== 'reading') return renderLiveStart(host);
+    if (live.stage === 'reading') {
+      host.innerHTML = '<div class="card live-wait"><div class="spinner"></div><h2>Reading your board…</h2><p class="muted">Claude is looking at the tiles, numbers and harbors. This usually takes 10 to 30 seconds.</p>' + (live.photo ? '<img class="live-photo" src="' + live.photo + '" alt="Your board">' : '') + '</div>';
+      return;
+    }
+    if (live.stage === 'edit') return renderLiveEdit(host);
+    if (live.stage === 'report') return renderLiveReport(host);
+    return renderLiveDraft(host);
+  }
+  function renderLiveStart(host) {
+    const c = el('div', { class: 'card live-start' });
+    c.innerHTML = '<h2>Upload your board</h2><p>Take a photo of the real board before anyone places, and the trainer rebuilds it here. Then follow the draft pick by pick: see the model’s best spot for whoever is up, enter what they actually chose, and when all six picks are down, get a score for each player’s opening and a forecast of who the board favours.</p>' +
+      '<div class="live-colors">' + [0, 1, 2].map(function (s) { return '<span>' + seatTag(s) + ' <span class="muted">picks ' + E.SEAT_LABEL[s] + '</span></span>'; }).join('') + '</div>' +
+      '<label class="btn primary big live-upload">📷 Take or choose a photo<input type="file" accept="image/*" id="live-file" hidden></label>' +
+      '<p class="small muted">For the best reading: shoot from straight above, get the whole board and all nine harbors in the frame, and avoid glare on the number tokens. You can fix anything it gets wrong.</p>' +
+      '<div class="live-alt"><span class="muted small">Or start from</span><button class="btn ghost sm" id="live-blank">A blank board</button><button class="btn ghost sm" id="live-prac">The current Practice board</button><button class="btn ghost sm" id="live-code">A board code</button></div>' +
+      '<div class="hidden" id="live-codebox"><textarea id="live-codetext" rows="3" placeholder="Paste a board code"></textarea><button class="btn sm" id="live-codego">Load</button><p class="err hidden" id="live-codeerr"></p></div>' +
+      (live.edit ? '<p><button class="btn ghost sm" id="live-resume">Back to the board you were working on</button></p>' : '');
+    host.appendChild(c);
+    c.querySelector('#live-file').addEventListener('change', function (e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; shrinkPhoto(f).then(function (u) { readPhoto(u, host); }).catch(function (er) { alert(er.message); }); });
+    c.querySelector('#live-blank').addEventListener('click', function () { live.edit = blankEdit(); live.notes = []; live.from = 'blank'; live.placements = []; live.cache = {}; live.err = null; live.stage = 'edit'; saveLive(); renderBoardTab(host); });
+    c.querySelector('#live-prac').addEventListener('click', function () { live.edit = editFromBoard(practiceBoard()); live.notes = []; live.from = 'practice'; live.placements = []; live.cache = {}; live.err = null; live.stage = 'edit'; saveLive(); renderBoardTab(host); });
+    c.querySelector('#live-code').addEventListener('click', function () { c.querySelector('#live-codebox').classList.toggle('hidden'); });
+    c.querySelector('#live-codego').addEventListener('click', function () {
+      try { live.edit = editFromBoard(E.boardFromCode(c.querySelector('#live-codetext').value.trim())); live.notes = []; live.from = 'code'; live.placements = []; live.cache = {}; live.err = null; live.stage = 'edit'; saveLive(); renderBoardTab(host); }
+      catch (er) { const p = c.querySelector('#live-codeerr'); p.textContent = er.message; p.classList.remove('hidden'); }
+    });
+    const rs = c.querySelector('#live-resume'); if (rs) rs.addEventListener('click', function () { live.stage = live.placements.length ? 'draft' : 'edit'; renderBoardTab(host); });
+  }
+  function renderLiveEdit(host) {
+    const ed = live.edit, iss = editIssues(ed);
+    const wrap = el('div', { class: 'play' }), boardBox = el('div', { class: 'board-box' }), side = el('div', { class: 'side' });
+    const redraw = function () { renderLiveEdit(host.__h || host); };
+    host.__h = host;
+    boardBox.appendChild(editorSvg(ed, function (h) { live.sel = { hex: h }; renderBoardTab(host); }, function (e) { live.sel = { coast: e }; renderBoardTab(host); }));
+    let h = '<div class="card"><h3>Check the board</h3><p class="small">' + (live.from === 'photo' && !live.err ? 'Here is how Claude read your photo. ' : '') + 'Tap a tile to set its terrain and number, or a spot on the coast to place, change or remove a harbor.</p>';
+    if (live.err) h += '<p class="err">' + esc(live.err) + '</p>';
+    if (live.notes.length) h += '<div class="live-notes"><b>Claude wasn’t sure about:</b><ul>' + live.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+    h += '</div>';
+    if (live.photo) h += '<div class="card live-photo-card"><img class="live-photo" id="live-photo" src="' + live.photo + '" alt="Your photo"><span class="small muted">Tap the photo to enlarge it.</span></div>';
+    // the picker for whatever is selected
+    if (live.sel && live.sel.hex != null) {
+      const i = live.sel.hex, rc = hexRowCol(i), r = ed.res[i];
+      h += '<div class="card picker"><h3>Row ' + (rc[0] + 1) + ', tile ' + (rc[1] + 1) + '</h3><div class="pk-row">' +
+        [0, 1, 2, 3, 4, -1].map(function (x) { return '<button class="pk' + (r === x ? ' on' : '') + '" data-res="' + x + '" style="--c:' + (x < 0 ? DESERT_COLOR : TERRAIN[x]) + '">' + (x < 0 ? 'Desert' : E.RES_LABEL[x]) + '</button>'; }).join('') + '</div>' +
+        (r != null && r >= 0 ? '<div class="pk-row nums">' + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(function (n) { return '<button class="pk num' + (ed.num[i] === n ? ' on' : '') + (n === 6 || n === 8 ? ' hot' : '') + '" data-num="' + n + '">' + n + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="pk-nav"><button class="btn ghost sm" data-step="-1">‹ Previous tile</button><button class="btn ghost sm" data-step="1">Next tile ›</button></div></div>';
+    } else if (live.sel && live.sel.coast != null) {
+      const e = live.sel.coast, cur = ed.ports.filter(function (p) { return p.edge === e; })[0];
+      h += '<div class="card picker"><h3>Harbor</h3><div class="pk-row">' + [E.PORT_ANY, 0, 1, 2, 3, 4].map(function (x) { return '<button class="pk' + (cur && cur.type === x ? ' on' : '') + '" data-port="' + x + '" style="--c:' + (x === E.PORT_ANY ? '#f3ead6' : TERRAIN[x]) + '">' + (x === E.PORT_ANY ? '3:1 any' : '2:1 ' + E.RES_LABEL[x]) + '</button>'; }).join('') +
+        '<button class="pk' + (!cur ? ' on' : '') + '" data-port="none">No harbor</button></div>' + (!cur && ed.ports.length >= 9 ? '<p class="small err">All nine harbors are placed. Remove one first.</p>' : '') + '</div>';
+    }
+    h += '<div class="card"><h3>Checklist</h3><div class="live-counts">' + E.RES_LABEL.map(function (L, r) { const ok = iss.counts[r] === E.TILE_COUNTS[r]; return '<span class="' + (ok ? 'ok' : '') + '">' + L + ' ' + iss.counts[r] + '/' + E.TILE_COUNTS[r] + '</span>'; }).join('') + '<span class="' + (ed.ports.length === 9 ? 'ok' : '') + '">Harbors ' + ed.ports.length + '/9</span></div>' +
+      iss.errors.map(function (x) { return '<p class="err small">' + esc(x) + '</p>'; }).join('') + iss.warns.map(function (x) { return '<p class="warn small">' + esc(x) + '</p>'; }).join('') +
+      '<button class="btn primary big" id="live-ok"' + (iss.errors.length ? ' disabled' : '') + '>' + (iss.errors.length ? 'Finish the board to continue' : 'This matches the table: start the draft') + '</button>' +
+      '<div class="live-alt"><button class="btn ghost sm" id="live-back">Start over</button>' + (live.placements.length ? '<button class="btn ghost sm" id="live-draft">Back to the draft</button>' : '') + '</div></div>';
+    side.innerHTML = h;
+    wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
+    const ph = side.querySelector('#live-photo'); if (ph) ph.addEventListener('click', function () { ph.classList.toggle('big'); });
+    side.querySelectorAll('[data-res]').forEach(function (b) { b.addEventListener('click', function () { const i = live.sel.hex, x = +b.dataset.res; ed.res[i] = x; if (x < 0) ed.num[i] = null; live.cache = {}; saveLive(); renderBoardTab(host); }); });
+    side.querySelectorAll('[data-num]').forEach(function (b) { b.addEventListener('click', function () { const i = live.sel.hex; ed.num[i] = +b.dataset.num; live.cache = {}; if (i < 18) live.sel = { hex: i + 1 }; saveLive(); renderBoardTab(host); }); });
+    side.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { live.sel = { hex: (live.sel.hex + +b.dataset.step + 19) % 19 }; renderBoardTab(host); }); });
+    side.querySelectorAll('[data-port]').forEach(function (b) { b.addEventListener('click', function () {
+      const e = live.sel.coast, at = ed.ports.findIndex(function (p) { return p.edge === e; });
+      if (b.dataset.port === 'none') { if (at >= 0) ed.ports.splice(at, 1); }
+      else if (at >= 0) ed.ports[at].type = +b.dataset.port; else if (ed.ports.length < 9) ed.ports.push({ edge: e, type: +b.dataset.port });
+      live.cache = {}; saveLive(); renderBoardTab(host);
+    }); });
+    side.querySelector('#live-ok').addEventListener('click', function () { if (editIssues(ed).errors.length) return; live.sel = null; live.stage = 'draft'; live.show = null; saveLive(); renderBoardTab(host); window.scrollTo(0, 0); });
+    side.querySelector('#live-back').addEventListener('click', function () { if (!confirm('Start over with a new board? The board and any picks entered will be cleared.')) return; live.edit = null; live.placements = []; live.photo = null; live.notes = []; live.cache = {}; live.sel = null; live.stage = 'start'; saveLive(); renderBoardTab(host); });
+    const bd = side.querySelector('#live-draft'); if (bd) bd.addEventListener('click', function () { live.sel = null; live.stage = 'draft'; renderBoardTab(host); });
+  }
+
+  // ---------- following the draft ----------
+  function renderLiveDraft(host) {
+    const board = liveBoard(); const k = live.placements.length; const done = k >= 6;
+    const owner = done ? -1 : E.ORDER[k]; const s = liveState(board);
+    const wrap = el('div', { class: 'play' }), boardBox = el('div', { class: 'board-box' }), side = el('div', { class: 'side' });
+    const sc = { board: board, state: s, preset: live.placements.map(function (p) { return { pick: p.pick, owner: p.owner, v: p.v }; }), seat: Math.max(0, owner), userPicks: [k] };
+    const round = { sc: sc, picks: live.pend ? [live.pend] : [], locked: false };
+    const opts = {};
+    const an = live.show && live.show.pick === k ? live.show.an : null;
+    if (an) { opts.heat = heatFor(an); opts.reveal = { best: { verts: an.best.verts.slice(0, 1), roads: an.best.best.roads.slice(0, 1) }, targets: [] }; }
+    if (!done) {
+      if (!live.pend) { opts.selectVerts = E.legalVertices(s); opts.onVertex = function (v) { live.pend = { v: v, e: null }; renderBoardTab(host); }; }
+      else if (live.pend.e == null) { const s2 = E.cloneState(s); E.placeSettlement(s2, owner, live.pend.v, E.roundOf(k)); opts.selectEdges = E.freeEdges(s2, live.pend.v); opts.onEdge = function (e) { live.pend.e = e; renderBoardTab(host); }; }
+    }
+    renderBoard(boardBox, round, opts); if (an) boardBox.classList.add('with-heat');
+    let h = '<div class="card"><h3>The draft</h3><div class="live-order">' + E.ORDER.map(function (seat, i) { const p = live.placements[i]; return '<span class="lo' + (i === k ? ' cur' : '') + (p ? ' done' : '') + '">' + dot(seat) + (i + 1) + ' ' + seatName(seat) + (p ? ' ✓' : '') + '</span>'; }).join('') + '</div></div>';
+    if (!done) {
+      h += '<div class="card"><h3>Pick ' + (k + 1) + ' of 6: ' + seatTag(owner) + '</h3>';
+      if (k === 2) h += '<p class="small muted">Brown places twice in a row (picks 3 and 4), so the model plans both together.</p>';
+      if (live.busy) h += '<p><span class="spinner sm"></span> Working out the best spot…</p>';
+      else if (!an) h += '<button class="btn" id="live-best">Show the model’s best for ' + seatName(owner) + '</button>';
+      else {
+        h += '<ol class="live-top">' + an.cands.slice(0, 3).map(function (c, i) {
+          const L = c.verts.map(function (v, j) { return (c.verts.length > 1 ? '<i>Pick ' + (k + j + 1) + ':</i> ' : '') + spotHtml(board, v); }).join('<br>');
+          return '<li>' + L + (i === 0 ? ' <span class="badge">best</span>' : ' <span class="muted small">' + (an.best.value - c.value).toFixed(1) + ' behind</span>') + '</li>';
+        }).join('') + '</ol><p class="small muted">The board shows every legal spot from weak (red) to strong (green), with the best one ringed and its road dashed.</p>' +
+          '<button class="btn ghost sm" id="live-hide">Hide the hints</button> <button class="btn ghost sm" id="live-usebest">Place the model’s pick</button>';
+      }
+      h += '<hr><p><b>Then enter what ' + seatName(owner) + ' actually chose:</b> ' + (!live.pend ? 'tap the settlement spot on the board.' : live.pend.e == null ? 'now tap the road next to it.' : spotHtml(board, live.pend.v) + '.') + '</p>';
+      if (live.pend) h += '<div class="live-alt">' + (live.pend.e != null ? '<button class="btn primary" id="live-confirm">Confirm pick ' + (k + 1) + '</button>' : '') + '<button class="btn ghost sm" id="live-cancel">Choose again</button></div>';
+      h += '</div>';
+    } else {
+      h += '<div class="card"><h3>All six picks are in</h3><p>See how each player’s opening scores against the model, and who the board now favours.</p><button class="btn primary big" id="live-report">See the draft report</button></div>';
+    }
+    h += '<div class="card live-alt">' + (k ? '<button class="btn ghost sm" id="live-undo">Undo the last pick</button>' : '') + '<button class="btn ghost sm" id="live-edit">Edit the board</button><button class="btn ghost sm" id="live-copy">Copy the board code</button><button class="btn ghost sm" id="live-new">New board</button></div>';
+    side.innerHTML = h;
+    wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
+    const q = function (id) { return side.querySelector(id); };
+    if (q('#live-best')) q('#live-best').addEventListener('click', function () { live.busy = true; renderBoardTab(host); requestLive(board, k, function (a) { live.busy = false; live.show = { pick: k, an: a }; if (currentTab === 'board' && live.stage === 'draft') renderBoardTab(host); }); });
+    if (q('#live-hide')) q('#live-hide').addEventListener('click', function () { live.show = null; renderBoardTab(host); });
+    if (q('#live-usebest')) q('#live-usebest').addEventListener('click', function () { live.pend = { v: an.best.verts[0], e: an.best.best.roads[0] }; renderBoardTab(host); });
+    if (q('#live-confirm')) q('#live-confirm').addEventListener('click', function () { live.placements.push({ pick: k, owner: owner, v: live.pend.v, e: live.pend.e }); live.pend = null; live.show = null; live.report = null; saveLive(); renderBoardTab(host); });
+    if (q('#live-cancel')) q('#live-cancel').addEventListener('click', function () { live.pend = null; renderBoardTab(host); });
+    if (q('#live-undo')) q('#live-undo').addEventListener('click', function () { live.placements.pop(); live.pend = null; live.show = null; live.report = null; saveLive(); renderBoardTab(host); });
+    q('#live-edit').addEventListener('click', function () { live.stage = 'edit'; live.pend = null; renderBoardTab(host); });
+    q('#live-copy').addEventListener('click', function () { const t = E.boardToCode(board); try { navigator.clipboard.writeText(t); } catch (e) { fallbackCopy(t); } q('#live-copy').textContent = 'Copied ✓'; });
+    q('#live-new').addEventListener('click', function () { if (!confirm('Start a new board? This board and its picks will be cleared.')) return; live.edit = null; live.placements = []; live.photo = null; live.notes = []; live.cache = {}; live.pend = null; live.show = null; live.stage = 'start'; saveLive(); renderBoardTab(host); });
+    if (q('#live-report')) q('#live-report').addEventListener('click', function () { live.stage = 'report'; renderBoardTab(host); });
+  }
+
+  // ---------- the report: a score for every opening, and who the board favours ----------
+  const REPORT_PICKS = [0, 1, 2, 4, 5];
+  function renderLiveReport(host) {
+    const board = liveBoard(); if (live.placements.length < 6) { live.stage = 'draft'; return renderLiveDraft(host); }
+    const ans = {}; let n = 0;
+    const box = el('div', { class: 'card live-wait' }); host.appendChild(box);
+    const step = function () {
+      if (currentTab !== 'board' || live.stage !== 'report') return;
+      if (n >= REPORT_PICKS.length) { host.innerHTML = ''; drawReport(host, board, ans); return; }
+      const pk = REPORT_PICKS[n];
+      box.innerHTML = '<div class="spinner"></div><h2>Scoring the draft…</h2><p class="muted">Re-running the model for each pick as it stood at the table (' + (n + 1) + ' of ' + REPORT_PICKS.length + ').</p>';
+      requestLive(board, pk, function (a) { ans[pk] = a; n++; step(); });
+    };
+    step();
+  }
+  function drawReport(host, board, ans) {
+    const P = live.placements, s = liveState(board);
+    const sc = function (pk, verts, roads) { return E.scoreChoice(ans[pk], verts, roads); };
+    const res = {
+      0: [{ picks: [0], r: sc(0, [P[0].v], [P[0].e]) }, { picks: [5], r: sc(5, [P[5].v], [P[5].e]) }],
+      1: [{ picks: [1], r: sc(1, [P[1].v], [P[1].e]) }, { picks: [4], r: sc(4, [P[4].v], [P[4].e]) }],
+      2: [{ picks: [2, 3], r: sc(2, [P[2].v, P[3].v], [P[2].e, P[3].e]) }]
+    };
+    const fc = E.forecast(board, s);
+    const opening = function (seat) { const L = res[seat]; return Math.round(L.reduce(function (a, x) { return a + x.r.total; }, 0) / L.length); };
+    const order = fc.slice().sort(function (a, b) { return b.win - a.win; });
+    const wrap = el('div', { class: 'play' }), boardBox = el('div', { class: 'board-box' }), side = el('div', { class: 'side' });
+    renderBoard(boardBox, { sc: { board: board, state: s, preset: P.map(function (p) { return { pick: p.pick, owner: p.owner, v: p.v }; }), seat: 0, userPicks: [] }, picks: [] }, {});
+    let h = '<div class="card"><h2>Draft report</h2><p class="small muted">Each pick is scored the same way as in Match and Practice: against the model’s best for that player, with the pieces already on the table at the time. The forecast reads only the opening; dice, trades and the robber still decide a lot.</p>' +
+      '<div class="fc-bar">' + order.map(function (r) { return '<span style="flex:' + Math.max(4, Math.round(r.win * 100)) + ';background:' + SEAT_COLORS[r.owner] + '" title="' + seatName(r.owner) + ' ' + Math.round(r.win * 100) + '%">' + Math.round(r.win * 100) + '%</span>'; }).join('') + '</div>' +
+      '<p class="fc-lead">' + seatTag(order[0].owner) + ' has the strongest opening, with about a <b>' + Math.round(order[0].win * 100) + '%</b> chance of winning from here.' + (order[0].win - order[1].win < 0.06 ? ' It is close with ' + seatName(order[1].owner) + '.' : '') + '</p></div>';
+    order.forEach(function (row) {
+      const seat = row.owner;
+      h += '<div class="card pl-card" style="--c:' + SEAT_COLORS[seat] + '"><div class="pl-head"><span>' + seatTag(seat) + ' <span class="muted small">picks ' + E.SEAT_LABEL[seat] + '</span></span><span class="pl-score"><b>' + opening(seat) + '</b><small>/100 opening</small></span><span class="pl-win"><b>' + Math.round(row.win * 100) + '%</b><small>to win</small></span></div><ul class="why">';
+      res[seat].forEach(function (x) {
+        const a = ans[x.picks[0]], best = a.best;
+        h += '<li><b>' + (x.picks.length > 1 ? 'Picks 3 and 4' : 'Pick ' + (x.picks[0] + 1)) + ': ' + x.r.total + '/100</b> <span class="muted">(spot ' + x.r.settle + ', road ' + x.r.road + (x.r.rank === 1 ? ', the model’s top choice' : ', the model’s #' + x.r.rank) + ')</span>';
+        if (x.r.rank !== 1) h += '<br><span class="small">Model’s best: ' + best.verts.map(function (v) { return spotHtml(board, v); }).join(' then ') + '</span>';
+        h += '</li>';
+      });
+      h += '<li>Produces <b>' + row.pips + ' pips</b> from two settlements' + (row.missing.length ? ', with no ' + row.missing.join(' or ').toLowerCase() : ', touching all five resources') + '.' + (row.ports.length ? ' On a ' + row.ports.map(function (t) { return t === E.PORT_ANY ? '3:1' : '2:1 ' + E.RES_LABEL[t].toLowerCase(); }).join(' and ') + ' harbor.' : '') + '</li></ul></div>';
+    });
+    h += '<div class="card live-alt"><button class="btn ghost sm" id="rep-back">Back to the draft</button><button class="btn ghost sm" id="rep-new">New board</button></div>';
+    side.innerHTML = h;
+    wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
+    side.querySelector('#rep-back').addEventListener('click', function () { live.stage = 'draft'; renderBoardTab(host); });
+    side.querySelector('#rep-new').addEventListener('click', function () { if (!confirm('Start a new board? This board and its picks will be cleared.')) return; live.edit = null; live.placements = []; live.photo = null; live.notes = []; live.cache = {}; live.stage = 'start'; saveLive(); renderBoardTab(host); });
+  }
+
   // ---------- Tabs ----------
   let currentTab = 'match';
-  const TABS = { match: renderMatch, practice: renderPractice, how: renderHow, about: renderAbout };
+  const TABS = { match: renderMatch, practice: renderPractice, board: renderBoardTab, how: renderHow, about: renderAbout };
   function randomPracticeBoard() {
     let n; do { n = 1 + Math.floor(Math.random() * LIB_SIZE); } while (n === practice.boardSeed && LIB_SIZE > 1);
     practice.boardSeed = n; practice.seedBump = 0; practice.round = null;
