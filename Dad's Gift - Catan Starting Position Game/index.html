@@ -90,6 +90,14 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .live-start { max-width: 760px; margin: 0 auto; } .live-start h2 { margin-top: 2px; font-family: var(--serif); }
 .live-colors { display: flex; gap: 18px; flex-wrap: wrap; margin: 6px 0 16px; font-size: 14px; }
 .live-upload { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.sc-h { margin: 14px 0 2px; font-size: 16px; }
+.seat-colors { display: grid; gap: 6px; margin: 8px 0 14px; }
+.sc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .sc-lbl { width: 92px; font-size: 13px; color: var(--muted); } .sc-opts { display: flex; gap: 6px; }
+.sc-opt { width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 2px solid rgba(0,0,0,.35); cursor: pointer; padding: 0; }
+.sc-opt.on { outline: 3px solid #1b130c; outline-offset: 2px; } .sc-name { font-size: 14px; }
+details > summary { cursor: pointer; } details .seat-colors { margin-bottom: 4px; }
+.house-label.dark { fill: #1b130c; }
+.seat-dot { box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
 .live-alt { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 #live-codebox textarea { width: 100%; font: 13px ui-monospace, Menlo, monospace; margin: 8px 0; }
 .live-wait { max-width: 640px; margin: 20px auto; text-align: center; }
@@ -107,7 +115,7 @@ main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
 .coast-slot:hover .coast-empty, .coast-empty.on { fill: rgba(255,212,71,.6); stroke: #ffd447; }
 .picker h3 { margin: 0 0 8px; } .pk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .pk { border: 2px solid rgba(0,0,0,.18); background: var(--c, #fff); color: #1b130c; border-radius: 8px; padding: 7px 10px; font: 600 13.5px var(--sans); cursor: pointer; }
-.pk.on { outline: 3px solid #1b130c; outline-offset: 1px; } .pk.num { min-width: 40px; background: #f6edd7; font-family: var(--serif); font-size: 16px; } .pk.num.hot { color: #b3261e; }
+.pk.on { outline: 3px solid #1b130c; outline-offset: 1px; } .pk.pk-n { min-width: 40px; background: #f6edd7; font-family: var(--serif); font-size: 16px; } .pk.pk-n.hot { color: #b3261e; }
 .pk-nav { display: flex; justify-content: space-between; }
 .live-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .live-counts span { font-size: 12.5px; padding: 3px 8px; border-radius: 99px; background: #fde4df; color: #8d2a1e; } .live-counts span.ok { background: #e3f3e6; color: #1f5a37; }
 .err { color: #b3261e; margin: 4px 0; } .warn { color: #8a5a00; margin: 4px 0; }
@@ -212,6 +220,7 @@ table.sum td.w { color: var(--green); font-weight: 700; }
 .pbar .segb.on { color: var(--ink); }
 .codebox { background: var(--paper); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
 .codebox.hidden { display: none; }
+#live-codebox.hidden, .live-start .hidden, .side .hidden { display: none; }
 .codebox textarea { width: 100%; font: 13px ui-monospace, Consolas, monospace; border-radius: 8px; border: 1px solid var(--line); padding: 8px; background: #fff; }
 .err { color: var(--red); font-size: 13px; margin: 6px 0 0; }
 
@@ -1370,7 +1379,16 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   function svgEl(tag, attrs) { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
   function vx(v) { return GEO.verts[v].x * S; }
   function vy(v) { return GEO.verts[v].y * S; }
-  function seatName(seat) { return E.SEAT_NAMES[seat]; }
+  // On game night each seat can be any of the six piece colours; Match and Practice keep the family's usual three.
+  const PIECES = { red: ['Red', '#c0392b'], blue: ['Blue', '#2f6fb5'], orange: ['Orange', '#e8892b'], brown: ['Brown', '#7a4a22'], white: ['White', '#f4f1ea'], green: ['Green', '#26a74b'] };
+  const FAMILY = ['green', 'blue', 'brown'];
+  let seatNames = null;
+  function setSeatColors(keys) {
+    const k = keys || FAMILY;
+    for (let i = 0; i < 3; i++) SEAT_COLORS[i] = PIECES[k[i]][1];
+    seatNames = keys ? k.map(function (x) { return PIECES[x][0]; }) : null;
+  }
+  function seatName(seat) { return seatNames ? seatNames[seat] : E.SEAT_NAMES[seat]; }
   // "Orange gets there first in 70% of simulations (starts with a road in hand)"
   function raceNote(combo, j) {
     const l = combo && combo.lost && combo.lost[j];
@@ -1507,7 +1525,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     function drawHouse(v, color, label, cls) {
       const g = svgEl('g', { transform: 'translate(' + vx(v) + ',' + vy(v) + ')', class: 'house ' + (cls || '') });
       g.appendChild(svgEl('path', { d: 'M-11,9 L-11,-3 L0,-13 L11,-3 L11,9 Z', fill: color, stroke: '#1b130c', 'stroke-width': 2.2, 'stroke-linejoin': 'round', filter: 'url(#shadow)' }));
-      if (label) { const t = svgEl('text', { x: 0, y: 6, 'text-anchor': 'middle', class: 'house-label' }); t.textContent = label; g.appendChild(t); }
+      if (label) { const t = svgEl('text', { x: 0, y: 6, 'text-anchor': 'middle', class: 'house-label' + (color === PIECES.white[1] ? ' dark' : '') }); t.textContent = label; g.appendChild(t); }
       layer.appendChild(g);
     }
     const st = sc.state;
@@ -2168,7 +2186,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<li>The simulations use their own fixed random draws, so the same board and seat always get the same verdict.</li>' +
       '<li>It is not machine learning and it does not learn from games. It is a weighted checklist (the tenets below) combined with a lot of simulated drafting, about 2,000 simulated setups per round.</li></ul>';
     h += '<h3>Game night: a real draft</h3><ul>' +
-      '<li>On the Upload your board tab, each pick is judged exactly like a Practice round, except that the pieces already on the board are the ones your family actually placed, roads included. Brown’s back-to-back 3rd and 4th picks are judged together as a pair.</li>' +
+      '<li>On the Upload your board tab, each pick is judged exactly like a Practice round, except that the pieces already on the board are the ones your family actually placed, roads included. The third seat’s back-to-back 3rd and 4th picks are judged together as a pair.</li>' +
       '<li>The draft report scores every pick out of 100 against the model’s best at that moment, and averages each player’s picks into an opening score.</li>' +
       '<li>The forecast turns each player’s finished position (production, resource value and scarcity, variety, ports and room to grow) into a share of the win. It is deliberately modest: on typical boards the strongest opening comes out around 45 to 55 percent and never above 70, because dice, trades and the robber still decide a lot of games. It does not know who is good at trading.</li></ul>';
     h += '<h3>Ground rules it assumes</h3><ul>' +
@@ -2230,14 +2248,14 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     '',
     'GAME NIGHT',
     '- Add an "Upload your board" tab. A photo of the real board goes to our Cloudflare Worker, which asks Claude to read the tiles, numbers and harbors as rows of 3, 4, 5, 4 and 3, with each harbor given as the hex and side it faces. Rebuild that board in the app, with harbors wherever they sit on the coast, and show it next to the photo in an editor where every tile and harbor can be fixed with a tap, plus a checklist against the standard tile, number and harbor counts.',
-    '- Then follow the real draft: for whoever is up, show the model’s top spots and a heatmap, then let us enter the spot and road they actually chose. Judge Brown’s back-to-back picks as a pair.',
+    '- Let us pick each seat’s colour from red, blue, orange, brown, white and green, since who sits where changes each game. Then follow the real draft: for whoever is up, show the model’s top spots and a heatmap, then let us enter the spot and road they actually chose. Judge Brown’s back-to-back picks as a pair.',
     '- After pick 6, show a draft report: each pick scored out of 100 against the model’s best at that moment, an opening score per player, and a modest forecast of who the board favours (no one above 70 percent).',
     '',
     'THE GAME',
     'Make it a 5, 10 or 20 round match against a flawed AI rival with three difficulty levels. Add a practice mode with a board picker, a “show me the best” button, and a way to type in a real board from a code. Keep the look warm and tabletop-like, readable on a laptop, with a decorative hex-tile background whose red 6s and 8s never touch, just like the real rules, and make updates arrive on their own.'
   ].join('\n');
   const IDEAS = [
-    { t: 'Keep score of the forecasts', d: 'The draft report predicts who the opening favours. Add a way to record who actually won each game night, and see over time how often the favourite wins.', p: 'I have an HTML file for a Catan opening trainer. Its Upload your board tab ends with a draft report that gives each player (Green, Blue, Brown) a win chance. Add a small "Who won?" button to that report that saves the board code, the three forecasts and the actual winner in localStorage, and a history page that lists past games and shows how often the predicted favourite won. Keep the existing style, and give me back the whole file.' },
+    { t: 'Keep score of the forecasts', d: 'The draft report predicts who the opening favours. Add a way to record who actually won each game night, and see over time how often the favourite wins.', p: 'I have an HTML file for a Catan opening trainer. Its Upload your board tab ends with a draft report that gives each player a win chance. Add a small "Who won?" button to that report that saves the board code, the three forecasts and the actual winner in localStorage, and a history page that lists past games and shows how often the predicted favourite won. Keep the existing style, and give me back the whole file.' },
     { t: 'Teach it your own style', d: 'If you think the model undervalues brick, or overrates ports, change the weights. The file is plain text, and Claude can edit it for you.', p: 'I have an HTML file for a Catan opening trainer. In it there is a JavaScript object called W that holds the scoring weights. I think [describe what you disagree with, for example "brick is worth more early than the model thinks"]. Please adjust the weights to reflect that, explain each change in one line, and give me the full updated file.' },
     { t: 'Add four-player games', d: 'With four players the seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, and 4th and 5th, so there are more seat situations to practice.', p: 'Extend this Catan opening trainer to support four players (seats pick 1st and 8th, 2nd and 7th, 3rd and 6th, 4th and 5th overall). Add the new seat situations to practice and match modes, keep the scoring model the same, and give me the full updated file.' },
     { t: 'Set up a position from a real game', d: 'Right now the earlier picks are made by the computer. A placement editor would let you recreate a real setup and ask what you should have done.', p: 'Add a "set up position" mode to this Catan trainer: I click spots to place settlements and roads for each color in draft order, then choose whose pick it is, and the app scores every option for that pick using the existing model. Give me the full updated file.' },
@@ -2257,7 +2275,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       '<li><b>Close calls count.</b> If your spot is within a whisker of the model\'s, the score card says it is effectively a tie. On boards like that, either choice is a good one.</li>' +
       '<li><b>See how the draft might go.</b> Under "What it expects next", the model shows the most likely way the remaining picks play out, so you can see which spots it expects the others to take and what is left for you.</li>' +
       '<li><b>Practice the hard ones.</b> The Practice tab lets you pick any of the 250 boards (it opens on a random one) and any seat situation, deal again, or load your real board from a code.</li>' +
-      '<li><b>Bring the real board.</b> On game night, open Upload your board and take a photo before anyone places. Check the board it builds (tap any tile or harbor to fix it), then follow the draft: tap “Show the model’s best” for whoever is up, then enter the spot and road they actually chose. After pick 6, the draft report scores every opening and says who the board favours. Green has picks 1 and 6, Blue 2 and 5, Brown 3 and 4.</li></ol>';
+      '<li><b>Bring the real board.</b> On game night, open Upload your board and take a photo before anyone places. Check the board it builds (tap any tile or harbor to fix it), then follow the draft: tap “Show the model’s best” for whoever is up, then enter the spot and road they actually chose. After pick 6, the draft report scores every opening and says who the board favours. Pick each player’s colour (red, blue, orange, brown, white or green) for the seat they’re in: whoever goes first has picks 1 and 6, second has 2 and 5, third has 3 and 4.</li></ol>';
     h += '<h2>Make it yours with AI</h2><p>None of these are built in. Each one is a prompt you can paste into Claude (claude.ai), along with this app\'s file if the prompt asks for it. To get the file, open the app in Chrome or Edge and press Ctrl+S.</p><div class="ideas">';
     IDEAS.forEach(function (x, i) {
       h += '<div class="idea"><div class="it">' + esc(x.t) + '</div><p>' + esc(x.d) + '</p><div class="prompt small"><button class="btn ghost sm copy" data-copy="idea' + i + '">Copy prompt</button><pre id="idea' + i + '">' + esc(x.p) + '</pre></div></div>';
@@ -2281,9 +2299,10 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   const ROW_LENS = [3, 4, 5, 4, 3];
   const SIDES = { 'top-right': [0, 1], 'right': [1, 2], 'bottom-right': [2, 3], 'bottom-left': [3, 4], 'left': [4, 5], 'top-left': [5, 0] };
   const RES_WORDS = { wood: 0, lumber: 0, forest: 0, brick: 1, clay: 1, hills: 1, sheep: 2, wool: 2, pasture: 2, wheat: 3, grain: 3, fields: 3, ore: 4, mountains: 4, rock: 4, stone: 4, desert: -1 };
-  const live = Object.assign({ stage: 'start', edit: null, placements: [], notes: [], from: '' }, load('live', {}));
+  const live = Object.assign({ stage: 'start', edit: null, placements: [], notes: [], from: '', colors: FAMILY.slice() }, load('live', {}));
+  if (!Array.isArray(live.colors) || live.colors.length !== 3 || live.colors.some(function (c) { return !PIECES[c]; })) live.colors = FAMILY.slice();
   live.photo = null; live.cache = {}; live.sel = null; live.pend = null; live.busy = false; live.err = null; live.show = null; live.report = null;
-  function saveLive() { save('live', { stage: live.stage === 'reading' || live.stage === 'report' ? (live.placements.length ? 'draft' : live.edit ? 'edit' : 'start') : live.stage, edit: live.edit, placements: live.placements, notes: live.notes, from: live.from }); }
+  function saveLive() { save('live', { stage: live.stage === 'reading' || live.stage === 'report' ? (live.placements.length ? 'draft' : live.edit ? 'edit' : 'start') : live.stage, edit: live.edit, placements: live.placements, notes: live.notes, from: live.from, colors: live.colors }); }
   function hexAt(row, col) { let h = 0; for (let r = 0; r < row; r++) h += ROW_LENS[r]; return h + col; }
   function hexRowCol(h) { for (let r = 0, a = 0; r < 5; a += ROW_LENS[r], r++) if (h < a + ROW_LENS[r]) return [r, h - a]; return [0, 0]; }
   function edgeMid(e) { const ed = GEO.edges[e]; return { x: (GEO.verts[ed[0]].x + GEO.verts[ed[1]].x) / 2, y: (GEO.verts[ed[0]].y + GEO.verts[ed[1]].y) / 2 }; }
@@ -2355,6 +2374,9 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   }
   function readPhoto(dataUrl, host) {
     live.photo = dataUrl; live.err = null;
+    // the reader only answers the family's own site, so a preview or a copy saved to disk can't use it
+    const home = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+    if (READER_URL && !home) { live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; live.err = 'Photo reading only works from the family website (the GitHub Pages copy of this app), not from a preview or a saved copy. Fill the board in by hand below, or paste a board code.'; saveLive(); renderBoardTab(host); return; }
     if (!READER_URL) { live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; live.err = 'The board reader isn’t connected in this copy of the app, so fill the board in by hand from the photo.'; saveLive(); renderBoardTab(host); return; }
     live.stage = 'reading'; renderBoardTab(host);
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 100000);
@@ -2362,14 +2384,14 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       .then(function (r) { return r.json(); })
       .then(function (d) {
         clearTimeout(timer);
-        if (!d || !d.ok) throw new Error((d && d.error) || 'The reader didn’t answer.');
+        if (!d || !d.ok) { if (d && d.detail) console.warn('Board reader:', d.detail); throw new Error(((d && d.error) || 'The reader didn’t answer.') + (d && d.detail ? ' (' + d.detail + ')' : '')); }
         live.edit = editFromReading(d.board); live.notes = (d.board.unsure || []).slice(0, 6).map(String);
         if (d.board.turned && d.board.turned !== 'none') live.notes.unshift('Claude turned the board ' + d.board.turned + ' to line up the rows, so the picture below may look rotated against your photo.');
         live.from = 'photo'; live.stage = 'edit'; live.placements = []; live.cache = {}; saveLive(); renderBoardTab(host);
       })
       .catch(function (e) {
         clearTimeout(timer);
-        live.err = (e && e.name === 'AbortError') ? 'Reading the board took too long.' : (e && e.message) || 'Couldn’t read the board.';
+        live.err = (e && e.name === 'AbortError') ? 'Reading the board took too long.' : (e && /fetch|network|load failed/i.test(e.message)) ? 'Couldn’t reach the board reader (check the connection).' : (e && e.message) || 'Couldn’t read the board.';
         live.err += ' You can fill it in by hand below, with your photo alongside.';
         live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; saveLive(); renderBoardTab(host);
       });
@@ -2389,6 +2411,21 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const s = E.emptyState();
     live.placements.forEach(function (p) { if (upto != null && p.pick >= upto) return; E.placeSettlement(s, p.owner, p.v, E.roundOf(p.pick)); if (p.e != null) E.placeRoad(s, p.owner, p.v, p.e); });
     return s;
+  }
+  function colorPickerHtml() {
+    return '<div class="seat-colors">' + [0, 1, 2].map(function (seat) {
+      return '<div class="sc-row"><span class="sc-lbl">Picks ' + E.SEAT_LABEL[seat] + '</span><span class="sc-opts">' + Object.keys(PIECES).map(function (k) {
+        return '<button class="sc-opt' + (live.colors[seat] === k ? ' on' : '') + '" data-seat="' + seat + '" data-col="' + k + '" style="--c:' + PIECES[k][1] + '" title="' + PIECES[k][0] + '" aria-label="' + PIECES[k][0] + ' for picks ' + E.SEAT_LABEL[seat] + '"></button>';
+      }).join('') + '</span><b class="sc-name">' + PIECES[live.colors[seat]][0] + '</b></div>';
+    }).join('') + '</div>';
+  }
+  // choosing a colour another seat already has swaps the two
+  function wireColorPicker(root, host) {
+    root.querySelectorAll('[data-col]').forEach(function (b) { b.addEventListener('click', function () {
+      const seat = +b.dataset.seat, k = b.dataset.col, other = live.colors.indexOf(k);
+      if (other >= 0 && other !== seat) live.colors[other] = live.colors[seat];
+      live.colors[seat] = k; setSeatColors(live.colors); live.report = null; saveLive(); renderBoardTab(host);
+    }); });
   }
   function dot(seat) { return '<span class="seat-dot" style="background:' + SEAT_COLORS[seat] + '"></span>'; }
   function seatTag(seat) { return dot(seat) + '<b>' + seatName(seat) + '</b>'; }
@@ -2451,13 +2488,14 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   function renderLiveStart(host) {
     const c = el('div', { class: 'card live-start' });
     c.innerHTML = '<h2>Upload your board</h2><p>Take a photo of the real board before anyone places, and the trainer rebuilds it here. Then follow the draft pick by pick: see the model’s best spot for whoever is up, enter what they actually chose, and when all six picks are down, get a score for each player’s opening and a forecast of who the board favours.</p>' +
-      '<div class="live-colors">' + [0, 1, 2].map(function (s) { return '<span>' + seatTag(s) + ' <span class="muted">picks ' + E.SEAT_LABEL[s] + '</span></span>'; }).join('') + '</div>' +
+      '<h3 class="sc-h">Who’s playing which colour?</h3><p class="small muted">The draft goes 1, 2, 3, 3, 2, 1, so whoever sits first gets picks 1 and 6. Tap a colour for each seat.</p>' + colorPickerHtml() +
       '<label class="btn primary big live-upload">📷 Take or choose a photo<input type="file" accept="image/*" id="live-file" hidden></label>' +
       '<p class="small muted">For the best reading: shoot from straight above, get the whole board and all nine harbors in the frame, and avoid glare on the number tokens. You can fix anything it gets wrong.</p>' +
       '<div class="live-alt"><span class="muted small">Or start from</span><button class="btn ghost sm" id="live-blank">A blank board</button><button class="btn ghost sm" id="live-prac">The current Practice board</button><button class="btn ghost sm" id="live-code">A board code</button></div>' +
       '<div class="hidden" id="live-codebox"><textarea id="live-codetext" rows="3" placeholder="Paste a board code"></textarea><button class="btn sm" id="live-codego">Load</button><p class="err hidden" id="live-codeerr"></p></div>' +
       (live.edit ? '<p><button class="btn ghost sm" id="live-resume">Back to the board you were working on</button></p>' : '');
     host.appendChild(c);
+    wireColorPicker(c, host);
     c.querySelector('#live-file').addEventListener('change', function (e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; shrinkPhoto(f).then(function (u) { readPhoto(u, host); }).catch(function (er) { alert(er.message); }); });
     c.querySelector('#live-blank').addEventListener('click', function () { live.edit = blankEdit(); live.notes = []; live.from = 'blank'; live.placements = []; live.cache = {}; live.err = null; live.stage = 'edit'; saveLive(); renderBoardTab(host); });
     c.querySelector('#live-prac').addEventListener('click', function () { live.edit = editFromBoard(practiceBoard()); live.notes = []; live.from = 'practice'; live.placements = []; live.cache = {}; live.err = null; live.stage = 'edit'; saveLive(); renderBoardTab(host); });
@@ -2484,7 +2522,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       const i = live.sel.hex, rc = hexRowCol(i), r = ed.res[i];
       h += '<div class="card picker"><h3>Row ' + (rc[0] + 1) + ', tile ' + (rc[1] + 1) + '</h3><div class="pk-row">' +
         [0, 1, 2, 3, 4, -1].map(function (x) { return '<button class="pk' + (r === x ? ' on' : '') + '" data-res="' + x + '" style="--c:' + (x < 0 ? DESERT_COLOR : TERRAIN[x]) + '">' + (x < 0 ? 'Desert' : E.RES_LABEL[x]) + '</button>'; }).join('') + '</div>' +
-        (r != null && r >= 0 ? '<div class="pk-row nums">' + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(function (n) { return '<button class="pk num' + (ed.num[i] === n ? ' on' : '') + (n === 6 || n === 8 ? ' hot' : '') + '" data-num="' + n + '">' + n + '</button>'; }).join('') + '</div>' : '') +
+        (r != null && r >= 0 ? '<div class="pk-row nums">' + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(function (n) { return '<button class="pk pk-n' + (ed.num[i] === n ? ' on' : '') + (n === 6 || n === 8 ? ' hot' : '') + '" data-num="' + n + '">' + n + '</button>'; }).join('') + '</div>' : '') +
         '<div class="pk-nav"><button class="btn ghost sm" data-step="-1">‹ Previous tile</button><button class="btn ghost sm" data-step="1">Next tile ›</button></div></div>';
     } else if (live.sel && live.sel.coast != null) {
       const e = live.sel.coast, cur = ed.ports.filter(function (p) { return p.edge === e; })[0];
@@ -2530,7 +2568,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     let h = '<div class="card"><h3>The draft</h3><div class="live-order">' + E.ORDER.map(function (seat, i) { const p = live.placements[i]; return '<span class="lo' + (i === k ? ' cur' : '') + (p ? ' done' : '') + '">' + dot(seat) + (i + 1) + ' ' + seatName(seat) + (p ? ' ✓' : '') + '</span>'; }).join('') + '</div></div>';
     if (!done) {
       h += '<div class="card"><h3>Pick ' + (k + 1) + ' of 6: ' + seatTag(owner) + '</h3>';
-      if (k === 2) h += '<p class="small muted">Brown places twice in a row (picks 3 and 4), so the model plans both together.</p>';
+      if (k === 2) h += '<p class="small muted">' + seatName(2) + ' places twice in a row (picks 3 and 4), so the model plans both together.</p>';
       if (live.busy) h += '<p><span class="spinner sm"></span> Working out the best spot…</p>';
       else if (!an) h += '<button class="btn" id="live-best">Show the model’s best for ' + seatName(owner) + '</button>';
       else {
@@ -2546,9 +2584,11 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     } else {
       h += '<div class="card"><h3>All six picks are in</h3><p>See how each player’s opening scores against the model, and who the board now favours.</p><button class="btn primary big" id="live-report">See the draft report</button></div>';
     }
+    h += '<div class="card"><details' + (k ? '' : ' open') + '><summary><b>Colours</b> <span class="muted small">' + [0, 1, 2].map(function (x) { return dot(x) + seatName(x); }).join(' · ') + '</span></summary>' + colorPickerHtml() + '</details></div>';
     h += '<div class="card live-alt">' + (k ? '<button class="btn ghost sm" id="live-undo">Undo the last pick</button>' : '') + '<button class="btn ghost sm" id="live-edit">Edit the board</button><button class="btn ghost sm" id="live-copy">Copy the board code</button><button class="btn ghost sm" id="live-new">New board</button></div>';
     side.innerHTML = h;
     wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
+    wireColorPicker(side, host);
     const q = function (id) { return side.querySelector(id); };
     if (q('#live-best')) q('#live-best').addEventListener('click', function () { live.busy = true; renderBoardTab(host); requestLive(board, k, function (a) { live.busy = false; live.show = { pick: k, an: a }; if (currentTab === 'board' && live.stage === 'draft') renderBoardTab(host); }); });
     if (q('#live-hide')) q('#live-hide').addEventListener('click', function () { live.show = null; renderBoardTab(host); });
@@ -2627,6 +2667,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     currentTab = tab;
     document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.tab === tab); });
     const host = document.getElementById('main');
+    setSeatColors(tab === 'board' ? live.colors : null);
     TABS[tab](host);
     if (anchor) { const a = document.getElementById(anchor); if (a) { a.scrollIntoView({ behavior: 'smooth', block: 'center' }); a.classList.add('flash'); setTimeout(function () { a.classList.remove('flash'); }, 1600); } }
     else window.scrollTo(0, 0);
