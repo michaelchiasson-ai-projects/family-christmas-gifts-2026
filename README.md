@@ -113,7 +113,7 @@ A rebuild of my mom's earlier recipe app. The first version didn't stick because
 
 ### The link reader
 
-The Worker is about 500 lines of JavaScript on Cloudflare's free tier, with no storage. It has three routes: one for recipe links, one for recipe photos, and one that sends a Catan board photo to Claude for Dad's trainer. The app sends the whole photo plus four overlapping zoomed quarters so the small harbor icons stay legible, and the prompt tells Claude to place each harbor by its painted piers rather than by where the token happens to sit. Claude reports the board through a structured tool (using an Anthropic API key stored as a Worker secret, a few cents per photo). A small test suite covers recipe-plugin groups, groups recovered from page text, and photo reading.
+The Worker is about 500 lines of JavaScript on Cloudflare's free tier, with no storage. It has three routes: one for recipe links, one for recipe photos, and one that sends a Catan board photo to Claude for Dad's trainer. The app sends the whole photo plus four overlapping zoomed quarters, and Claude reports the tiles, numbers and harbors along with where each harbor token sits in the picture. The app then lines the harbors up with the standard frame slots (when the reading is close to them), cuts a close-up of each harbor from the original photo, and asks Claude a second, narrower question: which icon is on each one. If those answers double up one resource and miss another, the unsure one gets the missing resource. Claude reports the board through a structured tool (using an Anthropic API key stored as a Worker secret, a few cents per photo). A small test suite covers recipe-plugin groups, groups recovered from page text, and photo reading.
 
 ---
 
