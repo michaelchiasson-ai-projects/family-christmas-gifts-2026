@@ -118,7 +118,7 @@ The Worker is about 450 lines of JavaScript on Cloudflare's free tier, with no s
 A meme and GIF maker starring Odie (my sister's dog).
 
 - **Studio:** 19 built-in photos of Odie, or her own. There are fourteen layouts, from classic top-and-bottom text and a wanted poster to a breaking-news screen, trading card, movie poster, social post and holiday card. She can drag and pinch text and stickers, add photo filters, and use caption ideas written in Odie's voice.
-- **Quick looks:** 16 one-tap presets that set the layout, filter, motion, stickers and words together ("Deal with it", "Sad boi", "Blockbuster" and more).
+- **Quick looks:** 16 one-tap presets that set the layout, filter, motion, stickers and words together ("Deal with it", "Sad boi", "Blockbuster" and more), plus a Plain look that clears them all and keeps the photo.
 - **GIFs:** looping effects rendered frame by frame and encoded on the phone with a small GIF encoder (gifenc), then saved straight to Photos or shared to Messages.
 - **An animated cartoon Odie,** drawn to look like him, who blinks, wags, watches your finger, barks when tapped and naps at night.
 - **An Arcade of three games that all earn bones:**

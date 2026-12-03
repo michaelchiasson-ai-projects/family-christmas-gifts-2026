@@ -212,6 +212,9 @@ svg.odie .spk1 { animation-delay: -.4s; } svg.odie .spk2 { animation-delay: -.9s
 .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 4px; }
 .preset { border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#FFF8E6, #FFE9B8); padding: 7px 6px; text-align: center; font: 800 13.5px var(--body); box-shadow: 2px 2px 0 var(--ink); }
 .preset .ic { display: block; font-size: 24px; line-height: 1.1; }
+.preset.on { background: linear-gradient(#FFE3A3, #FFC95C); box-shadow: inset 0 0 0 2px #fff, 2px 2px 0 var(--ink); }
+.preset.base { background: #fff; } .preset.base.on { background: #D9F0FF; }
+.preset small { display: block; font: 600 11px var(--body); color: var(--soft, #6b6157); margin-top: 1px; }
 .preset:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
 .tpl { border: 3px solid var(--ink); border-radius: 14px; background: #fff; padding: 8px; text-align: center; font: 800 14.5px var(--body); }
@@ -2208,6 +2211,8 @@ const STUDIO = (function () {
   }
   // one-tap looks: a layout, filter, motion, stickers and words together
   const PRESETS = [
+    // the way back: plain layout, no filter, no motion, no stickers, starter words. Her photo stays.
+    { name: 'Plain', ic: '🖼️', base: true, tpl: 'classic' },
     { name: 'Deal with it', ic: '😎', tpl: 'classic', anim: 'dealwithit', stk: ['shades'], words: ['When someone says “bath”', 'Deal with it.'] },
     { name: 'Sad boi', ic: '🥲', tpl: 'caption', filter: 'noir', stk: ['tear'], words: ['When you said “walk” but meant “later”'] },
     { name: 'Party animal', ic: '🥳', tpl: 'classic', filter: 'pop', anim: 'party', stk: ['party'], words: ['It\'s my party', 'and I\'ll zoom if I want to'] },
@@ -2232,14 +2237,15 @@ const STUDIO = (function () {
     const missing = [];
     S.stickers = [];
     (P.stk || []).forEach(function (k) { const d = STK[k]; if (!d) return; if (d.item && !unlocked(d.item)) { missing.push(ODIE.ITEMS[d.item].name.toLowerCase()); return; } const s = { id: uid++, kind: k, x: .5, y: .5, s: .2, rot: 0 }; placeSticker(s); S.stickers.push(s); });
-    setAnim(P.anim || 'none'); S.sel = null; renderPanel(); dirty();
+    setAnim(P.anim || 'none'); S.preset = P.name; S.sel = null; renderPanel(); dirty();
+    if (P.base) { toast('Back to plain: no filter, motion or stickers.'); return; }
     toast(missing.length ? 'Almost! Buy the ' + missing.join(' and ') + ' in the Treat Shop to finish this look.' : P.name + ' look applied. Tap “Odie says…” under Text for new words.');
   }
   function panelLayout(b) {
     b.appendChild(h('h3', null, 'Quick looks'));
-    b.appendChild(h('p', { class: 'sub' }, 'One tap sets the layout, filter, motion, stickers and words. Change anything afterwards.'));
+    b.appendChild(h('p', { class: 'sub' }, 'One tap sets the layout, filter, motion, stickers and words. Change anything afterwards, or tap Plain to start clean.'));
     const pg = h('div', { class: 'preset-grid' });
-    PRESETS.forEach(function (P) { pg.appendChild(h('button', { class: 'preset', onclick: function () { applyPreset(P); } }, '<span class="ic">' + P.ic + '</span>' + P.name)); });
+    PRESETS.forEach(function (P) { pg.appendChild(h('button', { class: 'preset' + (P.base ? ' base' : '') + ((S.preset || 'Plain') === P.name ? ' on' : ''), onclick: function () { applyPreset(P); } }, '<span class="ic">' + P.ic + '</span>' + P.name + (P.base ? '<small>No extras</small>' : ''))); });
     b.appendChild(pg);
     b.appendChild(h('h3', { style: 'margin-top:16px' }, 'Choose a layout'));
     b.appendChild(h('p', { class: 'sub' }, 'Each one comes with its own starter words. Switching layouts keeps your photo and stickers.'));
@@ -2249,7 +2255,7 @@ const STUDIO = (function () {
   }
   function setTemplate(k, keepText) {
     const W0 = tpl().W, H0 = tpl().H;
-    S.tpl = k; S.slots = S.slots.slice(0, 1); if (S.slots[0]) { S.slots[0].cx = S.slots[0].cy = null; S.slots[0].zoom = 1; S.slots[0].flip = false; }
+    S.tpl = k; S.preset = 'custom'; S.slots = S.slots.slice(0, 1); if (S.slots[0]) { S.slots[0].cx = S.slots[0].cy = null; S.slots[0].zoom = 1; S.slots[0].flip = false; }
     ensureSlots();
     if (!keepText) S.texts = tpl().texts().map(function (L) { L.id = uid++; return L; });
     // keep stickers anchored to the face
@@ -3609,7 +3615,7 @@ const APP = (function () {
     const cta = h('div', { class: 'cta-grid' });
     cta.appendChild(h('button', { class: 'btn', onclick: function () { go('studio'); } }, '🎨 Make a meme'));
     cta.appendChild(h('button', { class: 'btn lilac', onclick: function () { STUDIO.startWith(null, 'dealwithit'); go('studio'); } }, '🎬 Make a GIF'));
-    cta.appendChild(h('button', { class: 'btn sky', onclick: function () { go('play'); } }, '🎮 Play Zoomies'));
+    cta.appendChild(h('button', { class: 'btn sky', onclick: function () { go('play'); } }, '🎮 Arcade'));
     cta.appendChild(h('button', { class: 'btn butter', onclick: function () { go('gallery'); } }, '🖼️ Gallery'));
     side.appendChild(cta);
     const stats = h('div', { class: 'stats' });
@@ -3692,7 +3698,7 @@ const APP = (function () {
       b.innerHTML = '<div class="mini">' + ODIE.svg(w, { viewBox: MINI_VB[d.slot] }) + '</div><b>' + d.name + '</b>' + badge + extra;
       b.onclick = function () {
         if (have) { st.wear[d.slot] = wearing ? null : id; save(); refreshAll(host, opts); return; }
-        if (!afford) { toast('Odie needs ' + (d.price - st.bones) + ' more bones for the ' + d.name.toLowerCase() + '. Play Zoomies to earn them!'); return; }
+        if (!afford) { toast('Odie needs ' + (d.price - st.bones) + ' more bones for the ' + d.name.toLowerCase() + '. Play in the Arcade to earn them!'); return; }
         if (b.dataset.confirm) { buy(id); refreshAll(host, opts); return; }
         b.dataset.confirm = '1'; b.classList.add('confirm');
         b.querySelector('.lock').textContent = 'Tap again to buy';
@@ -3846,7 +3852,7 @@ const APP = (function () {
   }
 
   // ---------- About ----------
-  const PROMPT = "Make a meme and GIF maker app for my little sister's dog, Odie (reference photo attached). It should match the depth, polish and fun of the other gifts I've made: an installable iPhone web app, hosted on GitHub Pages, that works offline and keeps everything on her phone.\n\nWhat it needs:\n- A cartoon Odie drawn to look like him (charcoal curls, tan eyebrows and beard, white chest, collar with a bone tag). Animate him: he blinks, wags, watches your finger, barks when tapped and naps at night.\n- A Studio for memes and GIFs: several layouts (classic top and bottom text, caption, speech bubble, Polaroid, wanted poster, magazine cover), text and stickers you can drag and pinch, photo filters, caption ideas written in Odie's voice, looping GIF effects, and a one-tap button to start over with the original photo.\n- An Arcade of minigames that all earn bones: Zoomies, an endless runner where he collects bones; Find Odie, in the spirit of Wii Play's Find Mii, where he hides in a moving crowd of look-alikes with rounds that stand still, wander, march, swirl, bounce and go dark. Every round gives him a new look, shown large above the crowd; look-alikes differ by something easy to see (a clearly different coat, or a different hat, sweater, scarf or wings); the real Odie lands in a random spot; no two dogs ever overlap; and on phones the crowd stays small enough that every dog is easy to see, with a flashlight that shines just above her finger in the dark rounds. And Odie Says, a memory game where he sits, woofs (with a speech bubble and a bark), spins and shakes a paw, each with its own move and an evenly matched sound, and every round is a brand-new routine one trick longer. Balance the bones so all three games pay about the same for the time spent.\n- More layouts (motivational poster, breaking news, trading card, social post, movie poster, expectation vs reality, holiday card) and one-tap Quick looks that set the layout, filter, motion, stickers and words together.\n- A Treat Shop where bones buy 20+ wardrobe items across head, face, neck, body and back slots, plus one grand prize that takes a real grind. Items only go on Odie once they're bought, whatever he's wearing also shows up in the game, and each outfit unlocks a matching sticker.\n- A festive animated background full of Odies doing Odie things: shaking his favorite lamb toy in his teeth while wearing a Santa hat, chasing a ball, begging for a treat, napping on a couch, cuddling a teddy, popping out of a present and sledding. Keep them clear of the scenery and the text.\n- A gallery of everything she makes, easy sharing to Messages, and an About tab with a note from me, how to use it, and how she could change it with AI.\n\nFeel free to come up with your own features or add-ons that would make it even better.";
+  const PROMPT = "Make a meme and GIF maker app for my little sister's dog, Odie (reference photo attached). It should match the depth, polish and fun of the other gifts I've made: an installable iPhone web app, hosted on GitHub Pages, that works offline and keeps everything on her phone.\n\nWhat it needs:\n- A cartoon Odie drawn to look like him (charcoal curls, tan eyebrows and beard, white chest, collar with a bone tag). Animate him: he blinks, wags, watches your finger, barks when tapped and naps at night.\n- A Studio for memes and GIFs: several layouts (classic top and bottom text, caption, speech bubble, Polaroid, wanted poster, magazine cover), text and stickers you can drag and pinch, photo filters, caption ideas written in Odie's voice, looping GIF effects, and a one-tap button to start over with the original photo.\n- An Arcade of minigames that all earn bones: Zoomies, an endless runner where he collects bones; Find Odie, in the spirit of Wii Play's Find Mii, where he hides in a moving crowd of look-alikes with rounds that stand still, wander, march, swirl, bounce and go dark. Every round gives him a new look, shown large above the crowd; look-alikes differ by something easy to see (a clearly different coat, or a different hat, sweater, scarf or wings); the real Odie lands in a random spot; no two dogs ever overlap; and on phones the crowd stays small enough that every dog is easy to see, with a flashlight that shines just above her finger in the dark rounds. And Odie Says, a memory game where he sits, woofs (with a speech bubble and a bark), spins and shakes a paw, each with its own move and an evenly matched sound, and every round is a brand-new routine one trick longer. Balance the bones so all three games pay about the same for the time spent.\n- More layouts (motivational poster, breaking news, trading card, social post, movie poster, expectation vs reality, holiday card) and one-tap Quick looks that set the layout, filter, motion, stickers and words together, with a Plain look that clears them all.\n- A Treat Shop where bones buy 20+ wardrobe items across head, face, neck, body and back slots, plus one grand prize that takes a real grind. Items only go on Odie once they're bought, whatever he's wearing also shows up in the game, and each outfit unlocks a matching sticker.\n- A festive animated background full of Odies doing Odie things: shaking his favorite lamb toy in his teeth while wearing a Santa hat, chasing a ball, begging for a treat, napping on a couch, cuddling a teddy, popping out of a present and sledding. Keep them clear of the scenery and the text.\n- A gallery of everything she makes, easy sharing to Messages, and an About tab with a note from me, how to use it, and how she could change it with AI.\n\nFeel free to come up with your own features or add-ons that would make it even better.";
   const IDEAS = [
     ['A new meme layout', 'Add a layout to the Studio, like a trading card, a weather report or a "Dog of the Month" certificate.', 'Here is my Odie Studio app (index.html attached). Add a new layout to the Studio called [name] that looks like [describe it], with its own starter text. Keep everything else the same and send back the full file.'],
     ['More outfits for Odie', 'Give the cartoon Odie a new hat or costume, and decide how many treats it takes to unlock.', 'Here is my Odie Studio app (index.html attached). Add a new outfit to Odie\'s wardrobe: [describe it]. It should unlock at [number] treats and also be available as a sticker. Send back the full file.'],
