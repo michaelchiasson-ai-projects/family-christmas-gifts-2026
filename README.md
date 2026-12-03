@@ -47,9 +47,9 @@ A training game for the opening of three-player Catan: where to put your first t
 - **Views after each round:** Compare (your pick, the model's and the rival's on one board), Model's best (placed as real pieces), Your pick, and a Heatmap that colors every legal spot from weak to strong.
 - **Explanations tagged to rules:** every reason carries a tag such as T3 or T10 that opens the rule behind it, plus a factor breakdown and a forecast of how the rest of the draft is likely to go.
 - **Upload your board (game night):** photograph the real table before anyone places. The photo goes to the family's Cloudflare Worker, which asks Claude to read the 19 tiles, 18 numbers and 9 harbors (each harbor as the hex and side it faces). The app rebuilds that exact board, harbors included wherever they sit on the coast, and shows it beside the photo in an editor where any tile or harbor can be fixed with a tap, with a checklist against the standard counts.
-- **Follow the real draft:** for whoever is up, the model shows its top spots and a heatmap; then you enter the spot and road they actually chose. Brown's back-to-back 3rd and 4th picks are judged as a pair.
+- **Follow the real draft:** for whoever is up, the model shows its top spots and a heatmap; then you enter the spot and road they actually chose. The third seat's back-to-back 3rd and 4th picks are judged as a pair. Any pick already placed can be tapped and moved later, with every other piece left where it is.
 - **Draft report:** every pick scored out of 100 against the model's best at that moment, an opening score per player, and a deliberately modest forecast of who the board favours (calibrated so a typical lead reads around 50%, never above 70%).
-- **Our colours:** pieces use the family's own colours: Green for picks 1 and 6, Blue for 2 and 5, Brown for 3 and 4.
+- **Colours:** Match and Practice use the family's usual colours (Green for picks 1 and 6, Blue for 2 and 5, Brown for 3 and 4). On game night each seat can be any of red, blue, orange, brown, white or green, since who sits first changes from game to game.
 - **A warm tabletop look** with a festive background of holiday tiles, which follows the real rule that two red numbers never touch.
 
 ### How the model works
@@ -113,7 +113,7 @@ A rebuild of my mom's earlier recipe app. The first version didn't stick because
 
 ### The link reader
 
-The Worker is about 500 lines of JavaScript on Cloudflare's free tier, with no storage. It has three routes: one for recipe links, one for recipe photos, and one that sends a Catan board photo to Claude (using an Anthropic API key stored as a Worker secret, about a cent or two per photo) for Dad's trainer. A small test suite covers recipe-plugin groups, groups recovered from page text, and photo reading.
+The Worker is about 500 lines of JavaScript on Cloudflare's free tier, with no storage. It has three routes: one for recipe links, one for recipe photos, and one that sends a Catan board photo to Claude, which reports the board through a structured tool (using an Anthropic API key stored as a Worker secret, about a cent or two per photo) for Dad's trainer. A small test suite covers recipe-plugin groups, groups recovered from page text, and photo reading.
 
 ---
 
