@@ -116,11 +116,26 @@ details > summary { cursor: pointer; } details .seat-colors { margin-bottom: 4px
 .picker h3 { margin: 0 0 8px; } .pk-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .pk { border: 2px solid rgba(0,0,0,.18); background: var(--c, #fff); color: #1b130c; border-radius: 8px; padding: 7px 10px; font: 600 13.5px var(--sans); cursor: pointer; }
 .pk.on { outline: 3px solid #1b130c; outline-offset: 1px; } .pk.pk-n { min-width: 40px; background: #f6edd7; font-family: var(--serif); font-size: 16px; } .pk.pk-n.hot { color: #b3261e; }
-.pk-nav { display: flex; justify-content: space-between; }
+.pk-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; } .pk-head h3 { margin: 0; flex: 1; }
+.pk-arrow { width: 36px; height: 36px; flex: none; border-radius: 8px; border: 2px solid rgba(0,0,0,.16); background: #f6edd7; color: #1b130c; font: 600 22px/1 var(--sans); cursor: pointer; }
+.pk-done { flex: none; border: 0; border-radius: 8px; padding: 9px 16px; background: var(--pine, #1d5a3a); color: #fff; font: 600 14px var(--sans); cursor: pointer; }
+.pk-hint { margin: 2px 0 4px; }
+@media (max-width: 960px) {
+  .picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-width: 640px; margin: 0 auto; border-radius: 16px 16px 0 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 28px rgba(0,0,0,.5); }
+  .picker .pk-head h3 { text-align: center; font-size: 17px; }
+  .picker .pk-row { display: grid; gap: 6px; margin-bottom: 6px; }
+  .picker .pk-row.terr { grid-template-columns: repeat(6, 1fr); }
+  .picker .pk-row.nums { grid-template-columns: repeat(5, 1fr); }
+  .picker .pk-row.ports { grid-template-columns: repeat(4, 1fr); }
+  .picker .pk { min-height: 44px; padding: 6px 2px; font-size: 13px; }
+  .picker .pk.pk-n { min-width: 0; font-size: 18px; }
+}
 .live-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .live-counts span { font-size: 12.5px; padding: 3px 8px; border-radius: 99px; background: #fde4df; color: #8d2a1e; } .live-counts span.ok { background: #e3f3e6; color: #1f5a37; }
 .err { color: #b3261e; margin: 4px 0; } .warn { color: #8a5a00; margin: 4px 0; }
 .live-order { display: flex; flex-wrap: wrap; gap: 6px; } .lo { font-size: 13px; padding: 4px 9px; border-radius: 99px; background: var(--paper2); }
-.lo.cur { background: #ffefb3; font-weight: 700; } .lo.done { opacity: .75; }
+.lo.cur { background: #ffefb3; font-weight: 700; } .lo.done { opacity: .8; }
+button.lo { border: 1px solid transparent; font-family: inherit; color: inherit; cursor: pointer; } button.lo:hover { opacity: 1; border-color: var(--line); background: #fff; }
+.lo-hint { margin: 8px 0 0; }
 .live-top { padding-left: 20px; margin: 6px 0; } .live-top li { margin-bottom: 6px; line-height: 1.45; }
 .badge { font-size: 11px; background: var(--pine); color: #fff; padding: 1px 7px; border-radius: 99px; }
 .fc-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; } .fc-bar span { color: #fff; font: 700 13px var(--sans); display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
@@ -1388,6 +1403,15 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     for (let i = 0; i < 3; i++) SEAT_COLORS[i] = PIECES[k[i]][1];
     seatNames = keys ? k.map(function (x) { return PIECES[x][0]; }) : null;
   }
+  // the same two spots in the other order is the same opening (only the road differs), so lists show each set of spots once
+  function distinctCands(an, n) {
+    const seen = {}, out = [];
+    for (let i = 0; i < an.cands.length && out.length < n; i++) {
+      const key = an.cands[i].verts.slice().sort(function (a, b) { return a - b; }).join(',');
+      if (seen[key]) continue; seen[key] = 1; out.push(an.cands[i]);
+    }
+    return out;
+  }
   function seatName(seat) { return seatNames ? seatNames[seat] : E.SEAT_NAMES[seat]; }
   // "Orange gets there first in 70% of simulations (starts with a road in hand)"
   function raceNote(combo, j) {
@@ -1679,7 +1703,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     const uf = E.findCandidate(an, verts);
     const userLog = same ? bestLog : E.evalAction(sc, verts, { log: true, denialBefore: an.denialBefore, sims: uf ? uf.cand.sims : undefined });
     // runner-up for comparison when the user found the best spot
-    const runner = an.cands[1];
+    const runner = distinctCands(an, 2)[1];
     return { user: user, rival: rival, rivalScore: rivalScore, bestLog: bestLog, userLog: userLog, same: same, runner: runner, verts: verts, roads: roads };
   }
 
@@ -2301,7 +2325,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   const RES_WORDS = { wood: 0, lumber: 0, forest: 0, brick: 1, clay: 1, hills: 1, sheep: 2, wool: 2, pasture: 2, wheat: 3, grain: 3, fields: 3, ore: 4, mountains: 4, rock: 4, stone: 4, desert: -1 };
   const live = Object.assign({ stage: 'start', edit: null, placements: [], notes: [], from: '', colors: FAMILY.slice() }, load('live', {}));
   if (!Array.isArray(live.colors) || live.colors.length !== 3 || live.colors.some(function (c) { return !PIECES[c]; })) live.colors = FAMILY.slice();
-  live.photo = null; live.cache = {}; live.sel = null; live.pend = null; live.busy = false; live.err = null; live.show = null; live.report = null;
+  live.photo = null; live.cache = {}; live.sel = null; live.pend = null; live.editPick = null; live.busy = false; live.err = null; live.show = null; live.report = null;
   function saveLive() { save('live', { stage: live.stage === 'reading' || live.stage === 'report' ? (live.placements.length ? 'draft' : live.edit ? 'edit' : 'start') : live.stage, edit: live.edit, placements: live.placements, notes: live.notes, from: live.from, colors: live.colors }); }
   function hexAt(row, col) { let h = 0; for (let r = 0; r < row; r++) h += ROW_LENS[r]; return h + col; }
   function hexRowCol(h) { for (let r = 0, a = 0; r < 5; a += ROW_LENS[r], r++) if (h < a + ROW_LENS[r]) return [r, h - a]; return [0, 0]; }
@@ -2315,6 +2339,61 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     GEO.coast.forEach(function (e) { if (used.indexOf(e) >= 0) return; const m = edgeMid(e), d = Math.hypot(m.x - target.x, m.y - target.y); if (d < bd) { bd = d; best = e; } });
     return best;
   }
+  // Physical frames (and Colonist's base map) put the nine harbors in fixed slots, which repeat every
+  // third of a turn. If the reading sits within a step or two of those slots, move each harbor onto its slot.
+  const STD_SLOTS = [0, 3, 7, 10, 13, 17, 20, 23, 27];
+  function snapStdPorts(ports) {
+    if (ports.length !== 9) return false;
+    const N = GEO.coast.length, at = ports.map(function (p) { return GEO.coast.indexOf(p.edge); });
+    if (at.some(function (i) { return i < 0; })) return false;
+    const order = at.map(function (v, i) { return i; }).sort(function (a, b) { return at[a] - at[b]; });
+    const cd = function (a, b) { const d = Math.abs(a - b) % N; return Math.min(d, N - d); };
+    let best = null;
+    [0, 5].forEach(function (shift) {
+      const slots = STD_SLOTS.map(function (v) { return (v + shift) % N; }).sort(function (a, b) { return a - b; });
+      for (let rot = 0; rot < 9; rot++) {
+        let worst = 0, sum = 0;
+        order.forEach(function (pi, k) { const d = cd(at[pi], slots[(k + rot) % 9]); worst = Math.max(worst, d); sum += d; });
+        if (worst <= 2 && (!best || sum < best.sum)) best = { sum: sum, shift: shift, rot: rot, slots: slots };
+      }
+    });
+    if (!best) return false;
+    order.forEach(function (pi, k) { ports[pi].edge = GEO.coast[best.slots[(k + best.rot) % 9]]; });
+    return best.sum > 0 ? 'moved' : 'same';
+  }
+  // a square close-up around each harbor the reading pointed at, cut from the original photo
+  function harborShots(img, rd, ports) {
+    const W = img.naturalWidth, H = img.naturalHeight, side = Math.round(Math.max(W, H) * 0.17), out = [];
+    for (let k = 0; k < ports.length; k++) {
+      const p = (rd.ports || [])[ports[k].src] || {}, x = Number(p.x), y = Number(p.y);
+      if (!isFinite(x) || !isFinite(y) || x < 0 || y < 0 || x > 1000 || y > 1000) return null;
+      const sx = Math.max(0, Math.min(W - side, Math.round(x / 1000 * W - side / 2))), sy = Math.max(0, Math.min(H - side, Math.round(y / 1000 * H - side / 2)));
+      const sz = Math.min(side, W, H), k2 = Math.min(1, 512 / sz), c = document.createElement('canvas');
+      c.width = c.height = Math.round(sz * k2); c.getContext('2d').drawImage(img, sx, sy, sz, sz, 0, 0, c.width, c.height);
+      out.push(c.toDataURL('image/jpeg', 0.9));
+    }
+    return out;
+  }
+  // fold the close-up answers into the harbors; a standard set has four 3:1 and one of each resource
+  function mergeHarbors(ports, list) {
+    const word = function (t) { const r = RES_WORDS[String(t || '').toLowerCase()]; return r >= 0 ? r : E.PORT_ANY; };
+    const first = ports.map(function (p) { return p.type; });
+    const next = list.map(function (h) { return word(h.type); });
+    const valid = function (ts) { const n = {}; ts.forEach(function (t) { n[t] = (n[t] || 0) + 1; }); return n[E.PORT_ANY] === 4 && [0, 1, 2, 3, 4].every(function (r) { return n[r] === 1; }); };
+    let use = next.slice();
+    if (!valid(use)) {
+      // one resource doubled and one missing: give the missing one to the doubled harbor that is unsure, or that the first reading disagreed on
+      const n = {}; use.forEach(function (t) { n[t] = (n[t] || 0) + 1; });
+      const missing = [0, 1, 2, 3, 4].filter(function (r) { return !n[r]; }), twice = [0, 1, 2, 3, 4].filter(function (r) { return n[r] === 2; });
+      if (missing.length === 1 && twice.length === 1) {
+        const ids = use.map(function (t, i) { return t === twice[0] ? i : -1; }).filter(function (i) { return i >= 0; });
+        const pick = ids.filter(function (i) { return !list[i].sure; }).concat(ids.filter(function (i) { return first[i] === missing[0]; }));
+        if (pick.length) use[pick[0]] = missing[0];
+      }
+    }
+    ports.forEach(function (p, i) { p.type = use[i]; });
+    return { valid: valid(use), unsure: list.map(function (h, i) { return h.sure ? -1 : i; }).filter(function (i) { return i >= 0; }), changed: use.filter(function (t, i) { return t !== first[i]; }).length };
+  }
   function blankEdit() { return { res: Array(19).fill(null), num: Array(19).fill(null), ports: [] }; }
   function editFromBoard(b) { return { res: b.hexRes.slice(), num: b.hexNum.map(function (n) { return n || null; }), ports: b.ports.map(function (p) { return { edge: p.edge, type: p.type }; }) }; }
   function editFromReading(rd) {
@@ -2326,12 +2405,13 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
       const n = parseInt(t.num, 10); ed.num[h] = res === -1 ? null : (E.PIPS[n] ? n : null);
     }); });
     const used = [];
-    (rd.ports || []).slice(0, 9).forEach(function (p) {
+    (rd.ports || []).slice(0, 9).forEach(function (p, i) {
       const r = Math.max(0, Math.min(4, parseInt(p.row, 10) || 0)), c = Math.max(0, Math.min(ROW_LENS[r] - 1, parseInt(p.col, 10) || 0));
       const e = snapToCoast(hexAt(r, c), String(p.side || '').toLowerCase(), used); if (e < 0) return; used.push(e);
       const t = String(p.type || '').toLowerCase(); const res = RES_WORDS[t];
-      ed.ports.push({ edge: e, type: res >= 0 ? res : E.PORT_ANY });
+      ed.ports.push({ edge: e, type: res >= 0 ? res : E.PORT_ANY, src: i });
     });
+    ed.snapped = snapStdPorts(ed.ports);
     return ed;
   }
   function editIssues(ed) {
@@ -2359,35 +2439,60 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
   }
   function liveBoard() { return live.edit ? editToBoard(live.edit) : null; }
 
-  // shrink the photo before sending: plenty for reading tokens, quick to upload
+  // shrink the photo before sending, and cut four overlapping zoomed quarters so the
+  // reader can make out small harbor icons and piers that vanish in the whole-board view
   function shrinkPhoto(file) {
     return new Promise(function (res, rej) {
       const url = URL.createObjectURL(file), img = new Image();
       img.onload = function () {
-        const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
-        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86));
+        const W = img.naturalWidth, H = img.naturalHeight;
+        const cut = function (sx, sy, sw, sh, q) {
+          const k = Math.min(1, 1600 / Math.max(sw, sh)), c = document.createElement('canvas');
+          c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+          c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q);
+        };
+        const full = cut(0, 0, W, H, 0.86), cw = Math.round(W * 0.58), ch = Math.round(H * 0.58), crops = [];
+        [[0, 0], [W - cw, 0], [0, H - ch], [W - cw, H - ch]].forEach(function (o) { crops.push(cut(o[0], o[1], cw, ch, 0.84)); });
+        URL.revokeObjectURL(url); res({ full: full, crops: crops, img: img });
       };
       img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('That file could not be opened as a picture.')); };
       img.src = url;
     });
   }
-  function readPhoto(dataUrl, host) {
-    live.photo = dataUrl; live.err = null;
+  function readPhoto(photo, host) {
+    const dataUrl = photo.full; live.photo = dataUrl; live.err = null;
     // the reader only answers the family's own site, so a preview or a copy saved to disk can't use it
     const home = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
     if (READER_URL && !home) { live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; live.err = 'Photo reading only works from the family website (the GitHub Pages copy of this app), not from a preview or a saved copy. Fill the board in by hand below, or paste a board code.'; saveLive(); renderBoardTab(host); return; }
     if (!READER_URL) { live.edit = blankEdit(); live.notes = []; live.from = 'photo'; live.stage = 'edit'; live.err = 'The board reader isn’t connected in this copy of the app, so fill the board in by hand from the photo.'; saveLive(); renderBoardTab(host); return; }
-    live.stage = 'reading'; renderBoardTab(host);
-    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 100000);
-    fetch(READER_URL.replace(/\/+$/, '') + '/catan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }), signal: ctl ? ctl.signal : undefined })
+    live.stage = 'reading'; live.readStep = 'board'; renderBoardTab(host);
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 130000);
+    fetch(READER_URL.replace(/\/+$/, '') + '/catan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl, crops: photo.crops || [] }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         clearTimeout(timer);
         if (!d || !d.ok) { if (d && d.detail) console.warn('Board reader:', d.detail); throw new Error(((d && d.error) || 'The reader didn’t answer.') + (d && d.detail ? ' (' + d.detail + ')' : '')); }
-        live.edit = editFromReading(d.board); live.notes = (d.board.unsure || []).slice(0, 6).map(String);
-        if (d.board.turned && d.board.turned !== 'none') live.notes.unshift('Claude turned the board ' + d.board.turned + ' to line up the rows, so the picture below may look rotated against your photo.');
-        live.from = 'photo'; live.stage = 'edit'; live.placements = []; live.cache = {}; saveLive(); renderBoardTab(host);
+        const ed = editFromReading(d.board), notes = (d.board.unsure || []).slice(0, 5).map(String);
+        if (d.board.turned && d.board.turned !== 'none') notes.unshift('Claude turned the board ' + d.board.turned + ' to line up the rows, so the picture below may look rotated against your photo.');
+        if (ed.snapped === 'moved') notes.push('Harbors were lined up with the standard frame positions. If your frame is laid out differently, tap the coast to move them.');
+        const finish = function (extra) {
+          delete ed.snapped; ed.ports.forEach(function (p) { delete p.src; });
+          live.edit = ed; live.notes = notes.concat(extra || []);
+          live.from = 'photo'; live.stage = 'edit'; live.placements = []; live.cache = {}; saveLive(); renderBoardTab(host);
+        };
+        const shots = photo.img && ed.ports.length === 9 ? harborShots(photo.img, d.board, ed.ports) : null;
+        if (!shots) return finish();
+        live.readStep = 'harbors'; renderBoardTab(host);
+        return fetch(READER_URL.replace(/\/+$/, '') + '/catan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'harbors', harbors: shots }) })
+          .then(function (r) { return r.json(); })
+          .then(function (h) {
+            if (!h || !h.ok || !Array.isArray(h.harbors) || h.harbors.length !== 9) { if (h && h.detail) console.warn('Harbor check:', h.detail); return finish(['The close-up harbor check didn’t come back, so the harbor icons are from the first look. Worth a glance.']); }
+            const m = mergeHarbors(ed.ports, h.harbors), extra = [];
+            if (m.unsure.length) extra.push('Harbor icons that were still hard to make out up close are worth a check against the photo.');
+            if (!m.valid) extra.push('The harbor icons don’t add up to the standard set (four 3:1 and one of each resource), so one of them is probably wrong.');
+            finish(extra);
+          })
+          .catch(function () { finish(['The close-up harbor check didn’t come back, so the harbor icons are from the first look. Worth a glance.']); });
       })
       .catch(function (e) {
         clearTimeout(timer);
@@ -2407,9 +2512,9 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     if (worker) { const id = ++reqId; pending[id] = { done: done, sc: sc }; worker.postMessage({ id: id, live: true, code: E.boardToCode(board), placements: before, pick: pick, seed: 7 }); }
     else setTimeout(function () { done(E.analyzeScenario(sc)); }, 30);
   }
-  function liveState(board, upto) {
+  function liveState(board, upto, skip) {
     const s = E.emptyState();
-    live.placements.forEach(function (p) { if (upto != null && p.pick >= upto) return; E.placeSettlement(s, p.owner, p.v, E.roundOf(p.pick)); if (p.e != null) E.placeRoad(s, p.owner, p.v, p.e); });
+    live.placements.forEach(function (p) { if (upto != null && p.pick >= upto) return; if (skip != null && p.pick === skip) return; E.placeSettlement(s, p.owner, p.v, E.roundOf(p.pick)); if (p.e != null) E.placeRoad(s, p.owner, p.v, p.e); });
     return s;
   }
   function colorPickerHtml() {
@@ -2478,7 +2583,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     host.innerHTML = '';
     if (live.stage === 'start' || !live.edit && live.stage !== 'reading') return renderLiveStart(host);
     if (live.stage === 'reading') {
-      host.innerHTML = '<div class="card live-wait"><div class="spinner"></div><h2>Reading your board…</h2><p class="muted">Claude is looking at the tiles, numbers and harbors. This usually takes 10 to 30 seconds.</p>' + (live.photo ? '<img class="live-photo" src="' + live.photo + '" alt="Your board">' : '') + '</div>';
+      host.innerHTML = '<div class="card live-wait"><div class="spinner"></div><h2>' + (live.readStep === 'harbors' ? 'Checking the harbors up close…' : 'Reading your board…') + '</h2><p class="muted">' + (live.readStep === 'harbors' ? 'Claude is looking at a close-up of each harbor to confirm its icon. A few more seconds.' : 'Claude is looking at the tiles, numbers and harbors. This usually takes 20 to 40 seconds.') + '</p>' + (live.photo ? '<img class="live-photo" src="' + live.photo + '" alt="Your board">' : '') + '</div>';
       return;
     }
     if (live.stage === 'edit') return renderLiveEdit(host);
@@ -2517,18 +2622,19 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     if (live.notes.length) h += '<div class="live-notes"><b>Claude wasn’t sure about:</b><ul>' + live.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
     h += '</div>';
     if (live.photo) h += '<div class="card live-photo-card"><img class="live-photo" id="live-photo" src="' + live.photo + '" alt="Your photo"><span class="small muted">Tap the photo to enlarge it.</span></div>';
-    // the picker for whatever is selected
+    // the picker for whatever is selected: top of the side column on a computer, a tray along the bottom on a phone
+    let pk = '';
     if (live.sel && live.sel.hex != null) {
       const i = live.sel.hex, rc = hexRowCol(i), r = ed.res[i];
-      h += '<div class="card picker"><h3>Row ' + (rc[0] + 1) + ', tile ' + (rc[1] + 1) + '</h3><div class="pk-row">' +
+      pk = '<div class="card picker" id="live-picker"><div class="pk-head"><button class="pk-arrow" data-step="-1" aria-label="Previous tile">‹</button><h3>Row ' + (rc[0] + 1) + ', tile ' + (rc[1] + 1) + '</h3><button class="pk-arrow" data-step="1" aria-label="Next tile">›</button><button class="pk-done" id="pk-done">Done</button></div><div class="pk-row terr">' +
         [0, 1, 2, 3, 4, -1].map(function (x) { return '<button class="pk' + (r === x ? ' on' : '') + '" data-res="' + x + '" style="--c:' + (x < 0 ? DESERT_COLOR : TERRAIN[x]) + '">' + (x < 0 ? 'Desert' : E.RES_LABEL[x]) + '</button>'; }).join('') + '</div>' +
-        (r != null && r >= 0 ? '<div class="pk-row nums">' + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(function (n) { return '<button class="pk pk-n' + (ed.num[i] === n ? ' on' : '') + (n === 6 || n === 8 ? ' hot' : '') + '" data-num="' + n + '">' + n + '</button>'; }).join('') + '</div>' : '') +
-        '<div class="pk-nav"><button class="btn ghost sm" data-step="-1">‹ Previous tile</button><button class="btn ghost sm" data-step="1">Next tile ›</button></div></div>';
+        (r != null && r >= 0 ? '<div class="pk-row nums">' + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map(function (n) { return '<button class="pk pk-n' + (ed.num[i] === n ? ' on' : '') + (n === 6 || n === 8 ? ' hot' : '') + '" data-num="' + n + '">' + n + '</button>'; }).join('') + '</div>' : '<p class="small muted pk-hint">' + (r == null ? 'Choose the terrain first, then its number.' : 'The desert has no number.') + '</p>') + '</div>';
     } else if (live.sel && live.sel.coast != null) {
       const e = live.sel.coast, cur = ed.ports.filter(function (p) { return p.edge === e; })[0];
-      h += '<div class="card picker"><h3>Harbor</h3><div class="pk-row">' + [E.PORT_ANY, 0, 1, 2, 3, 4].map(function (x) { return '<button class="pk' + (cur && cur.type === x ? ' on' : '') + '" data-port="' + x + '" style="--c:' + (x === E.PORT_ANY ? '#f3ead6' : TERRAIN[x]) + '">' + (x === E.PORT_ANY ? '3:1 any' : '2:1 ' + E.RES_LABEL[x]) + '</button>'; }).join('') +
-        '<button class="pk' + (!cur ? ' on' : '') + '" data-port="none">No harbor</button></div>' + (!cur && ed.ports.length >= 9 ? '<p class="small err">All nine harbors are placed. Remove one first.</p>' : '') + '</div>';
+      pk = '<div class="card picker" id="live-picker"><div class="pk-head"><h3>Harbor</h3><button class="pk-done" id="pk-done">Done</button></div><div class="pk-row ports">' + [E.PORT_ANY, 0, 1, 2, 3, 4].map(function (x) { return '<button class="pk' + (cur && cur.type === x ? ' on' : '') + '" data-port="' + x + '" style="--c:' + (x === E.PORT_ANY ? '#f3ead6' : TERRAIN[x]) + '">' + (x === E.PORT_ANY ? '3:1 any' : '2:1 ' + E.RES_LABEL[x]) + '</button>'; }).join('') +
+        '<button class="pk' + (!cur ? ' on' : '') + '" data-port="none">None</button></div>' + (!cur && ed.ports.length >= 9 ? '<p class="small err">All nine harbors are placed. Remove one first.</p>' : '') + '</div>';
     }
+    h = pk + h;
     h += '<div class="card"><h3>Checklist</h3><div class="live-counts">' + E.RES_LABEL.map(function (L, r) { const ok = iss.counts[r] === E.TILE_COUNTS[r]; return '<span class="' + (ok ? 'ok' : '') + '">' + L + ' ' + iss.counts[r] + '/' + E.TILE_COUNTS[r] + '</span>'; }).join('') + '<span class="' + (ed.ports.length === 9 ? 'ok' : '') + '">Harbors ' + ed.ports.length + '/9</span></div>' +
       iss.errors.map(function (x) { return '<p class="err small">' + esc(x) + '</p>'; }).join('') + iss.warns.map(function (x) { return '<p class="warn small">' + esc(x) + '</p>'; }).join('') +
       '<button class="btn primary big" id="live-ok"' + (iss.errors.length ? ' disabled' : '') + '>' + (iss.errors.length ? 'Finish the board to continue' : 'This matches the table: start the draft') + '</button>' +
@@ -2548,31 +2654,51 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     side.querySelector('#live-ok').addEventListener('click', function () { if (editIssues(ed).errors.length) return; live.sel = null; live.stage = 'draft'; live.show = null; saveLive(); renderBoardTab(host); window.scrollTo(0, 0); });
     side.querySelector('#live-back').addEventListener('click', function () { if (!confirm('Start over with a new board? The board and any picks entered will be cleared.')) return; live.edit = null; live.placements = []; live.photo = null; live.notes = []; live.cache = {}; live.sel = null; live.stage = 'start'; saveLive(); renderBoardTab(host); });
     const bd = side.querySelector('#live-draft'); if (bd) bd.addEventListener('click', function () { live.sel = null; live.stage = 'draft'; renderBoardTab(host); });
+    const done = side.querySelector('#pk-done'); if (done) done.addEventListener('click', function () { live.sel = null; renderBoardTab(host); });
+    fitTray(wrap, boardBox);
+  }
+  // on a phone the picker is a tray fixed to the bottom of the screen: leave room for it under the
+  // page, and scroll just enough that the tile or harbor being edited sits above it
+  function fitTray(wrap, boardBox) {
+    const tray = wrap.querySelector('#live-picker');
+    if (!tray || getComputedStyle(tray).position !== 'fixed') { wrap.style.paddingBottom = ''; return; }
+    const th = tray.getBoundingClientRect().height; wrap.style.paddingBottom = (th + 16) + 'px';
+    const on = boardBox.querySelector('.ed-hex.on, .coast-slot.on'); if (!on) return;
+    const r = on.getBoundingClientRect(), top = window.innerHeight - th - 10;
+    if (r.bottom > top) window.scrollBy(0, r.bottom - top);
+    else if (r.top < 8) window.scrollBy(0, r.top - 8);
   }
 
   // ---------- following the draft ----------
   function renderLiveDraft(host) {
-    const board = liveBoard(); const k = live.placements.length; const done = k >= 6;
-    const owner = done ? -1 : E.ORDER[k]; const s = liveState(board);
+    const board = liveBoard(); const ep = live.editPick; const editing = ep != null && live.placements[ep];
+    const k = editing ? ep : live.placements.length; const done = !editing && k >= 6;
+    const owner = done ? -1 : E.ORDER[k]; const s = editing ? liveState(board, null, ep) : liveState(board);
     const wrap = el('div', { class: 'play' }), boardBox = el('div', { class: 'board-box' }), side = el('div', { class: 'side' });
-    const sc = { board: board, state: s, preset: live.placements.map(function (p) { return { pick: p.pick, owner: p.owner, v: p.v }; }), seat: Math.max(0, owner), userPicks: [k] };
+    const sc = { board: board, state: s, preset: live.placements.filter(function (p) { return !editing || p.pick !== ep; }).map(function (p) { return { pick: p.pick, owner: p.owner, v: p.v }; }), seat: Math.max(0, owner), userPicks: [k] };
     const round = { sc: sc, picks: live.pend ? [live.pend] : [], locked: false };
     const opts = {};
-    const an = live.show && live.show.pick === k ? live.show.an : null;
+    const an = !editing && live.show && live.show.pick === k ? live.show.an : null;
     if (an) { opts.heat = heatFor(an); opts.reveal = { best: { verts: an.best.verts.slice(0, 1), roads: an.best.best.roads.slice(0, 1) }, targets: [] }; }
     if (!done) {
       if (!live.pend) { opts.selectVerts = E.legalVertices(s); opts.onVertex = function (v) { live.pend = { v: v, e: null }; renderBoardTab(host); }; }
       else if (live.pend.e == null) { const s2 = E.cloneState(s); E.placeSettlement(s2, owner, live.pend.v, E.roundOf(k)); opts.selectEdges = E.freeEdges(s2, live.pend.v); opts.onEdge = function (e) { live.pend.e = e; renderBoardTab(host); }; }
     }
     renderBoard(boardBox, round, opts); if (an) boardBox.classList.add('with-heat');
-    let h = '<div class="card"><h3>The draft</h3><div class="live-order">' + E.ORDER.map(function (seat, i) { const p = live.placements[i]; return '<span class="lo' + (i === k ? ' cur' : '') + (p ? ' done' : '') + '">' + dot(seat) + (i + 1) + ' ' + seatName(seat) + (p ? ' ✓' : '') + '</span>'; }).join('') + '</div></div>';
-    if (!done) {
+    // placed picks are buttons: tap one to move that settlement and road
+    let h = '<div class="card"><h3>The draft</h3><div class="live-order">' + E.ORDER.map(function (seat, i) { const p = live.placements[i]; const inner = dot(seat) + (i + 1) + ' ' + seatName(seat) + (p ? ' ✓' : '');
+      return p ? '<button class="lo done' + (i === k ? ' cur' : '') + '" data-chg="' + i + '" title="Change pick ' + (i + 1) + '">' + inner + '</button>' : '<span class="lo' + (i === k ? ' cur' : '') + '">' + inner + '</span>'; }).join('') + '</div>' +
+      (live.placements.length && !editing ? '<p class="small muted lo-hint">Tap a ticked pick to move its settlement or road.</p>' : '') + '</div>';
+    if (editing) {
+      h += '<div class="card"><h3>Changing pick ' + (k + 1) + ': ' + seatTag(owner) + '</h3><p>' + (!live.pend ? 'Tap the spot ' + seatName(owner) + ' actually chose. Every other piece stays where it is.' : live.pend.e == null ? 'Now tap the road next to it.' : 'New spot: ' + spotHtml(board, live.pend.v) + '.') + '</p>' +
+        '<div class="live-alt">' + (live.pend && live.pend.e != null ? '<button class="btn primary" id="chg-save">Save the change</button>' : '') + (live.pend ? '<button class="btn ghost sm" id="live-cancel">Choose again</button>' : '') + '<button class="btn ghost sm" id="chg-cancel">Keep it where it was</button></div></div>';
+    } else if (!done) {
       h += '<div class="card"><h3>Pick ' + (k + 1) + ' of 6: ' + seatTag(owner) + '</h3>';
       if (k === 2) h += '<p class="small muted">' + seatName(2) + ' places twice in a row (picks 3 and 4), so the model plans both together.</p>';
       if (live.busy) h += '<p><span class="spinner sm"></span> Working out the best spot…</p>';
       else if (!an) h += '<button class="btn" id="live-best">Show the model’s best for ' + seatName(owner) + '</button>';
       else {
-        h += '<ol class="live-top">' + an.cands.slice(0, 3).map(function (c, i) {
+        h += '<ol class="live-top">' + distinctCands(an, 3).map(function (c, i) {
           const L = c.verts.map(function (v, j) { return (c.verts.length > 1 ? '<i>Pick ' + (k + j + 1) + ':</i> ' : '') + spotHtml(board, v); }).join('<br>');
           return '<li>' + L + (i === 0 ? ' <span class="badge">best</span>' : ' <span class="muted small">' + (an.best.value - c.value).toFixed(1) + ' behind</span>') + '</li>';
         }).join('') + '</ol><p class="small muted">The board shows every legal spot from weak (red) to strong (green), with the best one ringed and its road dashed.</p>' +
@@ -2590,13 +2716,16 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     wrap.appendChild(boardBox); wrap.appendChild(side); host.appendChild(wrap);
     wireColorPicker(side, host);
     const q = function (id) { return side.querySelector(id); };
+    side.querySelectorAll('[data-chg]').forEach(function (b) { b.addEventListener('click', function () { live.editPick = +b.dataset.chg; live.pend = null; live.show = null; renderBoardTab(host); }); });
+    if (q('#chg-save')) q('#chg-save').addEventListener('click', function () { const p = live.placements[ep]; p.v = live.pend.v; p.e = live.pend.e; live.pend = null; live.editPick = null; live.report = null; saveLive(); renderBoardTab(host); });
+    if (q('#chg-cancel')) q('#chg-cancel').addEventListener('click', function () { live.pend = null; live.editPick = null; renderBoardTab(host); });
     if (q('#live-best')) q('#live-best').addEventListener('click', function () { live.busy = true; renderBoardTab(host); requestLive(board, k, function (a) { live.busy = false; live.show = { pick: k, an: a }; if (currentTab === 'board' && live.stage === 'draft') renderBoardTab(host); }); });
     if (q('#live-hide')) q('#live-hide').addEventListener('click', function () { live.show = null; renderBoardTab(host); });
     if (q('#live-usebest')) q('#live-usebest').addEventListener('click', function () { live.pend = { v: an.best.verts[0], e: an.best.best.roads[0] }; renderBoardTab(host); });
     if (q('#live-confirm')) q('#live-confirm').addEventListener('click', function () { live.placements.push({ pick: k, owner: owner, v: live.pend.v, e: live.pend.e }); live.pend = null; live.show = null; live.report = null; saveLive(); renderBoardTab(host); });
     if (q('#live-cancel')) q('#live-cancel').addEventListener('click', function () { live.pend = null; renderBoardTab(host); });
-    if (q('#live-undo')) q('#live-undo').addEventListener('click', function () { live.placements.pop(); live.pend = null; live.show = null; live.report = null; saveLive(); renderBoardTab(host); });
-    q('#live-edit').addEventListener('click', function () { live.stage = 'edit'; live.pend = null; renderBoardTab(host); });
+    if (q('#live-undo')) q('#live-undo').addEventListener('click', function () { live.editPick = null; live.placements.pop(); live.pend = null; live.show = null; live.report = null; saveLive(); renderBoardTab(host); });
+    q('#live-edit').addEventListener('click', function () { live.stage = 'edit'; live.pend = null; live.editPick = null; renderBoardTab(host); });
     q('#live-copy').addEventListener('click', function () { const t = E.boardToCode(board); try { navigator.clipboard.writeText(t); } catch (e) { fallbackCopy(t); } q('#live-copy').textContent = 'Copied ✓'; });
     q('#live-new').addEventListener('click', function () { if (!confirm('Start a new board? This board and its picks will be cleared.')) return; live.edit = null; live.placements = []; live.photo = null; live.notes = []; live.cache = {}; live.pend = null; live.show = null; live.stage = 'start'; saveLive(); renderBoardTab(host); });
     if (q('#live-report')) q('#live-report').addEventListener('click', function () { live.stage = 'report'; renderBoardTab(host); });
@@ -2632,7 +2761,7 @@ pre.weights { white-space: pre-wrap; font-size: 13px; background: var(--paper2);
     renderBoard(boardBox, { sc: { board: board, state: s, preset: P.map(function (p) { return { pick: p.pick, owner: p.owner, v: p.v }; }), seat: 0, userPicks: [] }, picks: [] }, {});
     let h = '<div class="card"><h2>Draft report</h2><p class="small muted">Each pick is scored the same way as in Match and Practice: against the model’s best for that player, with the pieces already on the table at the time. The forecast reads only the opening; dice, trades and the robber still decide a lot.</p>' +
       '<div class="fc-bar">' + order.map(function (r) { return '<span style="flex:' + Math.max(4, Math.round(r.win * 100)) + ';background:' + SEAT_COLORS[r.owner] + '" title="' + seatName(r.owner) + ' ' + Math.round(r.win * 100) + '%">' + Math.round(r.win * 100) + '%</span>'; }).join('') + '</div>' +
-      '<p class="fc-lead">' + seatTag(order[0].owner) + ' has the strongest opening, with about a <b>' + Math.round(order[0].win * 100) + '%</b> chance of winning from here.' + (order[0].win - order[1].win < 0.06 ? ' It is close with ' + seatName(order[1].owner) + '.' : '') + '</p></div>';
+      '<p class="small muted">To fix a pick, go back to the draft and tap it.</p><p class="fc-lead">' + seatTag(order[0].owner) + ' has the strongest opening, with about a <b>' + Math.round(order[0].win * 100) + '%</b> chance of winning from here.' + (order[0].win - order[1].win < 0.06 ? ' It is close with ' + seatName(order[1].owner) + '.' : '') + '</p></div>';
     order.forEach(function (row) {
       const seat = row.owner;
       h += '<div class="card pl-card" style="--c:' + SEAT_COLORS[seat] + '"><div class="pl-head"><span>' + seatTag(seat) + ' <span class="muted small">picks ' + E.SEAT_LABEL[seat] + '</span></span><span class="pl-score"><b>' + opening(seat) + '</b><small>/100 opening</small></span><span class="pl-win"><b>' + Math.round(row.win * 100) + '%</b><small>to win</small></span></div><ul class="why">';
